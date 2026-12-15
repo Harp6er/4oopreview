@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 10 章 文件系统和输入/输出 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab active" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">11</span><h1>第 10 章 文件系统和输入/输出</h1></section>
+<section class="content">
+<h2 id="sub-60" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.1 目录和文件（掌握）</h2>
+<p style="text-indent:2em"><strong>文件系统</strong>：OS 管理存储设备的核心模块，屏蔽底层硬件细节；多采用<strong>树形结构</strong>。文件是存储数据的基本载体，目录是特殊文件。<strong>路径</strong>由路径分隔符连接目录/文件名组成：Windows 用 <code>\</code>（代码中写 <code>\\</code>），Unix/Linux 用 <code>/</code>。</p>
+<ul><li><strong>绝对路径</strong>：从根目录描述符开始，全局唯一。Windows 根目录为"驱动器号:\"，Unix 为"/"。</li><li><strong>相对路径</strong>：从非根目录开始，需结合当前目录解释。<code>.</code> 当前目录，<code>..</code> 上级目录。</li><li>当前目录路径存于系统属性 <code>System.getProperty("user.dir")</code>。</li></ul>
+<p style="text-indent:2em"><strong>Path 接口（java.nio.file）</strong>：表示一个文件系统相关的路径（抽象名字序列），<strong>不一定对应真实存在的文件</strong>。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>Path p = Path.of("C:\\", "Windows", "logs");   // 创建（静态方法 of）</code></td></tr></tbody></table>
+<p style="text-indent:2em">Path 常用方法：<code>resolve(other)</code>（连接形成新路径，other 绝对则直接返回）、<code>resolveSibling</code>（基于父路径+other）、<code>relativize</code>（返回相对路径）、<code>normalize</code>（去掉 <code>.</code>/<code>..</code>）、<code>toAbsolutePath</code>、<code>getParent</code>、<code>getFileName</code>、<code>getRoot</code>。</p>
+<p style="text-indent:2em"><strong>FileSystem / FileStore</strong>：<code>FileSystems.getDefault()</code> 获取默认文件系统；<code>getFileStores()</code>（存储区）、<code>getRootDirectories()</code>（根目录）、<code>getSeparator()</code>、<code>isReadOnly()</code>。<strong>默认本地文件系统不支持 close</strong>（抛 UnsupportedOperationException）。</p>
+<p style="text-indent:2em"><strong>File 类（java.io，遗留）</strong>：文件的抽象表示，实例不可变；构造方法创建时<strong>不检查</strong>文件是否存在。常用 <code>exists()</code>、<code>isFile()</code>、<code>length()</code>、<code>getAbsolutePath()</code>、<code>mkdirs()</code>、<code>createNewFile()</code>。新代码用 Path/Files，遗留代码用 File；互转 <code>file.toPath()</code> / <code>path.toFile()</code>。</p>
+<h2 id="sub-61" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.2 Files 类操作（掌握）</h2>
+<p style="text-indent:2em"><code>java.nio.file.Files</code> 全部是静态方法。</p>
+<p style="text-indent:2em"><strong>读取属性</strong>：<code>readAttributes(path, BasicFileAttributes.class)</code>，属性含创建/访问/修改时间、是否目录/常规文件/符号链接、size、fileKey。检查方法：<code>exists</code>、<code>isHidden</code>、<code>isReadable</code>、<code>isWritable</code>、<code>isExecutable</code>。符号链接默认<strong>追踪</strong>，<code>LinkOption.NOFOLLOW_LINKS</code> 表示读链接自身。</p>
+<p style="text-indent:2em"><strong>创建</strong>：<code>createDirectory(dir)</code>（父目录必须存在，已存在抛异常）、<code>createDirectories(dir)</code>（自动创建中间目录，已存在不报错）、<code>createFile(path)</code>、<code>createTempDirectory(prefix)</code>、<code>createTempFile(prefix, suffix)</code>。</p>
+<p style="text-indent:2em"><strong>复制/移动/删除</strong>：</p>
+<ul><li><code>copy(source, target, options...)</code>：默认目标已存在则失败；复制<strong>目录只创建空目录，不递归复制内部</strong>；选项 <code>REPLACE_EXISTING</code>（覆盖，无法覆盖非空目录）、<code>COPY_ATTRIBUTES</code>、<code>NOFOLLOW_LINKS</code>。Java <strong>没有</strong>复制完整目录树的方法。</li><li><code>move(source, target, options...)</code>：可移动空目录；选项 <code>REPLACE_EXISTING</code>、<code>ATOMIC_MOVE</code>。</li><li><code>delete(path)</code>（不存在或非空目录抛异常）、<code>deleteIfExists</code>（不存在返回 false）。</li></ul>
+<p style="text-indent:2em"><strong>遍历目录</strong>：</p>
+<ul><li><code>Files.list(dir)</code>：单层懒加载 Stream&lt;Path&gt;，<strong>必须放 try-with-resources 关闭</strong>。</li><li><code>Files.walk(start[, maxDepth])</code>：递归、深度优先的 Stream&lt;Path&gt;。</li><li><code>Files.walkFileTree(start, visitor)</code>：自定义遍历，回调 FileVisitor 的 <code>visitFile</code>/<code>preVisitDirectory</code>/<code>postVisitDirectory</code>/<code>visitFileFailed</code>；返回 FileVisitResult（CONTINUE/SKIP_SIBLINGS/SKIP_SUBTREE/TERMINATE）。简化用 <code>SimpleFileVisitor</code>。</li></ul>
+<p style="text-indent:2em"><strong>读写文件（小文件）</strong>：</p>
+<ul><li>写：<code>writeString(path, csq[, charset][, options])</code>，默认 UTF-8；不传 options = WRITE+CREATE+TRUNCATE_EXISTING（存在则清空重写）；<code>StandardOpenOption.APPEND</code> 追加。多行用 <code>write(path, Iterable&lt;CharSequence&gt;, ...)</code>。</li><li>读：<code>readString(path[, charset])</code>、<code>readAllLines(path[, charset])</code> 返回 List&lt;String&gt;、<code>lines(path)</code> 返回懒加载 Stream&lt;String&gt;。<strong>readString/readAllLines/readAllBytes 一次性读入内存，不适合大文件</strong>，大文件用 <code>lines</code>（须放 try-with-resources）。</li></ul>
+<p style="text-indent:2em"><strong>字符集</strong>：<code>Charset.defaultCharset()</code>（默认 UTF-8）；<code>StandardCharsets.UTF_8</code> 等。<strong>编码和解码必须用同一字符集，否则乱码</strong>。</p>
+<h2 id="sub-62" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.3 输入/输出流（掌握）</h2>
+<p style="text-indent:2em">流式 I/O 以连续字节/字符方式读写数据，<strong>单向传输</strong>。</p>
+<p style="text-indent:2em"><strong>四大抽象根类（java.io）</strong>：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类别</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">基本单位</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">输入根类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">输出根类</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">字节流</td><td style="padding:var(--spacing-cell)">byte</td><td style="padding:var(--spacing-cell)">InputStream</td><td style="padding:var(--spacing-cell)">OutputStream</td></tr><tr><td style="padding:var(--spacing-cell)">字符流</td><td style="padding:var(--spacing-cell)">char</td><td style="padding:var(--spacing-cell)">Reader</td><td style="padding:var(--spacing-cell)">Writer</td></tr></tbody></table>
+<p style="text-indent:2em"><strong>InputStream 核心方法</strong>：<code>read()</code>（读一字节，返回 int，<strong>-1 表示流末尾</strong>）、<code>read(byte[])</code>、<code>readAllBytes()</code>、<code>skip</code>、<code>transferTo(OutputStream)</code>、<code>close</code>。<strong>OutputStream</strong>：<code>write(int b)</code>（只写低 8 位）、<code>write(byte[])</code>、<code>flush()</code>、<code>close</code>。Reader/Writer 方法类似，单位为 char。</p>
+<p style="text-indent:2em"><strong>节点流 vs 过滤流（高频考点）</strong>：</p>
+<ul><li><strong>节点流</strong>：直接连接数据源的底层流，构造参数是数据源。命名 = 数据源前缀 + 根类后缀，如 <code>FileInputStream</code>、<code>FileOutputStream</code>、<code>FileReader</code>、<code>FileWriter</code>。</li><li><strong>过滤流</strong>：连接已存在的流，提供缓冲/转换/压缩等。命名 = 用途前缀 + 根类后缀，如 <code>BufferedInputStream</code>、<code>DataInputStream</code>。字节过滤流父类 FilterInputStream/FilterOutputStream。</li></ul>
+<p style="text-indent:2em"><strong>流的套接（流链）</strong>：过滤流套在节点流上形成流链。缓冲流一般位于<strong>节点流与操作流之间</strong>；关闭时<strong>只需关最外层</strong>（过滤流 close 会级联关闭底层流）。通常用 try-with-resources。</p>
+<p style="text-indent:2em"><strong>四个缓冲流</strong>：BufferedInputStream（支持 mark/reset）、BufferedOutputStream、BufferedReader（扩展 <strong>readLine()</strong>）、BufferedWriter（扩展 <strong>newLine()</strong>）。原理：用内存缓冲区减少磁盘/网络读写次数。</p>
+<p style="text-indent:2em"><strong>数据流</strong>：DataOutputStream 写基本类型/字符串（<code>writeInt</code>、<code>writeDouble</code>、<code>writeUTF</code> 等）；DataInputStream 对应读（<code>readInt</code>、<code>readDouble</code>、<code>readUTF</code> 等）。<strong>writeUTF/readUTF 用改进 UTF-8，必须配对、同规则同顺序</strong>，否则数据错乱。PrintWriter 把各种类型写为文本，<code>println/printf/format</code>，autoFlush=true 时自动刷新。</p>
+<p style="text-indent:2em"><strong>字节流写整数模板</strong>：</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>try (FileOutputStream fos = new FileOutputStream("integer.dat");
+     BufferedOutputStream bos = new BufferedOutputStream(fos);
+     DataOutputStream dos = new DataOutputStream(bos)) {
+    dos.writeInt(123);
+    dos.writeDouble(3.14);
+    dos.writeUTF("hello");
+}</code></td></tr></tbody></table>
+<h2 id="sub-63" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.4 对象序列化（掌握）</h2>
+<p style="text-indent:2em"><strong>序列化</strong>：对象→连续字节序列；<strong>反序列化</strong>：字节序列→对象。用于存文件或网络传输。</p>
+<p style="text-indent:2em"><strong>对象可序列化的两个条件（必背）</strong>：① 类实现 <code>java.io.Serializable</code>（<strong>标记接口，无方法</strong>）；② 对象的非瞬态实例变量必须可序列化（基本类型可序列化）。</p>
+<p style="text-indent:2em"><strong>核心规则</strong>：只转换实例成员数据，方法/构造方法不存入；序列化是<strong>递归过程</strong>（对象图 = 实例变量 + 其引用的所有对象）；访问权限不影响序列化；<strong>transient 修饰的实例变量不参与序列化</strong>；<strong>静态变量属于类，也不参与序列化</strong>。</p>
+<p style="text-indent:2em"><strong>serialVersionUID</strong>：建议显式声明 <code>private static final long serialVersionUID = 1L;</code> 作为版本号；反序列化时版本不一致抛 <code>InvalidClassException</code>。</p>
+<p style="text-indent:2em"><strong>对象流</strong>：<code>ObjectOutputStream.writeObject(obj)</code> 写；<code>ObjectInputStream.readObject()</code> 读（返回 Object，需强转）。二者是过滤流，需套接节点流；都实现 DataInput/DataOutput 可读写基本类型。不可序列化对象抛 <code>NotSerializableException</code>。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public class Person implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private String name;
+    private transient int age;   // 不参与序列化
+}
+try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("p.dat"))) {
+    oos.writeObject(person);
+}</code></td></tr></tbody></table>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>高频易错：对象文件不能用追加模式</strong>——ObjectOutputStream 构造时向流头写 2 字节魔数 <code>0xACED</code>，追加会在末尾再加魔数，读取时遇到第 2 个魔数抛流损坏异常。批量序列化建议用数组或集合对象（集合实现类都实现了 Serializable）。</p>
+<h2 id="sub-64" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.5 随机读写与 NIO（了解）</h2>
+<p style="text-indent:2em"><strong>RandomAccessFile（java.io）</strong>：提供随机读写，<strong>直接继承 Object，不属于流体系</strong>。文件视为巨大虚拟字节数组，用<strong>文件指针</strong>定位读写（读写后指针自动后移，可 seek 调整）。</p>
+<p style="text-indent:2em"><strong>打开模式（必背）</strong>：<code>"r"</code> 只读（文件须存在）；<code>"rw"</code> 读写（不存在则创建，不强制同步磁盘）；<code>"rws"</code> 读写且内容+元数据每次更新同步写磁盘；<code>"rwd"</code> 读写且内容每次更新同步写磁盘。初始指针为 0。方法：<code>getFilePointer()</code>、<code>seek(pos)</code>（超过长度不改长度，写入才改变）、<code>setLength()</code>、<code>readInt/writeInt/readUTF/writeUTF</code>。最佳场景：存<strong>定长结构化数据</strong>。</p>
+<p style="text-indent:2em"><strong>FileChannel（java.nio.channels）</strong>：用于读写、内存映射、操作文件。获取：<code>FileChannel.open(path, options)</code> 或从流/随机文件的 <code>getChannel()</code>。从流获取的通道与原对象<strong>双向同步</strong>，关闭通道会连带关闭原流。</p>
+<p style="text-indent:2em"><strong>Buffer 三属性（必背）</strong>：capacity（容量，创建后不变）、limit（第一个不能读/写的下标）、position（下一次读/写的下标）。不变式 <code>0 &lt;= mark &lt;= position &lt;= limit &lt;= capacity</code>。核心方法：<code>clear()</code>（position=0,limit=capacity，准备写）、<code>flip()</code>（limit=position,position=0，准备读）、<code>rewind()</code>（position=0，重读）、<code>slice()</code>、<code>duplicate()</code>。口诀：<strong>写前 clear、读前 flip、重读 rewind</strong>。</p>
+<p style="text-indent:2em"><strong>ByteBuffer</strong>：<code>allocate(capacity)</code> 创建<strong>非直接缓冲区</strong>（堆内）；<code>allocateDirect</code> 或 MappedByteBuffer 是<strong>直接缓冲区</strong>（堆外，少一次拷贝但创建/释放开销大）。视图方法 <code>asCharBuffer()/asIntBuffer()</code> 等与原缓冲区共享内容、属性独立。通道读写配合 ByteBuffer：<code>read(dst)</code>、<code>write(src)</code>。</p>
+<p style="text-indent:2em"><strong>FileChannel 复制文件模板</strong>：</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>ByteBuffer buffer = ByteBuffer.allocate(64 * 1024);   // 缓冲区取 4KB 倍数
+while (inChannel.read(buffer) != -1) {
+    buffer.flip();           // 读前 flip
+    outChannel.write(buffer);
+    buffer.clear();          // 写前 clear
+}</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>内存映射文件</strong>：MappedByteBuffer（直接缓冲区）把文件或片段映射到虚拟地址空间，可像数组访问，适合<strong>大文件随机读写</strong>。用 <code>channel.map(MapMode.READ_ONLY/READ_WRITE/PRIVATE, position, size)</code>，size <strong>≤ Integer.MAX_VALUE（约 2G）</strong>，超大文件需分段映射。<code>force()</code> 强制写回磁盘。<strong>读-拷贝-写场景用 <code>transferTo/transferFrom</code>（通道直接传输）更快</strong>，内存映射不适合（缺页中断多）。</p>
+<p style="text-indent:2em"><strong>效率结论（必背）</strong>：影响效率的<strong>直接因素是对磁盘的直接读写次数</strong>。逐字节读写极慢；用缓冲区或<strong>字节数组批量读取</strong>可极大提升效率；缓冲区大小取磁盘块（4KB）整数倍。</p>
+<h2 id="sub-65" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.6 本章易错点速查</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">考点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">Path vs File</td><td style="padding:var(--spacing-cell)">Path 仅表示路径（不一定存在）；File 是遗留抽象；新代码用 Path/Files</td></tr><tr><td style="padding:var(--spacing-cell)">绝对路径 vs 相对路径</td><td style="padding:var(--spacing-cell)">绝对从根目录起唯一；相对结合 user.dir；Windows 路径 <code>\</code> 写 <code>\\</code></td></tr><tr><td style="padding:var(--spacing-cell)">字节流 vs 字符流</td><td style="padding:var(--spacing-cell)">字节流 byte（InputStream/OutputStream）处理任意文件；字符流 char（Reader/Writer）处理文本</td></tr><tr><td style="padding:var(--spacing-cell)">节点流 vs 过滤流</td><td style="padding:var(--spacing-cell)">节点流连接数据源；过滤流连接其它流；套接使用，只需关最外层</td></tr><tr><td style="padding:var(--spacing-cell)">缓冲流</td><td style="padding:var(--spacing-cell)">BufferedReader.readLine()、BufferedWriter.newLine()；位于节点流与操作流之间</td></tr><tr><td style="padding:var(--spacing-cell)">try-with-resources</td><td style="padding:var(--spacing-cell)">Files.list/walk/lines 返回的 Stream 必须放入自动关闭</td></tr><tr><td style="padding:var(--spacing-cell)">read() 返回 int</td><td style="padding:var(--spacing-cell)">避免与 -1 结束标志冲突；write(int b) 只写低 8 位</td></tr><tr><td style="padding:var(--spacing-cell)">createDirectory vs createDirectories</td><td style="padding:var(--spacing-cell)">前者父目录须存在；后者自动建中间目录、已存在不报错</td></tr><tr><td style="padding:var(--spacing-cell)">copy 目录</td><td style="padding:var(--spacing-cell)">只复制空目录，不递归；delete 不能删非空目录</td></tr><tr><td style="padding:var(--spacing-cell)">大文件读取</td><td style="padding:var(--spacing-cell)">readString/readAllLines/readAllBytes 不适合大文件，用 lines 或缓冲流</td></tr><tr><td style="padding:var(--spacing-cell)">序列化条件</td><td style="padding:var(--spacing-cell)">①实现 Serializable ②非 transient 实例变量可序列化；静态变量、方法不参与</td></tr><tr><td style="padding:var(--spacing-cell)">serialVersionUID</td><td style="padding:var(--spacing-cell)">显式声明；版本不一致抛 InvalidClassException</td></tr><tr><td style="padding:var(--spacing-cell)">对象文件追加</td><td style="padding:var(--spacing-cell)">不能用 append，否则多个 0xACED 魔数导致流损坏异常</td></tr><tr><td style="padding:var(--spacing-cell)">RandomAccessFile 模式</td><td style="padding:var(--spacing-cell)">r 只读；rw 读写不同步；rws 内容+元数据同步；rwd 内容同步；不属于流体系</td></tr><tr><td style="padding:var(--spacing-cell)">缓冲区三属性</td><td style="padding:var(--spacing-cell)">0&lt;=mark&lt;=position&lt;=limit&lt;=capacity；写前 clear、读前 flip、重读 rewind</td></tr><tr><td style="padding:var(--spacing-cell)">直接 vs 非直接缓冲区</td><td style="padding:var(--spacing-cell)">allocate 堆内多一次拷贝；直接缓冲区堆外少拷贝但创建/释放开销大</td></tr><tr><td style="padding:var(--spacing-cell)">MappedByteBuffer size</td><td style="padding:var(--spacing-cell)">≤ Integer.MAX_VALUE（约 2G），超大文件分段映射</td></tr><tr><td style="padding:var(--spacing-cell)">效率核心</td><td style="padding:var(--spacing-cell)">减少磁盘直接读写次数 + 降低循环次数；批量数组读取效率最高</td></tr></tbody></table>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-10.html">← 上一节</a>
+<a class="next" href="chapter-12.html">下一节：附录：全考纲高频易错点总复习 →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

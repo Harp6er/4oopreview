@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 6 章 接口、内部类和 Lambda 表达式 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab active" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">07</span><h1>第 6 章 接口、内部类和 Lambda 表达式</h1></section>
+<section class="content">
+<h2 id="sub-41" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">6.1 接口（掌握）</h2>
+<p style="text-indent:2em">接口不是类，<strong>没有构造方法，不能创建对象</strong>；用于规范一组行为，实现代码解耦与多态。</p>
+<p style="text-indent:2em"><strong>接口成员规则（记忆：常量 + 四类方法）</strong>：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">成员</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">修饰符省略规则</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">方法体</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">公共静态常量</td><td style="padding:var(--spacing-cell)"><code>public static final</code> 都可省略，但<strong>必须显式初始化</strong></td><td style="padding:var(--spacing-cell)">—</td></tr><tr><td style="padding:var(--spacing-cell)">公共默认方法</td><td style="padding:var(--spacing-cell)"><code>public</code> 可省略，<strong><code>default</code> 不能省</strong></td><td style="padding:var(--spacing-cell)">必须写</td></tr><tr><td style="padding:var(--spacing-cell)">公共静态方法</td><td style="padding:var(--spacing-cell)"><code>public</code> 可省略，<strong><code>static</code> 不能省</strong></td><td style="padding:var(--spacing-cell)">必须写</td></tr><tr><td style="padding:var(--spacing-cell)">私有实例/静态方法</td><td style="padding:var(--spacing-cell)"><strong><code>private</code> 不能省</strong>（静态方法 static 也不能省）</td><td style="padding:var(--spacing-cell)">必须写</td></tr><tr><td style="padding:var(--spacing-cell)">公共抽象方法</td><td style="padding:var(--spacing-cell)"><code>public abstract</code> 都可省</td><td style="padding:var(--spacing-cell)">无</td></tr></tbody></table>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">Java 9 起接口可有私有方法，仅接口内部调用，用于抽取重复逻辑，供默认/静态方法调用。</p>
+<p style="text-indent:2em"><strong>接口的实现</strong>：<code>class 子类 implements 接口1, 接口2</code>。类实现接口时对成员的继承规则（高频考点）：</p>
+<ul><li>继承所有接口的<strong>静态常量</strong>（可用实现类名引用）；</li><li>继承所有<strong>默认方法</strong>，并成为类的<strong>实例方法</strong>（类中无"默认方法"概念）；</li><li><strong>不继承静态方法</strong>（只能用接口名调用）；</li><li>继承所有<strong>抽象方法</strong>，未覆盖全部则子类是<strong>抽象类</strong>；</li><li>具有<strong>传递性</strong>：实现某接口，其所有后代类也实现了该接口。</li></ul>
+<p style="text-indent:2em"><strong>接口的继承</strong>：接口可继承<strong>多个</strong>父接口；子接口<strong>不继承</strong>父接口静态方法，但继承静态常量、默认方法、抽象方法。</p>
+<p style="text-indent:2em"><strong>命名冲突处理（重点）</strong>：</p>
+<ul><li>静态方法冲突：不被继承，无影响。</li><li>静态常量同名：可同时继承，但用实现类名引用会"引用不明确"，需在类中定义同名常量屏蔽或用父接口名限定引用。</li><li>抽象方法/默认方法：返回类型不兼容则无法同时实现；返回类型兼容且全为抽象方法只需实现一次，含默认方法则<strong>必须覆盖</strong>以消除冲突（返回类型兼容只对引用类型有效）。</li><li><strong>继承父类+实现接口冲突：类方法优先</strong>——父类同名同参方法与接口默认方法冲突时，父类方法覆盖接口方法。特例：接口<strong>不能定义与 Object 方法头相同的默认方法</strong>（永远不起作用）。</li></ul>
+<p style="text-indent:2em"><strong>接口的使用原则</strong>：避免"大接口"，遵循单一职责、接口隔离（大接口拆小，类只实现所需接口）。</p>
+<p style="text-indent:2em"><strong>函数式接口</strong>：<strong>仅定义一个抽象方法</strong>的接口（Java 8 起）。<code>@FunctionalInterface</code> 注解可选，编译时检查；可含任意数量默认/静态方法。</p>
+<p style="text-indent:2em"><strong>接口引用变量</strong>：用接口类型引用实现类对象（向上转型），<strong>只能调用</strong>接口声明的抽象方法、默认方法、Object 公共方法，<strong>不能调</strong>类自定义方法。</p>
+<p style="text-indent:2em"><strong>接口与回调</strong>：高层类/框架类在特定事件发生时通过接口引用调用低层/用户类的方法。步骤：① 定义含回调抽象方法的接口 ② 业务类实现接口 ③ 高层类声明接口引用 ④ 通过构造/访问器接收业务对象 ⑤ 事件发生时调用回调方法。典型如 <code>javax.swing.Timer</code> + <code>ActionListener</code>。</p>
+<p style="text-indent:2em"><strong>Comparable vs Comparator（必考对比）</strong>：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">对比项</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">Comparable&lt;T&gt;</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">Comparator&lt;T&gt;</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">含义</td><td style="padding:var(--spacing-cell)">定义对象的<strong>自然顺序</strong>（内部比较）</td><td style="padding:var(--spacing-cell)">定义<strong>自定义比较规则</strong>（外部比较器）</td></tr><tr><td style="padding:var(--spacing-cell)">抽象方法</td><td style="padding:var(--spacing-cell)"><code>compareTo(T o)</code>（1 个参数）</td><td style="padding:var(--spacing-cell)"><code>compare(T o1, T o2)</code>（2 个参数）</td></tr><tr><td style="padding:var(--spacing-cell)">函数式接口</td><td style="padding:var(--spacing-cell)">是</td><td style="padding:var(--spacing-cell)">是</td></tr><tr><td style="padding:var(--spacing-cell)">使用</td><td style="padding:var(--spacing-cell)"><code>class X implements Comparable&lt;X&gt;</code>，<code>Arrays.sort(a)</code></td><td style="padding:var(--spacing-cell)"><code>Arrays.sort(a, new XxxComparator())</code></td></tr><tr><td style="padding:var(--spacing-cell)">场景</td><td style="padding:var(--spacing-cell)">单一自然顺序</td><td style="padding:var(--spacing-cell)">多属性灵活排序、不便修改的类</td></tr></tbody></table>
+<p style="text-indent:2em">compareTo/compare 返回：相等 0，大于正数，小于负数。强烈建议 Comparable 的自然顺序与 equals 一致。<code>String::compareTo</code>、<code>Double.compare(a,b)</code> 常用。</p>
+<h2 id="sub-42" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">6.2 内部类（掌握）</h2>
+<p style="text-indent:2em">定义在另一个类内部的类，可对外隐藏，与外部类可互相访问所有成员。四种：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">定义位置</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">修饰符</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">访问外部成员</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">创建对象</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)"><strong>成员内部类</strong></td><td style="padding:var(--spacing-cell)">类中方法外，无 static</td><td style="padding:var(--spacing-cell)">public/protected/private/包</td><td style="padding:var(--spacing-cell)">外部实例和静态成员</td><td style="padding:var(--spacing-cell)"><code>outer.new Inner()</code></td></tr><tr><td style="padding:var(--spacing-cell)"><strong>局部内部类</strong></td><td style="padding:var(--spacing-cell)">方法/初始化块内</td><td style="padding:var(--spacing-cell)"><strong>不能用访问权限和 static</strong>，可 final</td><td style="padding:var(--spacing-cell)">外部实例成员 + 所在方法的 final/事实 final 局部变量</td><td style="padding:var(--spacing-cell)">仅在所在方法内 new</td></tr><tr><td style="padding:var(--spacing-cell)"><strong>匿名内部类</strong></td><td style="padding:var(--spacing-cell)">表达式中，无类名</td><td style="padding:var(--spacing-cell)">无</td><td style="padding:var(--spacing-cell)">同局部类</td><td style="padding:var(--spacing-cell)"><code>new SuperType(参数){...}</code></td></tr><tr><td style="padding:var(--spacing-cell)"><strong>静态内部类</strong></td><td style="padding:var(--spacing-cell)">类中，有 static</td><td style="padding:var(--spacing-cell)">同成员类</td><td style="padding:var(--spacing-cell)">只能访问外部<strong>静态</strong>成员</td><td style="padding:var(--spacing-cell)"><code>new Outer.Inner()</code>，无需外部对象</td></tr></tbody></table>
+<p style="text-indent:2em"><strong>成员内部类</strong>：访问自己成员用 <code>this.成员</code>，访问外部实例成员用 <code>外部类名.this.成员</code>；外部类可直接访问内部类所有成员。常用 private 封装专属辅助功能。</p>
+<p style="text-indent:2em"><strong>局部内部类</strong>：作用域从定义到块结束；可访问所在方法 final 或事实 final 的局部变量（赋值一次后不再变）；对象在堆区分配，离开方法仍有效；不能使用访问权限和 static。</p>
+<p style="text-indent:2em"><strong>匿名内部类</strong>：只需创建对象一次时不定义类名，通过继承父类或实现接口在表达式中同时定义和实例化。父类→括号传父类构造参数，接口→括号为空；<strong>无类名→不能定义构造方法</strong>；常用于事件监听器、回调、比较器。</p>
+<p style="text-indent:2em"><strong>静态内部类（嵌套类）</strong>：与成员内部类差异——可定义静态成员；只能访问外部静态成员；创建对象无需先创建外部对象。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：匿名内部类的 <code>this</code> 指匿名类对象；Lambda 的 <code>this</code> 指外部类对象（见下）。</p>
+<h2 id="sub-43" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">6.3 Lambda 表达式（掌握）</h2>
+<p style="text-indent:2em">Lambda（Java 8 引入）基于函数式接口，用简洁写法实现单一功能，解决匿名内部类的样板代码问题。结果是一个<strong>实现了函数式接口的对象</strong>。</p>
+<p style="text-indent:2em"><strong>语法</strong>：<code>(参数) -&gt; { 语句 }</code>，省略规则：</p>
+<ul><li>参数类型可省 → <code>(p1, p2)</code>；单参数可省小括号 → <code>p -&gt; {...}</code>；</li><li>方法体单语句可省大括号 → <code>p -&gt; 语句</code>；</li><li>单条 <code>return 表达式;</code> → <code>(p1,p2) -&gt; 返回值表达式</code>。</li></ul>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>Comparator&lt;Product&gt; c = (p1, p2) -&gt; Double.compare(p1.getSales(), p2.getSales());
+Arrays.sort(products, (p1, p2) -&gt; p1.getId().compareTo(p2.getId()));</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>变量作用域（易错高频）</strong>：Lambda 可使用外部局部变量，但必须是 <strong>final 或事实 final</strong>（初始化后不再赋值）。原因：局部变量在栈、Lambda 对象在堆，生命周期不同。<strong>不能修改</strong>外部局部变量；<strong>不能用</strong>会被修改的变量（如 for 循环 i）。<strong>Lambda 没有自己的 this</strong>，其中 this 指创建它的实例方法的隐式参数（外部类对象）；静态方法中无 this，Lambda 不能用 this。</p>
+<p style="text-indent:2em"><strong>预定义函数式接口（java.util.function，了解）</strong>：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">接口</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">抽象方法</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">常用默认方法</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">用途</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">Consumer&lt;T&gt;</td><td style="padding:var(--spacing-cell)"><code>void accept(T t)</code></td><td style="padding:var(--spacing-cell)">andThen</td><td style="padding:var(--spacing-cell)">消费数据</td></tr><tr><td style="padding:var(--spacing-cell)">Supplier&lt;T&gt;</td><td style="padding:var(--spacing-cell)"><code>T get()</code></td><td style="padding:var(--spacing-cell)">—</td><td style="padding:var(--spacing-cell)">供应数据</td></tr><tr><td style="padding:var(--spacing-cell)">Predicate&lt;T&gt;</td><td style="padding:var(--spacing-cell)"><code>boolean test(T t)</code></td><td style="padding:var(--spacing-cell)">and/or/negate</td><td style="padding:var(--spacing-cell)">判断</td></tr><tr><td style="padding:var(--spacing-cell)">Function&lt;T,R&gt;</td><td style="padding:var(--spacing-cell)"><code>R apply(T t)</code></td><td style="padding:var(--spacing-cell)">andThen/compose</td><td style="padding:var(--spacing-cell)">转换</td></tr></tbody></table>
+<ul><li><code>f1.andThen(f2)</code> = 先 f1 后 f2（f2.apply(f1.apply(x))）；<code>f1.compose(f2)</code> = 先 f2 后 f1。</li><li>基本类型专用接口：<code>IntConsumer</code>、<code>IntPredicate</code>、<code>ToIntFunction&lt;T&gt;</code> 等（因泛型不能接收基本类型）。</li><li>Bi 系列：<code>BiFunction&lt;T,U,R&gt;</code>、<code>BiConsumer&lt;T,U&gt;</code>、<code>BiPredicate&lt;T,U&gt;</code>；同类型转换用 <code>UnaryOperator&lt;T&gt;</code>。</li></ul>
+<p style="text-indent:2em"><strong>方法引用（四种，必背）</strong>—— Lambda 方法体只调用一个方法时可简写为方法引用：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">种类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">Lambda 原型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">格式</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">示例</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">① 对象引用实例方法</td><td style="padding:var(--spacing-cell)"><code>(参数) -&gt; 对象.实例方法(参数)</code></td><td style="padding:var(--spacing-cell)"><code>对象::实例方法</code></td><td style="padding:var(--spacing-cell)"><code>System.out::println</code></td></tr><tr><td style="padding:var(--spacing-cell)">② 类名引用实例方法</td><td style="padding:var(--spacing-cell)"><code>(p1,其它) -&gt; p1.实例方法(其它)</code></td><td style="padding:var(--spacing-cell)"><code>类名::实例方法</code></td><td style="padding:var(--spacing-cell)"><code>String::compareToIgnoreCase</code></td></tr><tr><td style="padding:var(--spacing-cell)">③ 类型名引用静态方法</td><td style="padding:var(--spacing-cell)"><code>(参数) -&gt; 类名.静态方法(参数)</code></td><td style="padding:var(--spacing-cell)"><code>类名::静态方法</code></td><td style="padding:var(--spacing-cell)"><code>Integer::valueOf</code></td></tr><tr><td style="padding:var(--spacing-cell)">④ 类名引用构造方法</td><td style="padding:var(--spacing-cell)"><code>(参数) -&gt; new 类名(参数)</code></td><td style="padding:var(--spacing-cell)"><code>类名::new</code></td><td style="padding:var(--spacing-cell)"><code>Person::new</code></td></tr></tbody></table>
+<h2 id="sub-44" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">6.4 本章易错点速查</h2>
+<ul><li>接口不能 new；接口引用只能调接口 + Object 方法。</li><li>修饰符省略：default/static/private 不能省；抽象方法 public abstract 可省；常量必须初始化。</li><li>静态方法不被继承；默认方法被继承为实例方法；接口不能定义与 Object 方法头相同的默认方法。</li><li>命名冲突：常量"引用不明确"；冲突默认方法必须覆盖；类方法优先于接口默认方法。</li><li>Comparable（一个参数、自然顺序）vs Comparator（两个参数、外部比较器）。</li><li>四种内部类的修饰符、访问范围、创建方式差异；匿名类无构造方法。</li><li>匿名类 this 指匿名对象；Lambda this 指外部对象（静态方法中无 this）。</li><li>Lambda 变量必须 final/事实 final，不能修改，不能用会被改的变量。</li><li>方法引用四种格式要能对应回 Lambda 原型。</li><li>andThen 先 f1 后 f2；compose 先 f2 后 f1。</li></ul>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-06.html">← 上一节</a>
+<a class="next" href="chapter-08.html">下一节：第 7 章 异常、断言和日志 →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

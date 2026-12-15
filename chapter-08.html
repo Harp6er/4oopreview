@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 7 章 异常、断言和日志 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab active" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">08</span><h1>第 7 章 异常、断言和日志</h1></section>
+<section class="content">
+<h2 id="sub-45" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.1 异常的概念与分类（掌握）</h2>
+<p style="text-indent:2em">程序三类错误：<strong>语法错误、运行错误、逻辑错误</strong>。异常处理解决<strong>运行错误</strong>，提高容错性与健壮性。异常发生时正常执行流程被中断，异常对象封装运行错误信息，都是 <code>java.lang.Throwable</code> 层次中某个类的实例。</p>
+<p style="text-indent:2em"><strong>按产生原因分三类</strong>：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">根类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">描述</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">处理方式</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">系统错误</td><td style="padding:var(--spacing-cell)">Error</td><td style="padding:var(--spacing-cell)">系统内部错误、资源耗尽</td><td style="padding:var(--spacing-cell)">较少发生，通知用户并稳妥结束</td></tr><tr><td style="padding:var(--spacing-cell)">运行异常</td><td style="padding:var(--spacing-cell)">RuntimeException</td><td style="padding:var(--spacing-cell)">编程错误：类型转换、下标越界、空指针等</td><td style="padding:var(--spacing-cell)">应用<strong>检测代码避免</strong></td></tr><tr><td style="padding:var(--spacing-cell)">异常（狭义）</td><td style="padding:var(--spacing-cell)">Exception（除 RuntimeException 系）</td><td style="padding:var(--spacing-cell)">与外部环境交互产生，如 IO 异常</td><td style="padding:var(--spacing-cell)"><strong>异常处理针对这类</strong></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>异常层次</strong>：<code>Throwable</code> → <code>Error</code>（免检）、<code>Exception</code> → <code>RuntimeException</code>（免检，含 IllegalArgumentException、InputMismatchException、NullPointerException、ArrayIndexOutOfBoundsException、ClassCastException 等）、其它异常（必检，含 IOException、FileNotFoundException 等）。</p>
+<p style="text-indent:2em"><strong>按编译器要求分两类（必背）</strong>：</p>
+<ul><li><strong>免检异常 unchecked</strong> = 系统错误 + 运行异常：程序中<strong>可以不编写</strong>处理代码。</li><li><strong>必检异常 checked</strong> = Exception 下除 RuntimeException 系：<strong>必须编写</strong>处理代码，否则编译错误。必检异常与运行环境有关，不能靠代码检测避免。</li></ul>
+<p style="text-indent:2em"><strong>Throwable 常用方法</strong>：<code>getMessage()</code>、<code>toString()</code>（返回"类名: 详细消息"）、<code>getStackTrace()</code>（<strong>第 1 个元素是栈顶/异常抛出位置</strong>）、<code>printStackTrace()</code>、<code>getCause()</code>。</p>
+<h2 id="sub-46" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.2 抛出异常 throw（掌握）</h2>
+<p style="text-indent:2em">异常处理的三种操作：<strong>抛出、声明、捕获</strong>（主要针对必检异常，也适用免检异常）。</p>
+<p style="text-indent:2em"><code>throw 异常类对象;</code> 立即结束方法运行，调用处不再继续，异常机制开始查找异常处理器（exception handler）。传统做法返回错误码（如 -1/null），但在无法区分合法/非法数据时不可用，Java 用抛异常作为备用结束方式。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public int sum(int... numbers) {
+    if (numbers.length == 0) {
+        throw new IllegalArgumentException("至少要提供一个整数"); // 免检异常
+    }
+    int result = 0;
+    for (int n : numbers) result += n;
+    return result;
+}</code></td></tr></tbody></table>
+<p style="text-indent:2em">方法抛出异常的四种情形：① throw 主动抛 ② 调用的方法向外抛 ③ 代码产生运行异常 ④ 虚拟机内部错误。必检异常二选一：<strong>声明异常</strong>或<strong>捕获异常</strong>。</p>
+<h2 id="sub-47" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.3 声明异常 throws（掌握）</h2>
+<p style="text-indent:2em">在<strong>方法头</strong>用 <code>throws</code> 声明方法可能抛出的必检异常类型，本质是<strong>异常传播</strong>——交给调用者处理。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>[修饰符] 返回类型 方法名(形参) [throws 异常类1, 异常类2] { ... }</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>规则（易考）</strong>：可声明多种异常；同一继承链的多个异常<strong>只声明最高层类</strong>即可。</p>
+<p style="text-indent:2em"><strong>子类覆盖父类方法（必背）</strong>：</p>
+<ul><li>父类方法<strong>未声明</strong>异常 → 子类方法<strong>也不能声明</strong>；</li><li>父类方法<strong>声明</strong>异常 → 子类可声明<strong>相同异常或其子类</strong>，也可<strong>不声明</strong>。</li></ul>
+<p style="text-indent:2em">throws 可用于实例/静态/构造/抽象/默认方法。适用：方法出错但自己处理则调用者不知情时，用声明通知调用者。</p>
+<h2 id="sub-48" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.4 捕获和处理 try-catch-finally（掌握，核心）</h2>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>try {
+    可能抛异常的语句;
+} catch (异常类1 变量) {
+    处理语句;
+} catch (异常类n 变量) {
+    处理语句;
+} finally {
+    语句;   // 释放资源
+}</code></td></tr></tbody></table>
+<ul><li><code>catch</code> 和 <code>finally</code> 可选，但<strong>不能同时省略</strong>；catch 块 = 异常处理器。</li><li>捕获条件：抛出的异常对象 <code>instanceof ExceptionType</code> 为 true 时被该 catch 捕获；捕获处理后该异常被<strong>消除</strong>。</li><li><strong>catch 顺序：子类在前、父类在后</strong>；<strong>只执行首个匹配</strong>的 catch；禁止空 catch（增加调试难度）。</li><li>多异常捕获：<code>catch (异常类1 | 异常类2 ex)</code>；处理后想继续传播用 <code>throw ex;</code>。</li></ul>
+<p style="text-indent:2em"><strong>try 执行三情况（必背）</strong>：</p>
+<ol><li><strong>无异常</strong>：跳过所有 catch，执行 finally，继续 try 后续语句。</li><li><strong>有异常且匹配</strong>：跳过 try 剩余语句，执行首个匹配 catch，执行 finally，继续后续语句。</li><li><strong>无匹配或 catch 重新抛出</strong>：执行 finally，<strong>try 后续语句不再执行</strong>，异常继续传播。</li></ol>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>finally 执行时机（高频易错）</strong>：只要存在 finally，<strong>三种情况都执行</strong>；即使前面有 <code>return</code> 也在返回前执行；<strong>唯一不执行的情况是调用 <code>System.exit()</code></strong>。finally 中再 return 会屏蔽前面的 return。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public static void main(String[] args) {
+    try (Scanner input = new Scanner(System.in)) {
+        // try-with-resources 自动关闭资源
+        try {
+            int result = sum("data.txt");
+            System.out.println(result);
+        } catch (FileNotFoundException e) {
+            System.out.println("错误的文件名");
+        } catch (InputMismatchException e) {
+            System.out.println("文件中存在非整数");
+        } catch (Exception e) {
+            System.out.println("发生异常: " + e);
+        }
+    }
+}</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>自定义异常类</strong>：优先用标准库异常；自定义时<strong>应是必检异常</strong>（继承 Exception 或其后代，不含 RuntimeException），一般至少定义两个构造方法（无参 + 带描述信息参数）。</p>
+<p style="text-indent:2em"><strong>异常处理建议（8 条要点）</strong>：避免过度捕获（不用 Exception 一网打尽）、不向用户展示异常栈、不屏蔽忽略异常、适当用 finally 释放资源、用校验避免异常、合理控制 try 块规模、合理选择声明与捕获、<strong>异常不用于正常业务流程控制</strong>（创建/捕获异常有性能损耗）。</p>
+<h2 id="sub-49" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.5 断言（了解）</h2>
+<p style="text-indent:2em">断言是开发/测试期的<strong>调试工具</strong>，在代码中插入检查点确保条件满足，用于调试<strong>内部逻辑</strong>，<strong>不用于处理程序运行错误</strong>。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>assert 条件;
+assert 条件 : 表达式;   // 表达式值作为 AssertionError 的消息</code></td></tr></tbody></table>
+<p style="text-indent:2em">条件为 false 抛 <strong><code>AssertionError</code></strong>（Error 系，免检）。<strong>默认断言是禁用的</strong>，所有 assert 被直接忽略。</p>
+<ul><li>启用：<code>java -ea[:包名...|:类名] 主类</code>（-enableassertions），无后缀全局启用；<code>-ea:包名...</code> 递归含子包；<code>-ea:...</code> 默认包。</li><li>禁用：<code>java -da[...]</code>；系统类用 <code>-esa</code>/<code>-dsa</code>。</li><li>组合：从左到右后者覆盖前者；范围有包含关系时<strong>小范围优先</strong>；启用/禁用<strong>无需重新编译</strong>。</li></ul>
+<p style="text-indent:2em">使用原则：只在开发测试阶段用，软件投入运行后禁用；只定位内部错误，不做业务逻辑，不通知可恢复错误。</p>
+<h2 id="sub-50" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.6 日志（了解）</h2>
+<p style="text-indent:2em">日志是系统运行过程中主动记录的结构化/文本化记录，是系统运行的"黑匣子"，用于问题排查、性能监测、安全审计等。</p>
+<p style="text-indent:2em"><strong>日志框架两类</strong>：<strong>日志门面</strong> SLF4J（只提供 API，可切换底层）；<strong>日志实现</strong> Logback、Log4j2（真正输出）。Java 原生日志在 <code>java.util.logging</code>。</p>
+<p style="text-indent:2em"><strong>原生体系</strong>：Logger（接收分发）、LogRecord（数据载体）、Handler（输出目标）、Level（级别）、Filter（细粒度过滤）、Formatter（格式化）。流程：Logger 封装 LogRecord→校验级别→Filter 过滤→发给所有 Handler→Handler 二次过滤→Formatter 格式化→输出。</p>
+<p style="text-indent:2em"><strong>七个标准级别（高到低，必背）</strong>：SEVERE &gt; WARNING &gt; INFO &gt; CONFIG &gt; FINE &gt; FINER &gt; FINEST；辅助 ALL/OFF。<strong>默认只记录前三级（SEVERE、WARNING、INFO，默认级别 INFO）</strong>。</p>
+<p style="text-indent:2em"><strong>获取 Logger</strong>：<code>Logger.getLogger(类名.class.getName())</code>（用类名作名字，<strong>同名 Logger 全局唯一</strong>，用 static 引用防 GC）；<code>Logger.getGlobal()</code> 全局对象。</p>
+<p style="text-indent:2em"><strong>记录方法</strong>：<code>log(Level, msg[, param])</code>；各级别专用 <code>severe/warning/info/...</code>（不能用附加参数）；<code>logp</code> 显式指定调用类和方法。方法调用日志 <code>entering/exiting</code> 生成 <strong>FINER</strong> 级别 ENTRY/RETURN 记录；异常日志 <code>throwing</code> 生成 FINER 级别 THROW 记录。</p>
+<p style="text-indent:2em"><strong>配置</strong>：推荐 <code>.properties</code> 配置文件（默认 <code>JDK/conf/logging.properties</code>），自定义用 <code>-Djava.util.logging.config.file=文件</code>。FileHandler 默认 ALL + XMLFormatter；ConsoleHandler 默认 INFO + SimpleFormatter。</p>
+<h2 id="sub-51" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.7 本章易错点速查</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易混点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键区别</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">throw vs throws</td><td style="padding:var(--spacing-cell)">throw 是<strong>语句</strong>在方法体内抛异常对象；throws 是<strong>方法头声明</strong>异常类型</td></tr><tr><td style="padding:var(--spacing-cell)">checked vs unchecked</td><td style="padding:var(--spacing-cell)">免检 = Error 系 + RuntimeException 系；必检 = Exception 下其它（必须处理）</td></tr><tr><td style="padding:var(--spacing-cell)">Error vs Exception</td><td style="padding:var(--spacing-cell)">Error 系统内部错误（免检，稳妥结束）；Exception 应用与外部交互（处理重点）</td></tr><tr><td style="padding:var(--spacing-cell)">finally 执行时机</td><td style="padding:var(--spacing-cell)">三种情况都执行、return 前也执行；仅 System.exit() 不执行</td></tr><tr><td style="padding:var(--spacing-cell)">catch 顺序</td><td style="padding:var(--spacing-cell)">子类在前父类在后；只执行首个匹配；禁止空 catch</td></tr><tr><td style="padding:var(--spacing-cell)">断言默认状态</td><td style="padding:var(--spacing-cell)">默认禁用；-ea 启用、-da 禁用；系统类 -esa/-dsa；抛 AssertionError</td></tr><tr><td style="padding:var(--spacing-cell)">断言用途</td><td style="padding:var(--spacing-cell)">只定位内部错误，不做业务逻辑；投入运行后禁用</td></tr><tr><td style="padding:var(--spacing-cell)">日志级别顺序</td><td style="padding:var(--spacing-cell)">SEVERE&gt;WARNING&gt;INFO&gt;CONFIG&gt;FINE&gt;FINER&gt;FINEST；默认记录前三级</td></tr><tr><td style="padding:var(--spacing-cell)">日志方法级别</td><td style="padding:var(--spacing-cell)">entering/exiting/throwing 都是 FINER，前缀 ENTRY/RETURN/THROW</td></tr><tr><td style="padding:var(--spacing-cell)">Logger 单例</td><td style="padding:var(--spacing-cell)">同名 Logger 全局唯一；用 static 引用防 GC</td></tr><tr><td style="padding:var(--spacing-cell)">门面 vs 实现</td><td style="padding:var(--spacing-cell)">SLF4J 门面；Logback/Log4j2 实现</td></tr></tbody></table>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-07.html">← 上一节</a>
+<a class="next" href="chapter-09.html">下一节：第 8 章 泛型程序设计 →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 3 章 Java 语言进阶 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab active" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">04</span><h1>第 3 章 Java 语言进阶</h1></section>
+<section class="content">
+<h2 id="sub-19" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.1 选择结构（掌握）</h2>
+<p style="text-indent:2em"><strong>if 语句</strong>：条件必须是 boolean。单分支 <code>if (条件) {...}</code>、双分支 <code>if...else</code>、多分支 <code>if...else if...else</code>。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：<strong>else 悬挂匹配</strong>——else 总与同一块中其前面最近的、尚未匹配的 if 配对；省略大括号时 if/else 只控制紧随的第一条语句。务必用 <code>{}</code> 明确层次。</p>
+<p style="text-indent:2em"><strong>switch 语句</strong>（支持 char/byte/short/int/String/枚举，Java 21 起允许任意引用类型）：</p>
+<ul><li><strong>传统冒号形式</strong>：<code>case value: statements; break;</code>，<strong>无 break 会贯穿（fall-through）</strong>到下一个 case；default 可选。</li><li><strong>箭头形式（推荐）</strong>：<code>case value -&gt; statements;</code>，<strong>无需 break</strong>，自动结束；支持模式匹配与 when 守卫。</li></ul>
+<p style="text-indent:2em"><strong>switch 表达式</strong>（JDK 14 正式，必须用箭头或 yield，必须有 default，是表达式要接收返回值，结尾 <code>};</code>）：</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>int days = switch (month) {
+    case 1, 3, 5, 7, 8, 10, 12 -&gt; 31;
+    case 4, 6, 9, 11 -&gt; 30;
+    case 2 -&gt; {
+        if (year % 4 == 0 &amp;&amp; year % 100 != 0 || year % 400 == 0) yield 29; // 闰年
+        else yield 28;
+    }
+    default -&gt; -1;
+};</code></td></tr></tbody></table>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>闰年口诀</strong>：<code>year % 4 == 0 &amp;&amp; year % 100 != 0 || year % 400 == 0</code>（四年一闰，百年不闰，四百年再闰）。 <strong>yield vs break</strong>：yield 用于 switch <strong>表达式</strong>返回值；break 用于 switch <strong>语句</strong>跳出，不可混用。</p>
+<h2 id="sub-20" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.2 循环结构（掌握）</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">循环</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">语法</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">特点</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">while</td><td style="padding:var(--spacing-cell)"><code>while (条件) { 循环体 }</code></td><td style="padding:var(--spacing-cell)">先判断后执行，可能一次都不执行</td></tr><tr><td style="padding:var(--spacing-cell)">do-while</td><td style="padding:var(--spacing-cell)"><code>do { 循环体 } while (条件);</code></td><td style="padding:var(--spacing-cell)">先执行后判断，<strong>至少执行一次</strong>；结尾分号不能省</td></tr><tr><td style="padding:var(--spacing-cell)">for</td><td style="padding:var(--spacing-cell)"><code>for (初始操作; 条件; 迭代后操作) { 循环体 }</code></td><td style="padding:var(--spacing-cell)">三部分可省略但分号不能省；条件省略默认 true</td></tr></tbody></table>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：<code>for (int i=0; ...)</code> 头部声明的变量出了 for 块不可见；循环体必须包含改变循环条件的语句，否则死循环。</p>
+<p style="text-indent:2em"><strong>循环嵌套</strong>：外层每迭代一次，内层必须完整执行一次；各循环必须完整包含，不允许交叉。</p>
+<p style="text-indent:2em"><strong>break / continue</strong>：</p>
+<ul><li><code>break [标号]</code>：终止标号指明的循环，省略标号则终止最内层循环。</li><li><code>continue [标号]</code>：跳过本次迭代剩余语句，重新判断条件；<strong>for 中会先执行"迭代后操作"再判断条件</strong>；while/do-while 中继续前必须手动改变条件否则死循环。</li><li>标号定义：<code>outer: for (...) {...}</code>，<code>break outer;</code> 直接跳出外层。</li></ul>
+<h2 id="sub-21" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.3 数组（掌握）</h2>
+<p style="text-indent:2em"><strong>数组是对象</strong>。使用三步：声明数组变量 → 创建数组对象 → 使用元素。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>double[] myList = new double[200];       // 声明并创建
+int[] array = {1, 2, 3, 4};              // 声明时初始化
+array = new int[] {1, 2, 3, 4, 5};       // 创建时初始化，[] 中不能指定大小</code></td></tr></tbody></table>
+<ul><li>下标从 <strong>0</strong> 开始，最后元素下标 <code>length - 1</code>；越界抛 <code>ArrayIndexOutOfBoundsException</code>。</li><li><strong>默认值</strong>：整型 0，浮点 0.0，char <code>\u0000</code>，boolean false，引用类型 null。</li><li><strong>数组变量赋值 = 引用同一对象</strong>：<code>int[] b = a;</code> 不是复制。复制用 <code>Arrays.copyOf</code> 或 <code>System.arraycopy(源, srcPos, 目标, tarPos, length)</code>。</li></ul>
+<p style="text-indent:2em"><strong>for-each（增强 for）</strong>：<code>for (元素类型 变量 : 数组) {...}</code>，<strong>只读遍历</strong>，不能改元素值、不能用于赋值填充。</p>
+<p style="text-indent:2em"><strong>Arrays 工具类</strong>（java.util.Arrays，静态方法）：<code>sort(a[,from,to])</code>、<code>binarySearch(a,key)</code>（数组须升序，返回负数表示没找到）、<code>equals(a,b)</code>、<code>compare(a,b)</code>（字典序）、<code>copyOf(a,newLen)</code>、<code>copyOfRange(a,from,to)</code>、<code>toString(a)</code>、<code>deepToString(多维数组)</code>。</p>
+<p style="text-indent:2em"><strong>多维数组是"数组的数组"</strong>：<code>int[][] x = new int[3][4];</code> 可整体创建，也可分步创建不规则数组 <code>int[][] y = new int[3][]; y[0] = new int[3];</code>。<code>y.length</code> 是行数，<code>y[0].length</code> 是该行列数。</p>
+<p style="text-indent:2em"><strong>冒泡排序模板</strong>：</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>for (int i = 0; i &lt; array.length - 1; i++) {          // 趟数
+    for (int j = 0; j &lt; array.length - 1 - i; j++) {  // 每趟比较次数
+        if (array[j] &gt; array[j + 1]) {                // &gt; 升序，&lt; 降序
+            int temp = array[j];
+            array[j] = array[j + 1];
+            array[j + 1] = temp;
+        }
+    }
+}</code></td></tr></tbody></table>
+<h2 id="sub-22" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.4 字符串（掌握）</h2>
+<p style="text-indent:2em"><strong>String 对象不可变（重点）</strong>：创建后内容不能改变，所有"修改"操作都生成<strong>新对象</strong>，原对象不变；必须接收返回值 <code>s = s.replace(...)</code>。</p>
+<p style="text-indent:2em"><strong>规范字符串对象</strong>：内容相同的字符串字面量在常量池中创建唯一对象，后续直接复用。<code>==</code> 比较引用（是否同一对象），比较<strong>内容</strong>必须用 <code>equals</code>。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>String s1 = "abc";
+String s2 = new String(new char[]{'a','b','c'});
+String s3 = s2.intern();     // intern：常量池有则返回规范对象，无则加入并返回
+System.out.println(s1 == s2);      // false
+System.out.println(s1 == s3);      // true</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>String 常用方法</strong>：<code>length()</code>、<code>isEmpty()</code>、<code>isBlank()</code>（空串或纯空白）、<code>charAt(i)</code>、<code>substring(begin[,end])</code>（含头不含尾）、<code>indexOf/lastIndexOf</code>（找不到返回 -1）、<code>startsWith/endsWith</code>、<code>equals/equalsIgnoreCase</code>、<code>compareTo</code>、<code>replace/replaceAll/replaceFirst</code>、<code>split(regex[,limit])</code>、<code>trim</code>、<code>strip</code>、<code>toUpperCase/toLowerCase</code>、<code>join</code>、<code>repeat</code>、<code>matches(regex)</code>、静态 <code>valueOf</code>。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：数组用属性 <code>arr.length</code>，String 用方法 <code>s.length()</code>。</p>
+<p style="text-indent:2em"><strong>StringBuilder / StringBuffer（可变字符串，了解）</strong>：对象可变，修改直接作用于原对象，支持链式调用（<code>append/insert/delete/replace/reverse</code>）。区别：<strong>StringBuilder 线程不安全但快（单线程首选）</strong>，StringBuffer 线程安全。<code>length()</code> 实际字符数，<code>capacity()</code> 容量（默认 16），扩容 <code>max(原容量×2+2, min)</code>。</p>
+<h2 id="sub-23" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.5 正则表达式（掌握）</h2>
+<p style="text-indent:2em">正则是由普通字符、字符类、元字符、量词、分组组成的<strong>模板字符串</strong>。Java 字符串中反斜杠要写两份：<code>\d</code> → <code>"\\d"</code>。<code>String.matches(regex)</code> 要求<strong>整体匹配</strong>。</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类别</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">语法</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">字符类</td><td style="padding:var(--spacing-cell)"><code>[abc]</code>、<code>[^abc]</code>（补集）、<code>[a-z]</code>（范围）、<code>[a-d[m-p]]</code>（并集）、<code>[a-z&amp;&amp;[def]]</code>（交集）、<code>[a-z&amp;&amp;[^bc]]</code>（差集）</td></tr><tr><td style="padding:var(--spacing-cell)">元字符</td><td style="padding:var(--spacing-cell)"><code>.</code>（任意）、<code>\d</code>（数字）、<code>\D</code>（非数字）、<code>\s</code>（空白）、<code>\S</code>、<code>\w</code>（单词字符 <code>[a-zA-Z_0-9]</code>）、<code>\W</code></td></tr><tr><td style="padding:var(--spacing-cell)">量词</td><td style="padding:var(--spacing-cell)"><code>X?</code>（0 或 1）、<code>X*</code>（0+）、<code>X+</code>（1+）、<code>X{n}</code>（恰好 n）、<code>X{n,}</code>（≥n）、<code>X{n,m}</code>（n~m）</td></tr><tr><td style="padding:var(--spacing-cell)">分组</td><td style="padding:var(--spacing-cell)"><code>(ab)</code>、`(ab</td><td style="padding:var(--spacing-cell)">xy)`（多选一），可配合量词</td></tr></tbody></table>
+<p style="text-indent:2em"><strong>Pattern 与 Matcher</strong>：<code>Pattern p = Pattern.compile(regex); Matcher m = p.matcher(str);</code>。三种匹配操作：<code>matches()</code>（整体匹配）、<code>lookingAt()</code>（开头匹配）、<code>find()</code>（查找任意子串）；配合 <code>start()/end()/group()</code> 获取匹配位置与内容。正则默认<strong>贪婪匹配</strong>。</p>
+<h2 id="sub-24" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.6 本章易错点速查</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易混点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">else 悬挂</td><td style="padding:var(--spacing-cell)">else 与最近的未匹配 if 配对，务必用 <code>{}</code></td></tr><tr><td style="padding:var(--spacing-cell)">fall-through</td><td style="padding:var(--spacing-cell)">传统 switch 无 break 会贯穿，箭头形式不会</td></tr><tr><td style="padding:var(--spacing-cell)">switch 语句 vs 表达式</td><td style="padding:var(--spacing-cell)">表达式必须有 default、要接收返回值、用 yield、结尾分号</td></tr><tr><td style="padding:var(--spacing-cell)">break vs continue</td><td style="padding:var(--spacing-cell)">break 终止整个循环；continue 跳过本次迭代</td></tr><tr><td style="padding:var(--spacing-cell)">数组变量赋值</td><td style="padding:var(--spacing-cell)"><code>b = a</code> 共享同一对象，复制用 Arrays.copyOf/System.arraycopy</td></tr><tr><td style="padding:var(--spacing-cell)">length vs length()</td><td style="padding:var(--spacing-cell)">数组是属性，String 是方法</td></tr><tr><td style="padding:var(--spacing-cell)">== vs equals</td><td style="padding:var(--spacing-cell)">String 比较内容必须用 equals</td></tr><tr><td style="padding:var(--spacing-cell)">String 不可变</td><td style="padding:var(--spacing-cell)">修改生成新对象，必须接收返回值</td></tr><tr><td style="padding:var(--spacing-cell)">StringBuilder vs StringBuffer</td><td style="padding:var(--spacing-cell)">前者线程不安全快、后者安全；单线程用前者</td></tr><tr><td style="padding:var(--spacing-cell)">for-each</td><td style="padding:var(--spacing-cell)">只读遍历，不能改元素值</td></tr><tr><td style="padding:var(--spacing-cell)">正则反斜杠</td><td style="padding:var(--spacing-cell)">Java 字符串中写两份 <code>"\\d"</code></td></tr></tbody></table>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-03.html">← 上一节</a>
+<a class="next" href="chapter-05.html">下一节：第 4 章 对象和类 →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

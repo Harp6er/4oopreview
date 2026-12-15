@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 5 章 继承和多态 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab active" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">06</span><h1>第 5 章 继承和多态</h1></section>
+<section class="content">
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">本章主线：<strong>继承（代码复用）→ 方法覆盖（行为定制）→ 类型转换/多态（运行时分派）→ Object 通用方法 → 抽象类（规范+复用）</strong>。</p>
+<h2 id="sub-34" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.1 类的继承（掌握）</h2>
+<p style="text-indent:2em">从现有类定义新类叫<strong>继承</strong>，新类=子类（派生类），已有类=父类（超类/基类）。子类继承父类中<strong>可访问的成员</strong>并扩展特有成员；父类 private 成员未被继承（"好像不存在"），但可通过继承来的访问器/修改器间接使用。设计原则：最一般的方法放父类，特殊的放子类。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public class Student extends Person {
+    private String major;   // 子类新增成员
+}</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>Java 只支持类的单继承</strong>；不写 extends 时默认继承 <code>java.lang.Object</code>。</p>
+<p style="text-indent:2em"><strong>子类构造方法（高频考点）</strong>：</p>
+<ul><li>父类构造方法<strong>不被继承</strong>，但子类创建对象时<strong>必须调用</strong>父类构造方法（初始化父类实例变量）。</li><li>子类构造方法<strong>第 1 条语句</strong>写 <code>super(实参列表)</code> 或 <code>super()</code>；参数按匹配选择父类构造。</li><li>若第 1 句是 <code>this(...)</code>（调本类其它构造），则不再直接写 super，但必须保证至少有一个构造直接或间接调用到父类构造。</li><li>若两者都没写，编译器自动加 <code>super();</code>（调父类无参构造）——所以父类最好提供无参构造，否则报错。</li><li><code>super(...)</code> 和 <code>this(...)</code> 都必须是第 1 句，二者互斥。</li></ul>
+<p style="text-indent:2em"><strong>方法覆盖 override（重写，必背）</strong>：父类继承来的实例方法对子类不适用时改写方法体。规则：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">项目</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">规则</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">方法名</td><td style="padding:var(--spacing-cell)">与父类被覆盖方法同名</td></tr><tr><td style="padding:var(--spacing-cell)">返回类型</td><td style="padding:var(--spacing-cell)">基本类型/void 必须相同；引用类型相同或是其子类（协变返回）</td></tr><tr><td style="padding:var(--spacing-cell)">访问权限</td><td style="padding:var(--spacing-cell)">子类权限 ≥ 父类（不能缩小）</td></tr><tr><td style="padding:var(--spacing-cell)">抛出异常</td><td style="padding:var(--spacing-cell)">子类不能声明新的/更宽的异常</td></tr><tr><td style="padding:var(--spacing-cell)">形参</td><td style="padding:var(--spacing-cell)">个数、类型必须完全相同</td></tr></tbody></table>
+<p style="text-indent:2em"><strong>@Override 注解</strong>：可选但强烈建议——编译时检查覆盖规则、提高可读性、避免拼写错误、父类签名变化时提醒。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>覆盖的边界（易错）</strong>：覆盖只针对<strong>已继承的实例方法</strong>。父类 private 实例方法未被继承，子类同签名方法是"新方法"不是覆盖；父类<strong>静态方法</strong>不能被覆盖（属于类）；final 方法不能覆盖。 <strong>覆盖 vs 重载</strong>：覆盖是父子类之间、签名相同、运行时多态；重载是同一类、形参不同、编译期确定、与继承无关。</p>
+<p style="text-indent:2em"><strong>super 的两种用法</strong>：<code>super(实参表)</code>（构造方法第 1 句调父类构造）；<code>super.实例方法/成员变量</code>（访问继承成员）。对<strong>未覆盖</strong>的方法 <code>this.xxx()</code> 与 <code>super.xxx()</code> 等价；对<strong>已覆盖</strong>的方法，调父类版本只能用 <code>super.</code>（写 this 会递归死循环）。<strong>this 是引用可赋值；super 是关键字不可赋值</strong>。</p>
+<p style="text-indent:2em"><strong>final 关键字</strong>：<code>final class</code> 禁止被继承；<code>final 方法</code> 可继承但不可覆盖（编译器不需动态绑定，更高效）；<code>final 变量</code> 是命名常量。</p>
+<h2 id="sub-35" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.2 对象类型转换（掌握）</h2>
+<p style="text-indent:2em"><strong>本质</strong>：对象引用（地址）的类型转换，<strong>对象本身类型不变</strong>，只能在同一继承链上的类之间转换。</p>
+<ul><li><strong>向上转型（自动）</strong>：父类引用 ← 子类对象，自动完成。通过父类引用<strong>只能调用父类中定义的方法</strong>，不能调子类扩展方法。任何对象都可自动转 Object。</li><li><strong>向下转型（强制）</strong>：子类引用 ← 父类对象，需 <code>(类型)</code> 强转。把父类对象强转成子类引用语法允许但运行时抛 <code>ClassCastException</code>。无继承关系的两个类之间不能转换（编译错误）。</li></ul>
+<p style="text-indent:2em"><strong>instanceof 检测</strong>：<code>对象引用 instanceof 类或接口</code> 返回 boolean，为 true 的三种情况：对象的类 == 右边类、是右边类的后代、实现了右边接口。引用变量定义类型与右边必须在同一继承链，否则编译错误。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>Person person = new Student(...);
+if (person instanceof Student) {              // 先检测
+    Student stu = (Student) person;           // 再强转
+}
+// Java 16+ 模式匹配：if (person instanceof Student stu) { ... }  // stu 自动转型赋值</code></td></tr></tbody></table>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><code>instanceof</code> 判断"是不是 X 或 X 的后代"；<code>对象.getClass() == X.class</code> 精确判断"正好是 X 类"。</p>
+<h2 id="sub-36" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.3 多态性（掌握，核心）</h2>
+<p style="text-indent:2em"><strong>定义</strong>：继承层次中不同类的对象收到同一消息做出不同响应，运行时根据<strong>对象实际类型</strong>决定执行哪个方法。</p>
+<p style="text-indent:2em"><strong>方法调用绑定</strong>：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">绑定类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">时机</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">适用方法</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">静态绑定（前期/编译期）</td><td style="padding:var(--spacing-cell)">编译阶段</td><td style="padding:var(--spacing-cell)">static、final、private 方法</td></tr><tr><td style="padding:var(--spacing-cell)">动态绑定（后期/运行时）</td><td style="padding:var(--spacing-cell)">运行期按对象类型</td><td style="padding:var(--spacing-cell)">无 static/final/private 修饰的<strong>实例方法</strong></td></tr></tbody></table>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>最高频易错</strong>：绑定依据是<strong>对象的实际类型</strong>，不是引用变量的定义类型。</p>
+<p style="text-indent:2em"><strong>多态实现三要素（背诵）</strong>：① <strong>继承</strong>（基础）② <strong>方法覆盖</strong>（表现）③ <strong>向上类型转换</strong>（父类引用指向子类对象）。理论基础是 <strong>is-a 规则</strong> 和 <strong>里氏替换原则 LSP</strong>（需要父类对象的地方都可用子类对象替换）。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public static void sayHi(Person person) {
+    System.out.println(person.greet());   // 根据传入对象的实际类型调用对应 greet
+}
+Person[] members = { new Teacher("张三"), new Student("李四") };
+for (Person m : members) sayHi(m);        // 多态调用</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>多态优势</strong>：代码重用、扩展性、降低耦合、符合开闭原则、支持设计模式。核心是<strong>用通用代码处理不同对象类型</strong>，新增类型只需新增实现类，不改调用代码。用多态替换 <code>if-else</code> 类型判断分支。</p>
+<h2 id="sub-37" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.4 Object 类（掌握）</h2>
+<p style="text-indent:2em">Java 继承树以 <code>java.lang.Object</code> 为<strong>根类</strong>，所有类（含数组）都继承它。Object 无数据成员，有 1 个无参构造 + 11 个实例方法。<code>native</code> 表示方法由本地代码（C/C++）实现。</p>
+<p style="text-indent:2em"><strong>常用方法</strong>：<code>getClass()</code>（获取运行时类型）、<code>wait/notify/notifyAll</code>（线程锁）、<code>toString()</code>、<code>equals(Object)</code>、<code>hashCode()</code>、<code>clone()</code>、<code>finalize()</code>（已废弃）。</p>
+<p style="text-indent:2em"><strong>toString</strong>：Object 默认返回 <code>类名@哈希十六进制</code>；建议所有子类覆盖，返回"类名 + 主要属性值"，用 <code>getClass().getName()</code> 而非硬编码。字符串拼接对象时隐式调用 toString。</p>
+<p style="text-indent:2em"><strong>equals 覆盖标准步骤（背诵）</strong>：</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>@Override
+public boolean equals(Object other) {
+    if (this == other) return true;                        // ① 同一对象
+    if (other == null) return false;                       // ② 参数 null
+    if (this.getClass() != other.getClass()) return false;// ③ 类不同
+    Course c = (Course) other;                            // ④ 强转
+    return Double.compare(this.credit, c.credit) == 0 &amp;&amp;  // ⑤ 浮点用 Double.compare
+           Objects.equals(this.name, c.name);             //    引用用 Objects.equals
+}</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>hashCode</strong>：对象相等则哈希码应相同。<strong>重写 equals 必须重写 hashCode（必考）</strong>，且用同一组实例变量。用 <code>Objects.hash(...)</code> 生成。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">讲义表述：x.equals(y) 与 x.hashCode()==y.hashCode() 同时为真或同时为假。标准规范更宽松：equals 相等则 hashCode 必须相等，但 hashCode 相等（碰撞）时 equals 可以不等。</p>
+<p style="text-indent:2em"><strong>clone 克隆契约</strong>：<code>x.clone() != x</code>、<code>x.clone().getClass() == x.getClass()</code>、<code>x.clone().equals(x)</code>。覆盖三要素：① 实现 <code>Cloneable</code> 接口（标记接口）② 用 public 扩大访问 ③ <code>super.clone()</code> 返回并处理 <code>CloneNotSupportedException</code>。<strong>浅克隆</strong>直接 super.clone()（引用成员共享）；<strong>深克隆</strong>连同引用成员指向的对象也复制。</p>
+<h2 id="sub-38" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.5 抽象类（掌握）</h2>
+<p style="text-indent:2em"><strong>背景</strong>：继承层次中上层概念抽象，某些实例方法无法给出具体实现（如 MusicFile 的 play/stop），这类类定义为抽象类。作用：作为公共父类，规范子类接口、定义通用逻辑，<strong>本身不能实例化</strong>。</p>
+<p style="text-indent:2em"><strong>抽象类定义与 7 条规则（背诵）</strong>：</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public abstract class Shape2D {
+    protected String color;
+    public Shape2D(String color) { this.color = color; }
+    public abstract void draw();   // 抽象方法：无方法体，分号结束
+}</code></td></tr></tbody></table>
+<ol><li>含抽象方法的类必须用 <code>abstract</code> 修饰为抽象类；但抽象类<strong>可以没有抽象方法</strong>。</li><li>抽象方法不能用 private，用 public 或 protected。</li><li>抽象类结构与普通类相同：可有构造方法、成员变量、成员方法。</li><li><strong>不能实例化</strong>（不能 new）。</li><li>可以声明引用变量指向子类对象。</li><li>可继承父类、可派生子类。</li><li>子类可把抽象方法覆盖为非抽象方法。</li></ol>
+<p style="text-indent:2em"><strong>派生子类规则（必考）</strong>：子类<strong>覆盖全部抽象方法</strong>→子类是具体类（可实例化）；<strong>未覆盖全部</strong>→子类仍是抽象类（须加 abstract）。</p>
+<p style="text-indent:2em"><strong>抽象类应用</strong>：定义公共接口、代码复用、强制子类遵循结构、实现设计模式、隐藏细节、实现多态。新增子类无需改动现有代码（如新增 Ellipse2D 只需继承 Shape2D 覆盖 draw）。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>抽象类 vs 接口</strong>：抽象类 <code>abstract class</code>，可含构造方法、成员变量、具体+抽象方法，<strong>单继承</strong>（extends），表达 is-a；接口 <code>interface</code>，无构造方法，可 implements <strong>多个</strong>，表达"能力规范"。二者都不能实例化，都支持多态。</p>
+<h2 id="sub-39" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.6 使用继承的建议（了解）</h2>
+<ol><li>把子类公共方法/数据放父类；无对应实现算法时用抽象类+抽象方法。</li><li>合理使用 protected（它在一定程度上破坏封装，同包所有类都能访问）。</li><li><strong>不要过度使用继承</strong>：确认真正的 is-a 关系；不能让子类获得不属于它的行为（如"栈 is-a 线性表"但派生会让栈获得任意位置插入的不当能力，正确做法是用<strong>聚合</strong>）。</li><li>子类覆盖不要改变父类方法的预期行为（如 equals/hashCode 契约）。</li><li>用多态替换类型判断分支。</li></ol>
+<h2 id="sub-40" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.7 本章易错点速查</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易混点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键区分</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">覆盖 vs 重载</td><td style="padding:var(--spacing-cell)">覆盖：父子类、签名同、运行时多态；重载：同类、形参不同、编译期</td></tr><tr><td style="padding:var(--spacing-cell)">覆盖 vs 隐藏</td><td style="padding:var(--spacing-cell)">静态方法/private 方法"同签名"不是覆盖</td></tr><tr><td style="padding:var(--spacing-cell)">this vs super</td><td style="padding:var(--spacing-cell)">this 是引用可赋值；super 是关键字；已覆盖方法调父类版只能用 super</td></tr><tr><td style="padding:var(--spacing-cell)">向上 vs 向下转型</td><td style="padding:var(--spacing-cell)">向上自动；向下强制且先 instanceof 检查，否则 ClassCastException</td></tr><tr><td style="padding:var(--spacing-cell)">instanceof vs getClass()==</td><td style="padding:var(--spacing-cell)">前者含后代/接口；后者精确判断"正好是 X 类"</td></tr><tr><td style="padding:var(--spacing-cell)">静态 vs 动态绑定</td><td style="padding:var(--spacing-cell)">看对象实际类型（动态）；static/final/private 编译期确定（静态）</td></tr><tr><td style="padding:var(--spacing-cell)">equals vs hashCode</td><td style="padding:var(--spacing-cell)">必须成对覆盖、用同一组状态</td></tr><tr><td style="padding:var(--spacing-cell)">浅克隆 vs 深克隆</td><td style="padding:var(--spacing-cell)">浅：引用成员共享；深：引用成员也复制</td></tr><tr><td style="padding:var(--spacing-cell)">抽象类 vs 接口</td><td style="padding:var(--spacing-cell)">抽象类单继承可含构造/具体方法；接口多实现无构造</td></tr><tr><td style="padding:var(--spacing-cell)">继承 vs 聚合</td><td style="padding:var(--spacing-cell)">is-a 用继承；has-a / 避免不当行为用聚合</td></tr></tbody></table>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-05.html">← 上一节</a>
+<a class="next" href="chapter-07.html">下一节：第 6 章 接口、内部类和 Lambda 表达式 →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

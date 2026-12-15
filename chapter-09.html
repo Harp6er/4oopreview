@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 8 章 泛型程序设计 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab active" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">09</span><h1>第 8 章 泛型程序设计</h1></section>
+<section class="content">
+<h2 id="sub-52" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.1 泛型的概念（掌握）</h2>
+<p style="text-indent:2em">泛型程序设计 = 代码可对<strong>多种不同类型的对象重用</strong>。类型参数（type parameter）是在定义类/接口/方法时把"类型"作为参数。</p>
+<p style="text-indent:2em"><strong>为什么需要泛型</strong>：用继承写通用代码（如 <code>compare(Object, Object)</code>）的主要缺点是使用时<strong>必须强制类型转换</strong>且要写类型判断代码，否则抛 <code>ClassCastException</code>。泛型的优势是在<strong>编译期</strong>检查类型（非运行期），减少类型转换与检测代码，提高可读性与安全性。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">易错：泛型是<strong>编译期</strong>机制，类型检查发生在编译期，不是运行期。</p>
+<h2 id="sub-53" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.2 泛型类（掌握）</h2>
+<p style="text-indent:2em"><strong>定义</strong>：拥有一个或多个类型参数的类。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>[修饰符] class 类名&lt;类型参数列表&gt; [extends 父类] [implements 接口列表] { ... }
+
+public class Pair&lt;T, U&gt; {
+    private T first;
+    private U second;
+    public Pair(T first, U second) { this.first = first; this.second = second; }
+    public T getFirst() { return first; }
+    // ...
+}</code></td></tr></tbody></table>
+<ul><li>类型参数表在<strong>类名后</strong>尖括号中，多个用逗号分隔，建议用单个大写字母（E 元素、K/V 键值、T/U/S 通用）。</li><li><strong>类型参数不能接收基本类型</strong>，只能用包装类。</li><li><strong>使用</strong>：声明引用和创建对象时传入具体类型，如 <code>Pair&lt;String, Integer&gt; p = new Pair&lt;&gt;("x", 1);</code>。</li><li><strong>菱形推断（Java 7+）</strong>：创建对象时 <code>new Pair&lt;&gt;()</code> 可省略尖括号内类型（变量声明处不能省）。</li><li><strong>原始类型 raw type</strong>：不写尖括号时类型参数默认 Object，如 <code>Pair p = new Pair();</code> 等价 <code>Pair&lt;Object,Object&gt;</code>。</li></ul>
+<h2 id="sub-54" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.3 泛型方法（掌握）</h2>
+<p style="text-indent:2em"><strong>定义</strong>：有一个或多个类型参数的方法。实例/静态/构造/抽象/默认方法都可以泛型。类型参数表位于<strong>方法修饰符和返回类型之间</strong>（区别于泛型类在类名后）。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>[修饰符] &lt;类型参数列表&gt; 返回值类型 方法名(形参列表) [throws ...] { ... }
+
+public static &lt;E&gt; void bubbleSort(E[] array) { ... }</code></td></tr></tbody></table>
+<p style="text-indent:2em">普通类和泛型类中都可定义泛型方法，与所在类是否泛型无关。<strong>调用</strong>：<code>对象.&lt;Integer&gt;方法()</code> 可显式指定类型，通常省略由编译器推断。</p>
+<h2 id="sub-55" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.4 泛型接口（掌握）</h2>
+<p style="text-indent:2em"><code>interface 接口名&lt;T&gt; { ... }</code>。实现类规则与继承类似：<strong>保留/新增类型参数→泛型类</strong>；<strong>确定所有具体类型或不使用类型参数→非泛型类</strong>。不使用尖括号时父类所有类型参数退化为 Object，覆盖方法形参要写 Object。</p>
+<h2 id="sub-56" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.5 限制类型参数的接收类型（掌握）</h2>
+<p style="text-indent:2em"><strong>语法</strong>：<code>&lt;T extends 限制类型&gt;</code>，extends 后既可接类也可接接口（与类继承语义不同）。</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">形式</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">含义</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)"><code>&lt;T extends CA&gt;</code></td><td style="padding:var(--spacing-cell)">T 接收 CA 及其后代类型</td></tr><tr><td style="padding:var(--spacing-cell)"><code>&lt;T extends IA&gt;</code></td><td style="padding:var(--spacing-cell)">T 接收实现 IA 的类型</td></tr><tr><td style="padding:var(--spacing-cell)"><code>&lt;T extends CA &amp; IA &amp; IB&gt;</code></td><td style="padding:var(--spacing-cell)">T 接收继承 CA 并实现 IA、IB 的类型</td></tr><tr><td style="padding:var(--spacing-cell)"><code>&lt;T, U extends T&gt;</code></td><td style="padding:var(--spacing-cell)">U 接收 T 及其子类型（U 必须是已声明的类型参数）</td></tr></tbody></table>
+<p style="text-indent:2em"><strong>两条规则</strong>：① 限制类只能有 1 个且<strong>必须在第一个位置</strong>，接口用 <code>&amp;</code> 连接可多个；② 用单个已声明泛型参数时 U 必须是已声明的类型参数。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>// 用限制改进 bubbleSort：只接收实现 Comparable 的类型，无需强转和 @SuppressWarnings
+public static &lt;E extends Comparable&lt;E&gt;&gt; void bubbleSort(E[] array) {
+    for (int i = 0; i &lt; array.length - 1; i++)
+        for (int j = 0; j &lt; array.length - 1 - i; j++)
+            if (array[j].compareTo(array[j + 1]) &gt; 0) { /* 交换 */ }
+}</code></td></tr></tbody></table>
+<h2 id="sub-57" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.6 类型擦除与泛型局限性（掌握）</h2>
+<p style="text-indent:2em">Java 泛型是<strong>编译期语法</strong>，虚拟机中没有泛型概念——<strong>字节码和运行时不存在泛型</strong>。</p>
+<p style="text-indent:2em"><strong>类型擦除规则</strong>：定义泛型类型时自动提供原始类型（名字 = 泛型名去掉类型参数）；类型参数用<strong>第 1 个限制类型</strong>替换，无限制则替换为 <strong>Object</strong>，后面的限制类型被丢弃。编译器在调用泛型方法返回处<strong>插入强制类型转换</strong>。</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>// Pair&lt;T,U&gt; 擦除后：private Object first; public Object getFirst() { ... }
+// &lt;E extends Comparable&lt;E&gt;&gt; void bubbleSort(E[]) 擦除后 → void bubbleSort(Comparable[] a)</code></td></tr></tbody></table>
+<p style="text-indent:2em"><strong>限制接口顺序（高频考点）</strong>：编译时<strong>所有</strong>限制类型都参与类型检查，但擦除后原始类型只由<strong>第 1 个限制类型</strong>决定。若调用的方法属于第 2 个限制接口，原始类型需插入强制转换、影响效率。因此<strong>把调用方法最多的接口放第一位</strong>；<strong>标记接口</strong>（Serializable、Cloneable、RandomAccess、Remote 等，接口体为空）放前面无意义，会导致强转降效。</p>
+<p style="text-indent:2em"><strong>泛型局限性（易错）</strong>：</p>
+<ul><li><code>Pair&lt;Double,Double&gt;</code> <strong>不能</strong>赋给 <code>Pair&lt;Number,Number&gt;</code>（不同具体类型的泛型类不可转换）。</li><li>类型参数<strong>不能是基本类型</strong>（擦除后为 Object）。</li><li>不能 <code>obj instanceof Interval&lt;String&gt;</code>（运行时只有原始类型）。</li><li>不能 <code>new T()</code> / <code>new T[n]</code>（用反射或原始类型数组）。</li><li>静态成员<strong>不能</strong>用类的类型参数 T（但静态方法/静态内部类可声明自己的类型参数）。</li><li>泛型类<strong>不能</strong>继承 Exception；catch 子句不能用类型参数。</li><li><code>m1(T)</code> 与 <code>m1(Comparable)</code>（T extends Comparable）擦除后相同，<strong>不能重载</strong>。</li></ul>
+<h2 id="sub-58" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.7 泛型通配符与继承（了解）</h2>
+<p style="text-indent:2em"><strong>通配符 <code>?</code></strong>：用于指定创建对象时可传入的类型，声明引用变量时使用。</p>
+<ul><li><strong>无界通配符 <code>&lt;?&gt;</code></strong>：接收任何类型，只能读为 Object（+null）。</li><li><strong>上界通配符 <code>? extends T</code></strong>：接收 T 及其子类型，<strong>只能读</strong>（+null），不能写。</li><li><strong>下界通配符 <code>? super T</code></strong>：接收 T 及其父类型，<strong>可写</strong> T 及子类型，读为 Object。</li></ul>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>PECS 原则</strong>：Producer（生产者）用 extends，Consumer（消费者）用 super——"生产用 extends 读，消费用 super 写"。</p>
+<p style="text-indent:2em"><strong>泛型类的继承与实现（5 种方式）</strong>：子类可 ① 保留父类全部类型参数 ② 保留部分并新增自己的类型参数 ③ 向类型参数传入具体类型 ④ 增加自己的类型参数（仍是泛型类）⑤ 不使用类型参数（父类所有类型参数退化为 Object）。泛型接口被实现的规则类似。</p>
+<h2 id="sub-59" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.8 本章易错点速查</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易错点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">正确结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">泛型检查时机</td><td style="padding:var(--spacing-cell)">编译期，不是运行期</td></tr><tr><td style="padding:var(--spacing-cell)">位置</td><td style="padding:var(--spacing-cell)">泛型类/接口类型参数表在名称后；泛型方法在修饰符与返回类型之间</td></tr><tr><td style="padding:var(--spacing-cell)">方法调用</td><td style="padding:var(--spacing-cell)"><code>&lt;类型&gt;</code> 写在方法名之前，可省略由编译器推断</td></tr><tr><td style="padding:var(--spacing-cell)">菱形 <code>&lt;&gt;</code></td><td style="padding:var(--spacing-cell)">只在 new 创建对象时可省；变量声明处不能省</td></tr><tr><td style="padding:var(--spacing-cell)">未传具体类型</td><td style="padding:var(--spacing-cell)">默认 Object（泛型类、实现泛型接口皆然）</td></tr><tr><td style="padding:var(--spacing-cell)">类型参数界限</td><td style="padding:var(--spacing-cell)"><code>&lt;T extends 类 &amp; 接口...&gt;</code>；类只能 1 个且第一位；用 &amp; 连接</td></tr><tr><td style="padding:var(--spacing-cell)">类型擦除</td><td style="padding:var(--spacing-cell)">用第 1 个限制类型替换；无限制为 Object；其余丢弃</td></tr><tr><td style="padding:var(--spacing-cell)">接口顺序</td><td style="padding:var(--spacing-cell)">调用方法最多的接口放第一位；标记接口放前会强转降效</td></tr><tr><td style="padding:var(--spacing-cell)">泛型局限</td><td style="padding:var(--spacing-cell)">不能 new T、不能基本类型、不能 instanceof 具体泛型、静态成员不能用 T、不能继承 Exception</td></tr><tr><td style="padding:var(--spacing-cell)">通配符</td><td style="padding:var(--spacing-cell)"><code>? extends T</code> 只能读、<code>? super T</code> 可写（PECS）</td></tr></tbody></table>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-08.html">← 上一节</a>
+<a class="next" href="chapter-10.html">下一节：第 9 章 Java 集合框架（仅了解，可在编程题中使用） →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

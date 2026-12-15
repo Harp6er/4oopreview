@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 2 章 Java 语言基础 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab active" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">03</span><h1>第 2 章 Java 语言基础</h1></section>
+<section class="content">
+<h2 id="sub-9" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.1 源程序文件结构（掌握）</h2>
+<p style="text-indent:2em"><strong>应用程序结构</strong>：应用由多个<strong>包（package）</strong>组成 → 包中含 <code>.java</code> 源文件 → 文件中定义类/接口（类是最小逻辑单元）→ 定义 <code>main</code> 方法的<strong>主类</strong>是程序入口。磁盘上一个包对应一个文件夹，编译后包结构完全保留。</p>
+<p style="text-indent:2em"><strong>源程序文件三部分（顺序固定，必背）</strong>：<strong>① 包声明 → ② 导入声明 → ③ 类或接口定义</strong>。</p>
+<ul><li><code>package 包名;</code>：最多 1 条，必须是<strong>第一条语句</strong>；无包声明归入<strong>默认包</strong>（不推荐使用，命名包无法访问默认包内容）。</li><li><code>import java.util.Scanner;</code> / <code>import java.util.*;</code>：位于包声明之后、类定义之前；<strong>java.lang 包自动导入</strong>（String、System 无需 import）。</li><li>一个文件可定义多个元素，但<strong>最多 1 个 public 元素</strong>，<strong>文件名必须与 public 元素名完全一致（含大小写）</strong>。</li></ul>
+<p style="text-indent:2em"><strong>语句与注释</strong>：语句以分号 <code>;</code> 结束；<code>{}</code> 括起多条语句构成语句块。三种注释：<code>//</code> 单行、<code>/* ... */</code> 多行（不可嵌套）、<code>/** ... */</code> 文档注释（不可嵌套）。注释不进入可执行程序。</p>
+<p style="text-indent:2em">main 方法固定写法：<code>public static void main(String[] args)</code>，程序总从 main 开始执行。Java <strong>大小写敏感</strong>。</p>
+<h2 id="sub-10" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.2 标识符与关键字（掌握）</h2>
+<p style="text-indent:2em"><strong>标识符</strong>：由字母（A~Z/a~z）、<code>$</code>、<code>_</code>、数字组成；首字符必须是字母、<code>_</code> 或 <code>$</code>；<strong>不允许单个下划线 <code>_</code> 作标识符</strong>；不能是保留关键字、<code>true</code>、<code>false</code>、<code>null</code>；可用中文命名但不推荐。</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">元素</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">命名规则</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">示例</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">类名/接口名</td><td style="padding:var(--spacing-cell)">大驼峰（每词首字母大写）</td><td style="padding:var(--spacing-cell)">InputStream</td></tr><tr><td style="padding:var(--spacing-cell)">变量名/方法名</td><td style="padding:var(--spacing-cell)">小驼峰（首词小写，后续首字母大写）</td><td style="padding:var(--spacing-cell)">displayLanguage、getArea</td></tr><tr><td style="padding:var(--spacing-cell)">常量名</td><td style="padding:var(--spacing-cell)">全大写，下划线连接</td><td style="padding:var(--spacing-cell)">MAX_SPEED、PI</td></tr></tbody></table>
+<p style="text-indent:2em"><strong>关键字</strong>：保留关键字 51 个（如 <code>abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while _</code>）；<code>const</code>、<code>goto</code> 保留但未投入使用。上下文关键字 17 个（如 <code>var record sealed permits yield module requires</code> 等，按上下文解析）。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">易错：<code>true</code>/<code>false</code>/<code>null</code> 不是关键字，是字面量，但同样不能作标识符。</p>
+<h2 id="sub-11" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.3 基本数据类型（表 2-1，必背）</h2>
+<p style="text-indent:2em">Java 是<strong>静态类型 + 强类型语言</strong>。数据类型分基本类型（primitive）与引用类型（reference）。</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类别</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键字</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">大小</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">取值范围</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">整数</td><td style="padding:var(--spacing-cell)">字节型</td><td style="padding:var(--spacing-cell)">byte</td><td style="padding:var(--spacing-cell)">8 位</td><td style="padding:var(--spacing-cell)">-128 ~ 127</td></tr><tr><td style="padding:var(--spacing-cell)">整数</td><td style="padding:var(--spacing-cell)">短整型</td><td style="padding:var(--spacing-cell)">short</td><td style="padding:var(--spacing-cell)">16 位</td><td style="padding:var(--spacing-cell)">-32768 ~ 32767</td></tr><tr><td style="padding:var(--spacing-cell)">整数</td><td style="padding:var(--spacing-cell)">整型</td><td style="padding:var(--spacing-cell)">int</td><td style="padding:var(--spacing-cell)">32 位</td><td style="padding:var(--spacing-cell)">-2147483648 ~ 2147483647</td></tr><tr><td style="padding:var(--spacing-cell)">整数</td><td style="padding:var(--spacing-cell)">长整型</td><td style="padding:var(--spacing-cell)">long</td><td style="padding:var(--spacing-cell)">64 位</td><td style="padding:var(--spacing-cell)">±9.22×10¹⁸</td></tr><tr><td style="padding:var(--spacing-cell)">浮点</td><td style="padding:var(--spacing-cell)">单精度</td><td style="padding:var(--spacing-cell)">float</td><td style="padding:var(--spacing-cell)">32 位</td><td style="padding:var(--spacing-cell)">有效位 6~7 位</td></tr><tr><td style="padding:var(--spacing-cell)">浮点</td><td style="padding:var(--spacing-cell)">双精度</td><td style="padding:var(--spacing-cell)">double</td><td style="padding:var(--spacing-cell)">64 位</td><td style="padding:var(--spacing-cell)">有效位约 15 位</td></tr><tr><td style="padding:var(--spacing-cell)">字符</td><td style="padding:var(--spacing-cell)">字符型</td><td style="padding:var(--spacing-cell)">char</td><td style="padding:var(--spacing-cell)">16 位</td><td style="padding:var(--spacing-cell)"><code>\u0000</code> ~ <code>\uFFFF</code></td></tr><tr><td style="padding:var(--spacing-cell)">布尔</td><td style="padding:var(--spacing-cell)">布尔型</td><td style="padding:var(--spacing-cell)">boolean</td><td style="padding:var(--spacing-cell)">—</td><td style="padding:var(--spacing-cell)">true、false</td></tr></tbody></table>
+<p style="text-indent:2em"><strong>要点</strong>：整数精确无精度丢失，<strong>最常用 int</strong>；浮点存在精度误差；<code>char</code> 是 16 位无符号整数，存储 Unicode 的 <strong>UTF-16 代码单元</strong>，可存单个汉字。<strong>字符集 ≠ 字符编码</strong>：字符集给每个字符唯一编号（码点），字符编码是字符到字节流的映射规则（UTF-8/UTF-16/UTF-32 都是 Unicode 的编码方案）。boolean 只有 true/false。</p>
+<h2 id="sub-12" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.4 字面量（掌握）</h2>
+<p style="text-indent:2em">字面量是基本类型、String 或 null 的值在源码中的书写形式。</p>
+<p style="text-indent:2em"><strong>整数字面量</strong>：十进制、十六进制（<code>0x</code>/<code>0X</code>）、八进制（前缀 <code>0</code>）、二进制（<code>0b</code>/<code>0B</code>）；<strong>所有形式默认 int 类型</strong>，超出用后缀 <code>L</code>/<code>l</code>；下划线 <code>_</code> 可作分隔符但不能紧跟前缀、不能在末尾或首个数字前（<code>089</code>、<code>0x_123</code>、<code>123_</code> 均非法）。</p>
+<p style="text-indent:2em"><strong>浮点数字面量</strong>：十进制（小数或指数，必须含小数点/指数/浮点后缀三者之一）；十六进制浮点<strong>必须用 <code>p</code>/<code>P</code> 指数（表示 2 的幂）</strong>，不是 e；后缀 F/f → float，无后缀 → double。</p>
+<p style="text-indent:2em"><strong>字符字面量</strong>：单引号包裹，可用转义：<code>\b \t \n \r \\ \' \" \uxxxx</code>（4 位十六进制）<code>\ddd</code>（3 位八进制，最大 <code>'\377'</code>）。<code>'A' = '\u0041' = '\101'</code>。</p>
+<p style="text-indent:2em"><strong>字符串字面量</strong>：双引号内必须写在同一行；含换行必须用 <code>\n</code> 不能用 <code>\u000A</code>（否则语法错误）；相同字符串字面量永远引用同一 String 对象。</p>
+<p style="text-indent:2em"><strong>文本块</strong>（Java 15 正式）：三个双引号 <code>"""</code> 包裹，可跨多行，换行和引号无需转义。<strong>null</strong>：<code>null</code> 只能赋给引用类型，不能赋给基本类型。</p>
+<h2 id="sub-13" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.5 变量与常量（掌握）</h2>
+<p style="text-indent:2em"><strong>变量声明</strong>：<code>数据类型 变量名[=初值], ...;</code>。按类型分基本类型变量（存值）/引用类型变量（存地址）；按位置分成员变量/局部变量/形式参数。</p>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>高频易错</strong>：<strong>局部变量没有默认初始值</strong>，使用前必须赋值，否则编译错误。</p>
+<p style="text-indent:2em"><strong>var（Java 10+）</strong>：局部变量已初始化且类型可推断时可用 <code>var</code>，如 <code>var n = 10;</code>；<code>var name = null;</code> 非法（无法推断）。</p>
+<p style="text-indent:2em"><strong>命名常量</strong>：<code>final 数据类型 常量名[=值];</code>，<strong>仅能赋值一次</strong>，再赋值编译错误。若常量是引用类型，对象内部数据仍可改，但变量永远指向同一对象。命名全大写+下划线。</p>
+<h2 id="sub-14" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.6 运算符与表达式（掌握，易错集中）</h2>
+<p style="text-indent:2em"><strong>算术运算</strong>：<code>+ - * / %</code>。<strong>两整数相除结果仍是整数</strong>（<code>5/2=2</code>）；<code>%</code> 结果符号与被除数相同（<code>5%3=2</code>，<code>-5%3=-2</code>）。<strong>前缀 <code>++a</code> 先增减后取值，后缀 <code>a++</code> 先取值后增减</strong>。</p>
+<p style="text-indent:2em"><strong>关系运算</strong>：<code>&lt; &lt;= &gt; &gt;= == !=</code>，结果为 boolean；<code>&lt; &lt;= &gt; &gt;=</code> 优先级高于 <code>== !=</code>；<code>==</code> 可比较两引用变量地址是否相同。</p>
+<p style="text-indent:2em"><strong>逻辑运算</strong>：<code>&amp;&amp; || !</code>，优先级 <code>! &gt; &amp;&amp; &gt; ||</code>。<strong>短路运算（必考）</strong>：<code>&amp;&amp;</code>/<code>||</code> 左边已能确定结果时右边不再计算；<code>&amp;</code>/<code>|</code> 作逻辑运算时不短路（也可作位运算）。</p>
+<p style="text-indent:2em"><strong>位运算</strong>：<code>~ &amp; | ^ &lt;&lt; &gt;&gt; &gt;&gt;&gt;</code>。整型以<strong>补码</strong>存储；<code>&gt;&gt;</code> 高位补符号位，<code>&gt;&gt;&gt;</code> 高位补 0。<strong>按位运算结果不会写回原变量</strong>（<code>b = a &lt;&lt; 2</code>，a 不变）。</p>
+<p style="text-indent:2em"><strong>赋值运算</strong>：右结合。<strong>复合赋值隐含强制转换</strong>：<code>E1 op= E2</code> 等价于 <code>E1 = (T)((E1)op(E2))</code>。例 <code>int a=10; a += ++a;</code> → a=21。</p>
+<p style="text-indent:2em"><strong>条件运算</strong>：<code>条件 ? 表达式1 : 表达式2</code>，只执行其中一个分支。</p>
+<p style="text-indent:2em"><strong>类型转换（重难点）</strong>：</p>
+<ul><li>自动转换：小范围→大范围；<code>char</code>→int/long/float/double；<strong>boolean 不参与任何转换</strong>。</li><li>强制转换：<code>(类型)表达式</code>，大→小可能损失数据。</li><li>算术表达式自动提升：有 double→double；否则 float→float；否则 long→long；否则<strong>都转 int</strong>（byte/short/char 先提升为 int）。</li><li>特例：字面量/常量在目标类型范围内可直接赋给小整型（<code>byte b=127</code> 对，<code>byte b=200</code> 错，<code>byte b=n</code>（n 为 int 变量）错）。</li></ul>
+<p style="text-indent:2em"><strong>运算符优先级</strong>（1 最高）：<code>[] .</code> &gt; <code>++ -- + - ~ !</code> &gt; <code>* / %</code> &gt; <code>+ -</code> → 移位 → 关系 → <code>== !=</code> → <code>&amp; ^ |</code> → <code>&amp;&amp; ||</code> → <code>?:</code> → 赋值。建议多用括号。</p>
+<h2 id="sub-15" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.6 输入输出（掌握）</h2>
+<p style="text-indent:2em"><strong>Scanner 输入</strong>：<code>import java.util.Scanner; Scanner input = new Scanner(System.in);</code></p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">方法</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">说明</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)"><code>next()</code></td><td style="padding:var(--spacing-cell)">返回以空格/Tab/回车结束的字符串（读一个"单词"）</td></tr><tr><td style="padding:var(--spacing-cell)"><code>nextLine()</code></td><td style="padding:var(--spacing-cell)">返回以回车结束的一行字符串</td></tr><tr><td style="padding:var(--spacing-cell)"><code>nextInt()/nextDouble()/nextBoolean()</code> 等</td><td style="padding:var(--spacing-cell)">返回对应类型数值</td></tr></tbody></table>
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：<code>nextInt()</code> 后直接 <code>nextLine()</code> 会读到残留回车 → 需先调用一次 <code>input.nextLine()</code>"吃掉"回车。<code>input.close()</code> 会连带关闭 System.in。</p>
+<p style="text-indent:2em"><strong>System.out 输出</strong>：<code>print</code>（不换行）、<code>println</code>（换行，无参数只输出换行）、<code>printf</code>（格式化）。printf 格式符 <code>%[参数索引$][flags][width][.precision]转换符</code>，如 <code>%d</code>（十进制整数）、<code>%s</code>（字符串）、<code>%.2f</code>（两位小数）、<code>%n</code>（行分隔符）。参数多于格式符→多余忽略；格式符多于参数→运行报错。</p>
+<h2 id="sub-16" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.7 Math 类（了解）</h2>
+<p style="text-indent:2em"><code>java.lang.Math</code> 无需 import，方法全为 static，常量 <code>Math.E</code>、<code>Math.PI</code>。常用：<code>sqrt</code>、<code>pow(a,b)</code>、<code>abs</code>、<code>sin/cos/tan</code>、<code>log</code>、<code>round(float)→int</code>、<code>round(double)→long</code>、<code>random()</code> 返回 <strong>[0.0,1.0)</strong> 的 double。</p>
+<h2 id="sub-17" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.8 易错点速查（本章）</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易错点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)"><code>++</code>/<code>--</code> 前后缀</td><td style="padding:var(--spacing-cell)">前缀先增减后取值；后缀先取值后增减</td></tr><tr><td style="padding:var(--spacing-cell)">复合赋值</td><td style="padding:var(--spacing-cell)"><code>E1 op= E2 ≡ E1=(T)((E1)op(E2))</code>，隐含强制转换</td></tr><tr><td style="padding:var(--spacing-cell)">整数除法</td><td style="padding:var(--spacing-cell)"><code>5/2=2</code>；<code>%</code> 符号随被除数</td></tr><tr><td style="padding:var(--spacing-cell)">短路运算</td><td style="padding:var(--spacing-cell)">`&amp;&amp;</td><td style="padding:var(--spacing-cell)"></td><td style="padding:var(--spacing-cell)"><code> 短路；</code>&amp;</td><td style="padding:var(--spacing-cell)">` 不短路且可作位运算</td></tr><tr><td style="padding:var(--spacing-cell)">类型转换</td><td style="padding:var(--spacing-cell)">boolean 不转换；byte/short/char 运算提升为 int；常量在范围内可直接赋给小整型，变量不行</td></tr><tr><td style="padding:var(--spacing-cell)">局部变量</td><td style="padding:var(--spacing-cell)">无默认值，必须初始化；<code>var x=null</code> 非法</td></tr><tr><td style="padding:var(--spacing-cell)">字面量</td><td style="padding:var(--spacing-cell)">整数默认 int，long 加 L；八进制前缀 0（089 非法）；十六进制浮点用 p；字符串换行用 <code>\n</code> 不用 <code>\u000A</code></td></tr><tr><td style="padding:var(--spacing-cell)">结构</td><td style="padding:var(--spacing-cell)">package 必须首条且最多一个；文件名与 public 类名完全一致；默认包不推荐</td></tr><tr><td style="padding:var(--spacing-cell)">输入</td><td style="padding:var(--spacing-cell)"><code>next()</code> 遇空白结束、<code>nextLine()</code> 读整行；<code>nextInt()</code> 后接 <code>nextLine()</code> 要先吃掉回车</td></tr></tbody></table>
+<h2 id="sub-18" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.9 代码模板（背诵）</h2>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>package ch02.demo;
+import java.util.Scanner;
+public class FirstApp {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter 2 integers: ");
+        int a = input.nextInt();
+        int b = input.nextInt();
+        System.out.printf("%d + %d = %d%n", a, b, a + b);
+        // 海伦公式求三角形面积
+        double s = (a + b + 10.0) / 2;
+        double area = Math.sqrt(s * (s - a) * (s - b) * (s - 10.0));
+        input.close();
+    }
+}</code></td></tr></tbody></table>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-02.html">← 上一节</a>
+<a class="next" href="chapter-04.html">下一节：第 3 章 Java 语言进阶 →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

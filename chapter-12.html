@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附录：全考纲高频易错点总复习 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab active" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">12</span><h1>附录：全考纲高频易错点总复习</h1></section>
+<section class="content">
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">分类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易混点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">一句话结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">== vs equals</td><td style="padding:var(--spacing-cell)">== 比值/比地址；String 内容用 equals</td></tr><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">整数除法/取模</td><td style="padding:var(--spacing-cell)">5/2=2；% 符号随被除数</td></tr><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">++ 前后缀</td><td style="padding:var(--spacing-cell)">前缀先增减后取值；后缀先取值后增减</td></tr><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">类型转换</td><td style="padding:var(--spacing-cell)">boolean 不转换；byte/short/char 运算提升 int</td></tr><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">短路运算</td><td style="padding:var(--spacing-cell)">&amp;&amp; \</td><td style="padding:var(--spacing-cell)">\</td><td style="padding:var(--spacing-cell)">短路；&amp; \</td><td style="padding:var(--spacing-cell)">不短路</td></tr><tr><td style="padding:var(--spacing-cell)">进阶</td><td style="padding:var(--spacing-cell)">String 不可变</td><td style="padding:var(--spacing-cell)">修改生成新对象，必须接收返回值</td></tr><tr><td style="padding:var(--spacing-cell)">进阶</td><td style="padding:var(--spacing-cell)">数组赋值</td><td style="padding:var(--spacing-cell)">b=a 共享对象，复制用 Arrays.copyOf</td></tr><tr><td style="padding:var(--spacing-cell)">进阶</td><td style="padding:var(--spacing-cell)">switch 表达式</td><td style="padding:var(--spacing-cell)">必须有 default、用 yield、结尾分号</td></tr><tr><td style="padding:var(--spacing-cell)">OOP</td><td style="padding:var(--spacing-cell)">访问权限</td><td style="padding:var(--spacing-cell)">public 全可见/protected 不同包子类可见/无关键字同包/private 同类</td></tr><tr><td style="padding:var(--spacing-cell)">OOP</td><td style="padding:var(--spacing-cell)">静态 vs 实例</td><td style="padding:var(--spacing-cell)">静态全类一份无 this；实例每对象一份</td></tr><tr><td style="padding:var(--spacing-cell)">OOP</td><td style="padding:var(--spacing-cell)">值传递</td><td style="padding:var(--spacing-cell)">基本类型不影响实参；引用改对象状态会影响</td></tr><tr><td style="padding:var(--spacing-cell)">OOP</td><td style="padding:var(--spacing-cell)">初始化顺序</td><td style="padding:var(--spacing-cell)">静态显式→静态块→实例默认→实例显式→实例块→构造体</td></tr><tr><td style="padding:var(--spacing-cell)">继承</td><td style="padding:var(--spacing-cell)">覆盖 vs 重载</td><td style="padding:var(--spacing-cell)">覆盖父子类签名同运行时；重载同类形参不同编译期</td></tr><tr><td style="padding:var(--spacing-cell)">继承</td><td style="padding:var(--spacing-cell)">向上/向下转型</td><td style="padding:var(--spacing-cell)">向上自动；向下强制先 instanceof</td></tr><tr><td style="padding:var(--spacing-cell)">继承</td><td style="padding:var(--spacing-cell)">静态/动态绑定</td><td style="padding:var(--spacing-cell)">static/final/private 静态绑定；其它实例方法动态绑定看对象类型</td></tr><tr><td style="padding:var(--spacing-cell)">继承</td><td style="padding:var(--spacing-cell)">equals/hashCode</td><td style="padding:var(--spacing-cell)">必须成对覆盖、同一组状态</td></tr><tr><td style="padding:var(--spacing-cell)">接口</td><td style="padding:var(--spacing-cell)">Comparable/Comparator</td><td style="padding:var(--spacing-cell)">前者 compareTo 单参自然序；后者 compare 双参外部比较器</td></tr><tr><td style="padding:var(--spacing-cell)">接口</td><td style="padding:var(--spacing-cell)">匿名类 this vs Lambda this</td><td style="padding:var(--spacing-cell)">匿名类指匿名对象；Lambda 指外部对象</td></tr><tr><td style="padding:var(--spacing-cell)">异常</td><td style="padding:var(--spacing-cell)">throw vs throws</td><td style="padding:var(--spacing-cell)">throw 抛对象在方法体；throws 声明类型在方法头</td></tr><tr><td style="padding:var(--spacing-cell)">异常</td><td style="padding:var(--spacing-cell)">checked/unchecked</td><td style="padding:var(--spacing-cell)">免检=Error+RuntimeException；必检=其它 Exception 必须处理</td></tr><tr><td style="padding:var(--spacing-cell)">异常</td><td style="padding:var(--spacing-cell)">finally</td><td style="padding:var(--spacing-cell)">三种情况都执行、return 前执行；仅 System.exit() 不执行</td></tr><tr><td style="padding:var(--spacing-cell)">泛型</td><td style="padding:var(--spacing-cell)">类型擦除</td><td style="padding:var(--spacing-cell)">第 1 个限制类型替换，无则 Object；泛型是编译期机制</td></tr><tr><td style="padding:var(--spacing-cell)">泛型</td><td style="padding:var(--spacing-cell)">通配符</td><td style="padding:var(--spacing-cell)">? extends 只能读（生产）；? super 可写（消费）</td></tr><tr><td style="padding:var(--spacing-cell)">IO</td><td style="padding:var(--spacing-cell)">字节流/字符流</td><td style="padding:var(--spacing-cell)">字节流处理任意文件；字符流处理文本</td></tr><tr><td style="padding:var(--spacing-cell)">IO</td><td style="padding:var(--spacing-cell)">序列化</td><td style="padding:var(--spacing-cell)">实现 Serializable + 非 transient 实例变量；对象文件不能追加</td></tr><tr><td style="padding:var(--spacing-cell)">IO</td><td style="padding:var(--spacing-cell)">缓冲区</td><td style="padding:var(--spacing-cell)">写前 clear、读前 flip、重读 rewind</td></tr></tbody></table>
+<p style="text-indent:0">（全文完）</p>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-11.html">← 上一节</a>
+<a class="next" href="index.html">回到目录 →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

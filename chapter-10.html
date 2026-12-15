@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 9 章 Java 集合框架（仅了解，可在编程题中使用） · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab active" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="chapter-head"><span class="chapnum">10</span><h1>第 9 章 Java 集合框架（仅了解，可在编程题中使用）</h1></section>
+<section class="content">
+<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">考试说明：本章<strong>仅了解</strong>，允许在编程题中使用相关知识。重点是会用几个常用类。</p>
+<p style="text-indent:2em"><strong>集合框架组成</strong>：接口、实现类、算法。两大根接口：<strong>Collection&lt;E&gt;</strong>（单列集合，含 List/Set/Queue）和 <strong>Map&lt;K,V&gt;</strong>（双列映射）。<strong>Iterator&lt;E&gt;</strong> 迭代器用于遍历 Collection（方法 <code>hasNext()</code>、<code>next()</code>、<code>remove()</code>）。</p>
+<p style="text-indent:2em"><strong>三大接口与常用实现类</strong>：</p>
+<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">接口</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">特点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">常用实现类</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">List&lt;E&gt;</td><td style="padding:var(--spacing-cell)">有序、可重复、有下标</td><td style="padding:var(--spacing-cell)"><strong>ArrayList</strong>（数组实现，查询快）、LinkedList（链表，增删快）</td></tr><tr><td style="padding:var(--spacing-cell)">Set&lt;E&gt;</td><td style="padding:var(--spacing-cell)">无序、不可重复</td><td style="padding:var(--spacing-cell)"><strong>HashSet</strong>（哈希，快）、TreeSet（红黑树，有序）</td></tr><tr><td style="padding:var(--spacing-cell)">Map&lt;K,V&gt;</td><td style="padding:var(--spacing-cell)">键值对，键唯一</td><td style="padding:var(--spacing-cell)"><strong>HashMap</strong>（哈希，快）、TreeMap（有序）</td></tr></tbody></table>
+<p style="text-indent:2em"><strong>常用操作（背熟）</strong>：</p>
+<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>List&lt;String&gt; list = new ArrayList&lt;&gt;();
+list.add("a");                    // 添加
+list.get(0);                      // 按下标取
+list.size();                      // 大小
+list.remove(0);                   // 删除
+for (String s : list) { ... }     // 增强 for 遍历
+
+Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put("Tom", 90);               // 存键值对
+map.get("Tom");                   // 取值
+map.containsKey("Tom");               // 是否含键
+for (String key : map.keySet()) { ... }  // 遍历键
+
+Set&lt;String&gt; set = new HashSet&lt;&gt;();
+set.add("x");
+set.contains("x");</code></td></tr></tbody></table>
+<p style="text-indent:2em">Collections 工具类提供 <code>sort</code>、<code>reverse</code>、<code>shuffle</code>、<code>binarySearch</code> 等算法。编程题中需要动态数组/去重/键值映射时，直接用 ArrayList/HashSet/HashMap。</p>
+</section>
+<nav class="chapnav">
+<a class="prev " href="chapter-09.html">← 上一节</a>
+<a class="next" href="chapter-11.html">下一节：第 10 章 文件系统和输入/输出 →</a>
+</nav>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
+</body>
+</html>

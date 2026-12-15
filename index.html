@@ -1,751 +1,103 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="面向对象程序设计（Java 2026版）期末复习提纲——考点全覆盖，可直接背诵">
-<meta name="theme-color" content="#1F4E79">
-<meta name="docx-page-size" content="A4">
-<title>面向对象程序设计期末复习提纲</title>
-<style>
-:root {
-  --typography-fontSize-h1: 20pt;
-  --typography-fontSize-h2: 16pt;
-  --typography-fontSize-h3: 14pt;
-  --typography-fontSize-body: 12pt;
-  --typography-fontSize-small: 10.5pt;
-  --fs-h1: var(--typography-fontSize-h1);
-  --fs-h2: var(--typography-fontSize-h2);
-  --fs-h3: var(--typography-fontSize-h3);
-  --fs-body: var(--typography-fontSize-body);
-  --fs-small: var(--typography-fontSize-small);
-  --fs-code: 9.5pt;
-  --ff-heading: "SimHei","黑体","Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif;
-  --ff-body: "SimSun","宋体","Noto Serif CJK SC","Songti SC","Source Han Serif SC",serif;
-  --ff-code: "Consolas","Courier New","SF Mono","Menlo",monospace;
-  --lh-body: 1.5;
-  --lh-code: 1.25;
-  --fw-bold: 700;
-  --fw-normal: 400;
-  --color-primary: #1F4E79;
-  --color-text: #212121;
-  --color-code-bg: #F2F2F2;
-  --color-callout-bg: #EEF4FB;
-  --spacing-paragraph: 0.6em;
-  --spacing-section: 1.6em;
-  --spacing-code: 6px;
-  --spacing-cell: 4px 8px;
-  --page-content-width: 15.6cm;
-  --margin-page: 2.54cm;
-}
-@page {
-  margin: var(--margin-page);
-  @bottom-center { content: counter(page); }
-}
-@page cover {
-  margin: var(--margin-page);
-  @bottom-center { content: none; }
-}
-section[role="cover"] { page: cover; }
-body {
-  font-family: var(--ff-body);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--color-text);
-  max-width: var(--page-content-width);
-  margin-left: auto;
-  margin-right: auto;
-}
-p { font-family: var(--ff-body); font-size: var(--fs-body); }
-h1 { font-family: var(--ff-heading); }
-h2 { font-family: var(--ff-heading); }
-h3 { font-family: var(--ff-heading); }
-ul, ol { margin-bottom: var(--spacing-paragraph); }
-li { font-family: var(--ff-body); font-size: var(--fs-body); }
-code { font-family: var(--ff-code); }
-.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
-.toc-list li { margin-bottom: var(--spacing-cell); }
-.cover-title { font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; font-family: var(--ff-heading); }
-.cover-sub { font-size: var(--fs-h2); color: var(--color-text); text-align: center; font-family: var(--ff-heading); margin-top: var(--spacing-section); }
-.cover-meta { font-size: var(--fs-body); color: var(--color-text); text-align: center; margin-top: var(--spacing-section); }
-.toc-title { font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; font-family: var(--ff-heading); }
-
-/* ===== GitHub Pages 网页阅读适配（追加，优先级高于打印样式）===== */
-html { scroll-behavior: smooth; scroll-padding-top: 20px; }
-body { max-width: 880px; padding: 28px 20px 80px; -webkit-text-size-adjust: 100%; }
-a { color: var(--color-primary); }
-.doc-toc { background:#fafbfc; border:1px solid #e3e8ee; border-radius:10px; padding:18px 24px; margin-bottom:2em; }
-.doc-toc .toc-list a { text-decoration:none; }
-.doc-toc .toc-list a:hover { text-decoration:underline; }
-table { max-width:100%; }
-.back-to-top { position:fixed; right:20px; bottom:24px; z-index:99; width:46px; height:46px;
-  line-height:44px; text-align:center; border-radius:50%; background:var(--color-primary);
-  color:#fff; font-size:22px; text-decoration:none; box-shadow:0 2px 12px rgba(0,0,0,.25); opacity:.88; }
-.back-to-top:hover { opacity:1; color:#fff; }
-@media (max-width:700px){
-  body { padding:14px 12px 64px; }
-  :root { --fs-body:15px; --fs-code:12px; }
-  .cover-title { margin-top:1.2cm !important; font-size:1.5rem !important; }
-  .cover-sub { font-size:1.1rem !important; }
-  h1 { font-size:1.45rem; } h2 { font-size:1.25rem; }
-  .doc-toc { padding:12px 14px; }
-  table.code-block { display:block; overflow-x:auto; white-space:nowrap; }
-  table.code-block td { white-space:pre !important; }
-  .back-to-top { right:12px; bottom:16px; }
-}
-@media print{
-  html { scroll-behavior:auto; }
-  body { max-width:none; padding:0; }
-  .back-to-top { display:none; }
-  .doc-toc { background:transparent; border:none; padding:0; }
-}
-
-</style>
+<title>首页目录 · 面向对象程序设计复习</title>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<section role="cover">
-  <p class="cover-title" style="margin-top:6cm">面向对象程序设计期末复习提纲</p>
-  <p class="cover-sub">Java · 2026 版 · 考点全覆盖</p>
-  <p class="cover-meta">结合期末考试说明与课程讲义整理</p>
-  <p class="cover-meta">适用章节：第 1~8 章、第 10 章（第 9 章仅了解）</p>
-  <p class="cover-meta">题型：单选 30 · 程序填空 20 · 阅读程序 20 · 编程 30</p>
+<header class="topbar">
+  <a class="brand" href="index.html">面向对象程序设计 · 期末复习提纲</a>
+  <div class="topnav"><a href="index.html">首页目录</a></div>
+</header>
+<div class="tabs">
+<a class="tab" href="chapter-01.html">1</a>
+<a class="tab" href="chapter-02.html">2</a>
+<a class="tab" href="chapter-03.html">3</a>
+<a class="tab" href="chapter-04.html">4</a>
+<a class="tab" href="chapter-05.html">5</a>
+<a class="tab" href="chapter-06.html">6</a>
+<a class="tab" href="chapter-07.html">7</a>
+<a class="tab" href="chapter-08.html">8</a>
+<a class="tab" href="chapter-09.html">9</a>
+<a class="tab" href="chapter-10.html">10</a>
+<a class="tab" href="chapter-11.html">11</a>
+<a class="tab" href="chapter-12.html">12</a>
+</div>
+<main class="wrap">
+<section class="hero">
+  <h1>面向对象程序设计期末复习提纲</h1>
+  <p class="subtitle">Java · 2026 版 · 考点全覆盖</p>
+  <div class="stats"><div><b>12</b><span>大章节</span></div><div><b>65</b><span>个知识点</span></div><div><b>Java 21</b><span>LTS 标准</span></div></div>
 </section>
-<section role="cover">
-<nav id="toc" class="doc-toc" aria-label="文档目录">
-  <p class="toc-title">目录</p>
-  <ol class="toc-list">
-<li><a href="#section-1">考前必读：考试说明与复习策略</a></li>
-<li><a href="#sub-1">一、成绩构成与考试形式</a></li>
-<li><a href="#sub-2">二、考试题型与分值（务必对号入座）</a></li>
-<li><a href="#sub-3">三、考试范围与掌握层级</a></li>
-<li><a href="#sub-4">四、高效复习建议</a></li>
-<li><a href="#section-2">第 1 章 Java 语言概述</a></li>
-<li><a href="#sub-5">1.1 Java 平台体系（掌握）</a></li>
-<li><a href="#sub-6">1.2 Java 的特点（10 条，掌握）</a></li>
-<li><a href="#sub-7">1.3 JVM / JRE / JDK 关系（高频考点，掌握）</a></li>
-<li><a href="#sub-8">1.4 开发过程与工具（了解）</a></li>
-<li><a href="#section-3">第 2 章 Java 语言基础</a></li>
-<li><a href="#sub-9">2.1 源程序文件结构（掌握）</a></li>
-<li><a href="#sub-10">2.2 标识符与关键字（掌握）</a></li>
-<li><a href="#sub-11">2.3 基本数据类型（表 2-1，必背）</a></li>
-<li><a href="#sub-12">2.4 字面量（掌握）</a></li>
-<li><a href="#sub-13">2.5 变量与常量（掌握）</a></li>
-<li><a href="#sub-14">2.6 运算符与表达式（掌握，易错集中）</a></li>
-<li><a href="#sub-15">2.6 输入输出（掌握）</a></li>
-<li><a href="#sub-16">2.7 Math 类（了解）</a></li>
-<li><a href="#sub-17">2.8 易错点速查（本章）</a></li>
-<li><a href="#sub-18">2.9 代码模板（背诵）</a></li>
-<li><a href="#section-4">第 3 章 Java 语言进阶</a></li>
-<li><a href="#sub-19">3.1 选择结构（掌握）</a></li>
-<li><a href="#sub-20">3.2 循环结构（掌握）</a></li>
-<li><a href="#sub-21">3.3 数组（掌握）</a></li>
-<li><a href="#sub-22">3.4 字符串（掌握）</a></li>
-<li><a href="#sub-23">3.5 正则表达式（掌握）</a></li>
-<li><a href="#sub-24">3.6 本章易错点速查</a></li>
-<li><a href="#section-5">第 4 章 对象和类</a></li>
-<li><a href="#sub-25">4.1 面向对象概述（掌握）</a></li>
-<li><a href="#sub-26">4.2 定义类和创建对象（掌握）</a></li>
-<li><a href="#sub-27">4.3 成员变量与方法（掌握）</a></li>
-<li><a href="#sub-28">4.4 构造方法与 this（掌握）</a></li>
-<li><a href="#sub-29">4.5 静态成员（掌握，高频易混）</a></li>
-<li><a href="#sub-30">4.6 类和对象的生命周期（理解）</a></li>
-<li><a href="#sub-31">4.7 Java 标准类库（掌握/了解）</a></li>
-<li><a href="#sub-32">4.8 设计类的建议与文档注释（了解）</a></li>
-<li><a href="#sub-33">4.9 本章易错点速查</a></li>
-<li><a href="#section-6">第 5 章 继承和多态</a></li>
-<li><a href="#sub-34">5.1 类的继承（掌握）</a></li>
-<li><a href="#sub-35">5.2 对象类型转换（掌握）</a></li>
-<li><a href="#sub-36">5.3 多态性（掌握，核心）</a></li>
-<li><a href="#sub-37">5.4 Object 类（掌握）</a></li>
-<li><a href="#sub-38">5.5 抽象类（掌握）</a></li>
-<li><a href="#sub-39">5.6 使用继承的建议（了解）</a></li>
-<li><a href="#sub-40">5.7 本章易错点速查</a></li>
-<li><a href="#section-7">第 6 章 接口、内部类和 Lambda 表达式</a></li>
-<li><a href="#sub-41">6.1 接口（掌握）</a></li>
-<li><a href="#sub-42">6.2 内部类（掌握）</a></li>
-<li><a href="#sub-43">6.3 Lambda 表达式（掌握）</a></li>
-<li><a href="#sub-44">6.4 本章易错点速查</a></li>
-<li><a href="#section-8">第 7 章 异常、断言和日志</a></li>
-<li><a href="#sub-45">7.1 异常的概念与分类（掌握）</a></li>
-<li><a href="#sub-46">7.2 抛出异常 throw（掌握）</a></li>
-<li><a href="#sub-47">7.3 声明异常 throws（掌握）</a></li>
-<li><a href="#sub-48">7.4 捕获和处理 try-catch-finally（掌握，核心）</a></li>
-<li><a href="#sub-49">7.5 断言（了解）</a></li>
-<li><a href="#sub-50">7.6 日志（了解）</a></li>
-<li><a href="#sub-51">7.7 本章易错点速查</a></li>
-<li><a href="#section-9">第 8 章 泛型程序设计</a></li>
-<li><a href="#sub-52">8.1 泛型的概念（掌握）</a></li>
-<li><a href="#sub-53">8.2 泛型类（掌握）</a></li>
-<li><a href="#sub-54">8.3 泛型方法（掌握）</a></li>
-<li><a href="#sub-55">8.4 泛型接口（掌握）</a></li>
-<li><a href="#sub-56">8.5 限制类型参数的接收类型（掌握）</a></li>
-<li><a href="#sub-57">8.6 类型擦除与泛型局限性（掌握）</a></li>
-<li><a href="#sub-58">8.7 泛型通配符与继承（了解）</a></li>
-<li><a href="#sub-59">8.8 本章易错点速查</a></li>
-<li><a href="#section-10">第 9 章 Java 集合框架（仅了解，可在编程题中使用）</a></li>
-<li><a href="#section-11">第 10 章 文件系统和输入/输出</a></li>
-<li><a href="#sub-60">10.1 目录和文件（掌握）</a></li>
-<li><a href="#sub-61">10.2 Files 类操作（掌握）</a></li>
-<li><a href="#sub-62">10.3 输入/输出流（掌握）</a></li>
-<li><a href="#sub-63">10.4 对象序列化（掌握）</a></li>
-<li><a href="#sub-64">10.5 随机读写与 NIO（了解）</a></li>
-<li><a href="#sub-65">10.6 本章易错点速查</a></li>
-<li><a href="#section-12">附录：全考纲高频易错点总复习</a></li>
-  </ol>
-</nav>
+<section class="intro">
+<p>面向对象程序设计期末复习提纲，按 <strong>12 大章节</strong> 分页整理。每个章节涵盖概念定义、语法格式、表格对比、示例代码与易错点速查，可直接背诵。</p>
+<p class="hint">点击下方章节卡片进入对应页面，或使用顶部数字标签快速跳转。</p>
 </section>
-<section role="body" data-page-restart="1">
-<h1 id="section-1" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">考前必读：考试说明与复习策略</h1>
-<h2 id="sub-1" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">一、成绩构成与考试形式</h2>
-<p style="text-indent:2em">理论课总评 = 期末考试 × 60% + 平时成绩 × 40%；平时成绩 = 平时作业 × 80% + 互动交流 × 20%（签到、课堂练习、投票等）。期末考试为<strong>闭卷，120 分钟</strong>。</p>
-<p style="text-indent:2em">实验课总评 = 验证性实验 × 50% + 综合性实验 × 50%，均通过作业平台提交源代码（综合性实验另交实验报告）。</p>
-<h2 id="sub-2" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">二、考试题型与分值（务必对号入座）</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">题型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">分值</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">题量</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">每题</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">单项选择题</td><td style="padding:var(--spacing-cell)">30 分</td><td style="padding:var(--spacing-cell)">15 题</td><td style="padding:var(--spacing-cell)">2 分</td></tr><tr><td style="padding:var(--spacing-cell)">程序填空</td><td style="padding:var(--spacing-cell)">20 分</td><td style="padding:var(--spacing-cell)">10 空</td><td style="padding:var(--spacing-cell)">2 分</td></tr><tr><td style="padding:var(--spacing-cell)">阅读程序</td><td style="padding:var(--spacing-cell)">20 分</td><td style="padding:var(--spacing-cell)">4 题</td><td style="padding:var(--spacing-cell)">5 分</td></tr><tr><td style="padding:var(--spacing-cell)">程序编写</td><td style="padding:var(--spacing-cell)">30 分</td><td style="padding:var(--spacing-cell)">3 题</td><td style="padding:var(--spacing-cell)">10 分</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>启示</strong>：选择/填空考概念与语法细节（本提纲的"概念定义""语法格式""易错点"是重点）；阅读/编程考代码执行结果和动手写码能力（本提纲的"示例代码""代码模板"是重点）。</p>
-<h2 id="sub-3" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">三、考试范围与掌握层级</h2>
-<p style="text-indent:2em">考试范围：<strong>除第 9 章和 PPT 中标注自学的章节外，其余全部内容</strong>。复习资料为课程 PPT、课程讲义、作业和实验题目。讲义语法与 API 以 <strong>Java 21 LTS</strong> 为标准。</p>
-<p style="text-indent:2em">按考试说明的用词，各章要求分为三档：<strong>"掌握"</strong>（能默写概念、读懂并编写代码，是选择/填空/编程的核心）、<strong>"了解"</strong>（知道是什么、能读懂即可）、<strong>"理解"</strong>（介于两者之间，能解释原理）。</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">章</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">主题</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">要求</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">第 1 章</td><td style="padding:var(--spacing-cell)">Java 语言概述</td><td style="padding:var(--spacing-cell)">掌握技术体系、运行机制、开发环境</td></tr><tr><td style="padding:var(--spacing-cell)">第 2 章</td><td style="padding:var(--spacing-cell)">Java 语言基础</td><td style="padding:var(--spacing-cell)">掌握程序结构、标识符与类型、字面量/常量/变量、运算符、IO、Math</td></tr><tr><td style="padding:var(--spacing-cell)">第 3 章</td><td style="padding:var(--spacing-cell)">Java 语言进阶</td><td style="padding:var(--spacing-cell)">掌握选择/循环、数组；掌握 String 与正则，了解 StringBuilder/StringBuffer</td></tr><tr><td style="padding:var(--spacing-cell)">第 4 章</td><td style="padding:var(--spacing-cell)">对象和类</td><td style="padding:var(--spacing-cell)">掌握 OOP 概念、类与对象、静态成员、生命周期；包装类掌握，大数/日期了解</td></tr><tr><td style="padding:var(--spacing-cell)">第 5 章</td><td style="padding:var(--spacing-cell)">继承和多态</td><td style="padding:var(--spacing-cell)">掌握继承、类型转换、多态、Object、抽象类</td></tr><tr><td style="padding:var(--spacing-cell)">第 6 章</td><td style="padding:var(--spacing-cell)">接口/内部类/Lambda</td><td style="padding:var(--spacing-cell)">掌握接口、三种内部类、Lambda；了解方法引用与预定义函数式接口</td></tr><tr><td style="padding:var(--spacing-cell)">第 7 章</td><td style="padding:var(--spacing-cell)">异常/断言/日志</td><td style="padding:var(--spacing-cell)">理解异常与处理，掌握异常分类与声明抛出捕获；断言/日志了解</td></tr><tr><td style="padding:var(--spacing-cell)">第 8 章</td><td style="padding:var(--spacing-cell)">泛型程序设计</td><td style="padding:var(--spacing-cell)">掌握泛型概念、泛型类/方法/接口、类型界限、继承；通配符了解</td></tr><tr><td style="padding:var(--spacing-cell)">第 9 章</td><td style="padding:var(--spacing-cell)">集合框架</td><td style="padding:var(--spacing-cell)"><strong>仅了解</strong>，可在编程题中使用（ArrayList/HashSet/HashMap）</td></tr><tr><td style="padding:var(--spacing-cell)">第 10 章</td><td style="padding:var(--spacing-cell)">输入输出</td><td style="padding:var(--spacing-cell)">掌握 Path、流的概念与分类、流的读写；对象序列化掌握，NIO 了解</td></tr></tbody></table>
-<h2 id="sub-4" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">四、高效复习建议</h2>
-<ol><li><strong>两条主线</strong>：一是 Java 语法基础（第 1~3 章），二是面向对象核心（第 4~6 章），这两块占分值最重，务必吃透。</li><li><strong>三遍法</strong>：第一遍看概念与语法（本提纲的表格与要点）；第二遍读懂每段示例代码并默写；第三遍只看各章末尾的"易错点速查"，检验能否秒答。</li><li><strong>代码题准备</strong>：把"代码模板"小节的程序（数组操作、类定义、继承多态、异常、文件读写）抄写并背熟结构，编程题直接套用。</li><li><strong>抓易错点</strong>：选择题和阅读程序题大量考察易混概念（==/equals、覆盖/重载、静态/动态绑定、checked/unchecked、字节流/字符流等），这些是本提纲用表格重点对比的内容。</li></ol>
-<h1 id="section-2" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 1 章 Java 语言概述</h1>
-<h2 id="sub-5" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">1.1 Java 平台体系（掌握）</h2>
-<p style="text-indent:2em">Java 平台 = <strong>JVM（Java 虚拟机）+ Java 编译器 + 标准类库</strong>。Oracle 按应用场景分三大平台：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">平台</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">全称</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">定位</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">Java SE</td><td style="padding:var(--spacing-cell)">Standard Edition 标准版</td><td style="padding:var(--spacing-cell)">基础与核心，桌面应用与通用服务器应用；含 Java 语言、JVM（GC：G1/ZGC/Shenandoah）、核心类库（java.lang/util/io/net/time）、JDK</td></tr><tr><td style="padding:var(--spacing-cell)">Java EE / Jakarta EE</td><td style="padding:var(--spacing-cell)">Enterprise Edition 企业版</td><td style="padding:var(--spacing-cell)">企业级分布式应用（电子商务、银行、ERP）；核心组件 Servlet/JSP、EJB、JPA、JTA、JMS；2020 年起包名由 <code>javax.*</code> 改为 <code>jakarta.*</code></td></tr><tr><td style="padding:var(--spacing-cell)">Java ME</td><td style="padding:var(--spacing-cell)">Micro Edition 微型版</td><td style="padding:var(--spacing-cell)">嵌入式/移动/IoT 等资源受限设备；移动端已被 Android 替代，现主要用于传统嵌入式与智能卡</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>主流 LTS 版本（必背）：Java 8、11、17、21</strong>，凭长期商业支持成为企业生产环境核心选择。特性版仅提供 6 个月公开更新，不用于生产。</p>
-<h2 id="sub-6" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">1.2 Java 的特点（10 条，掌握）</h2>
-<ol><li><strong>平台无关性</strong>：JVM + 字节码（byte code），"一次编写，到处运行"，字节码在任何装有 JVM 的平台运行，无需重新编译。</li><li><strong>面向对象</strong>：支持封装、继承、多态三大特性。</li><li><strong>自动内存管理</strong>：GC 自动回收，避免内存泄漏。</li><li><strong>安全性</strong>：异常处理、字节码验证器、类加载器、安全管理器。</li><li><strong>多线程</strong>：原生支持，抢占式调度，线程共享内存。</li><li><strong>丰富的 API</strong>：从基本 I/O 到网络通信、GUI。</li><li><strong>分布式</strong>：RMI、EJB 实现远程对象调用与分布式事务。</li><li><strong>动态性</strong>：运行时加载和链接类库。</li><li><strong>健壮性</strong>：强类型检查与编译时检查。</li><li><strong>简单性</strong>：语法简单明晰，文档与社区支持丰富。</li></ol>
-<h2 id="sub-7" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">1.3 JVM / JRE / JDK 关系（高频考点，掌握）</h2>
-<p style="text-indent:2em"><strong>JVM 四大任务</strong>：① 加载字节码，通过解释或<strong>即时编译（JIT）</strong>转为机器指令执行；② 统一管理运行时内存（栈、堆、方法区），完成分配与释放；③ 内置 GC 自动回收无用对象；④ 字节码安全校验与访问权限管控。</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">概念</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">含义</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">组成</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">JVM</td><td style="padding:var(--spacing-cell)">运行字节码的虚拟机，跨平台核心</td><td style="padding:var(--spacing-cell)">解释器/JIT、内存管理、GC、安全校验</td></tr><tr><td style="padding:var(--spacing-cell)">JRE</td><td style="padding:var(--spacing-cell)">运行 Java 程序的<strong>最小环境</strong></td><td style="padding:var(--spacing-cell)">JVM + 标准核心类库，不含开发/编译/调试工具</td></tr><tr><td style="padding:var(--spacing-cell)">JDK</td><td style="padding:var(--spacing-cell)">全套<strong>开发环境</strong></td><td style="padding:var(--spacing-cell)">完整包含 JRE + 编译器/调试工具 + 源代码 + API 文档</td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">记忆：<strong>JDK ⊃ JRE ⊃ JVM</strong>。自 Java 11 起不再提供独立 JRE 下载包，但概念差异仍需掌握。跨平台依靠不同 OS/硬件上各自的 JVM。</p>
-<h2 id="sub-8" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">1.4 开发过程与工具（了解）</h2>
-<p style="text-indent:2em"><strong>四步骤</strong>：① <strong>编写</strong>源程序存为 <code>.java</code>（文件名须与 public 类名相同）→ ② <strong><code>javac</code> 编译</strong>，每个类/接口生成一个独立 <code>.class</code> 字节码文件 → ③ <strong><code>java</code> 运行</strong>，JVM 加载 <code>.class</code> 解析执行 → ④ <strong>发布</strong>，打包为 <code>.jar</code> 部署。</p>
-<p style="text-indent:2em">常用 JDK 工具：<code>javac</code>（编译）、<code>java</code>（运行）、<code>javadoc</code>（生成 API 文档）、<code>jdb</code>（调试）、<code>jar</code>（打包）、<code>jconsole</code>（监控）、<code>jvisualvm</code>（性能分析）、<code>jmap</code>（堆转储）、<code>jstack</code>（线程转储）、<code>jstat</code>（运行时监视）。</p>
-<p style="text-indent:2em"><strong>JShell</strong>：Java 9 引入的交互式工具，采用 <strong>REPL（读取-评估-打印循环）</strong>，用于快速测试代码、学习 API。终端运行 <code>jshell</code> 启动。</p>
-<h1 id="section-3" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 2 章 Java 语言基础</h1>
-<h2 id="sub-9" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.1 源程序文件结构（掌握）</h2>
-<p style="text-indent:2em"><strong>应用程序结构</strong>：应用由多个<strong>包（package）</strong>组成 → 包中含 <code>.java</code> 源文件 → 文件中定义类/接口（类是最小逻辑单元）→ 定义 <code>main</code> 方法的<strong>主类</strong>是程序入口。磁盘上一个包对应一个文件夹，编译后包结构完全保留。</p>
-<p style="text-indent:2em"><strong>源程序文件三部分（顺序固定，必背）</strong>：<strong>① 包声明 → ② 导入声明 → ③ 类或接口定义</strong>。</p>
-<ul><li><code>package 包名;</code>：最多 1 条，必须是<strong>第一条语句</strong>；无包声明归入<strong>默认包</strong>（不推荐使用，命名包无法访问默认包内容）。</li><li><code>import java.util.Scanner;</code> / <code>import java.util.*;</code>：位于包声明之后、类定义之前；<strong>java.lang 包自动导入</strong>（String、System 无需 import）。</li><li>一个文件可定义多个元素，但<strong>最多 1 个 public 元素</strong>，<strong>文件名必须与 public 元素名完全一致（含大小写）</strong>。</li></ul>
-<p style="text-indent:2em"><strong>语句与注释</strong>：语句以分号 <code>;</code> 结束；<code>{}</code> 括起多条语句构成语句块。三种注释：<code>//</code> 单行、<code>/* ... */</code> 多行（不可嵌套）、<code>/** ... */</code> 文档注释（不可嵌套）。注释不进入可执行程序。</p>
-<p style="text-indent:2em">main 方法固定写法：<code>public static void main(String[] args)</code>，程序总从 main 开始执行。Java <strong>大小写敏感</strong>。</p>
-<h2 id="sub-10" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.2 标识符与关键字（掌握）</h2>
-<p style="text-indent:2em"><strong>标识符</strong>：由字母（A~Z/a~z）、<code>$</code>、<code>_</code>、数字组成；首字符必须是字母、<code>_</code> 或 <code>$</code>；<strong>不允许单个下划线 <code>_</code> 作标识符</strong>；不能是保留关键字、<code>true</code>、<code>false</code>、<code>null</code>；可用中文命名但不推荐。</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">元素</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">命名规则</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">示例</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">类名/接口名</td><td style="padding:var(--spacing-cell)">大驼峰（每词首字母大写）</td><td style="padding:var(--spacing-cell)">InputStream</td></tr><tr><td style="padding:var(--spacing-cell)">变量名/方法名</td><td style="padding:var(--spacing-cell)">小驼峰（首词小写，后续首字母大写）</td><td style="padding:var(--spacing-cell)">displayLanguage、getArea</td></tr><tr><td style="padding:var(--spacing-cell)">常量名</td><td style="padding:var(--spacing-cell)">全大写，下划线连接</td><td style="padding:var(--spacing-cell)">MAX_SPEED、PI</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>关键字</strong>：保留关键字 51 个（如 <code>abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while _</code>）；<code>const</code>、<code>goto</code> 保留但未投入使用。上下文关键字 17 个（如 <code>var record sealed permits yield module requires</code> 等，按上下文解析）。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">易错：<code>true</code>/<code>false</code>/<code>null</code> 不是关键字，是字面量，但同样不能作标识符。</p>
-<h2 id="sub-11" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.3 基本数据类型（表 2-1，必背）</h2>
-<p style="text-indent:2em">Java 是<strong>静态类型 + 强类型语言</strong>。数据类型分基本类型（primitive）与引用类型（reference）。</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类别</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键字</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">大小</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">取值范围</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">整数</td><td style="padding:var(--spacing-cell)">字节型</td><td style="padding:var(--spacing-cell)">byte</td><td style="padding:var(--spacing-cell)">8 位</td><td style="padding:var(--spacing-cell)">-128 ~ 127</td></tr><tr><td style="padding:var(--spacing-cell)">整数</td><td style="padding:var(--spacing-cell)">短整型</td><td style="padding:var(--spacing-cell)">short</td><td style="padding:var(--spacing-cell)">16 位</td><td style="padding:var(--spacing-cell)">-32768 ~ 32767</td></tr><tr><td style="padding:var(--spacing-cell)">整数</td><td style="padding:var(--spacing-cell)">整型</td><td style="padding:var(--spacing-cell)">int</td><td style="padding:var(--spacing-cell)">32 位</td><td style="padding:var(--spacing-cell)">-2147483648 ~ 2147483647</td></tr><tr><td style="padding:var(--spacing-cell)">整数</td><td style="padding:var(--spacing-cell)">长整型</td><td style="padding:var(--spacing-cell)">long</td><td style="padding:var(--spacing-cell)">64 位</td><td style="padding:var(--spacing-cell)">±9.22×10¹⁸</td></tr><tr><td style="padding:var(--spacing-cell)">浮点</td><td style="padding:var(--spacing-cell)">单精度</td><td style="padding:var(--spacing-cell)">float</td><td style="padding:var(--spacing-cell)">32 位</td><td style="padding:var(--spacing-cell)">有效位 6~7 位</td></tr><tr><td style="padding:var(--spacing-cell)">浮点</td><td style="padding:var(--spacing-cell)">双精度</td><td style="padding:var(--spacing-cell)">double</td><td style="padding:var(--spacing-cell)">64 位</td><td style="padding:var(--spacing-cell)">有效位约 15 位</td></tr><tr><td style="padding:var(--spacing-cell)">字符</td><td style="padding:var(--spacing-cell)">字符型</td><td style="padding:var(--spacing-cell)">char</td><td style="padding:var(--spacing-cell)">16 位</td><td style="padding:var(--spacing-cell)"><code>\u0000</code> ~ <code>\uFFFF</code></td></tr><tr><td style="padding:var(--spacing-cell)">布尔</td><td style="padding:var(--spacing-cell)">布尔型</td><td style="padding:var(--spacing-cell)">boolean</td><td style="padding:var(--spacing-cell)">—</td><td style="padding:var(--spacing-cell)">true、false</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>要点</strong>：整数精确无精度丢失，<strong>最常用 int</strong>；浮点存在精度误差；<code>char</code> 是 16 位无符号整数，存储 Unicode 的 <strong>UTF-16 代码单元</strong>，可存单个汉字。<strong>字符集 ≠ 字符编码</strong>：字符集给每个字符唯一编号（码点），字符编码是字符到字节流的映射规则（UTF-8/UTF-16/UTF-32 都是 Unicode 的编码方案）。boolean 只有 true/false。</p>
-<h2 id="sub-12" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.4 字面量（掌握）</h2>
-<p style="text-indent:2em">字面量是基本类型、String 或 null 的值在源码中的书写形式。</p>
-<p style="text-indent:2em"><strong>整数字面量</strong>：十进制、十六进制（<code>0x</code>/<code>0X</code>）、八进制（前缀 <code>0</code>）、二进制（<code>0b</code>/<code>0B</code>）；<strong>所有形式默认 int 类型</strong>，超出用后缀 <code>L</code>/<code>l</code>；下划线 <code>_</code> 可作分隔符但不能紧跟前缀、不能在末尾或首个数字前（<code>089</code>、<code>0x_123</code>、<code>123_</code> 均非法）。</p>
-<p style="text-indent:2em"><strong>浮点数字面量</strong>：十进制（小数或指数，必须含小数点/指数/浮点后缀三者之一）；十六进制浮点<strong>必须用 <code>p</code>/<code>P</code> 指数（表示 2 的幂）</strong>，不是 e；后缀 F/f → float，无后缀 → double。</p>
-<p style="text-indent:2em"><strong>字符字面量</strong>：单引号包裹，可用转义：<code>\b \t \n \r \\ \' \" \uxxxx</code>（4 位十六进制）<code>\ddd</code>（3 位八进制，最大 <code>'\377'</code>）。<code>'A' = '\u0041' = '\101'</code>。</p>
-<p style="text-indent:2em"><strong>字符串字面量</strong>：双引号内必须写在同一行；含换行必须用 <code>\n</code> 不能用 <code>\u000A</code>（否则语法错误）；相同字符串字面量永远引用同一 String 对象。</p>
-<p style="text-indent:2em"><strong>文本块</strong>（Java 15 正式）：三个双引号 <code>"""</code> 包裹，可跨多行，换行和引号无需转义。<strong>null</strong>：<code>null</code> 只能赋给引用类型，不能赋给基本类型。</p>
-<h2 id="sub-13" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.5 变量与常量（掌握）</h2>
-<p style="text-indent:2em"><strong>变量声明</strong>：<code>数据类型 变量名[=初值], ...;</code>。按类型分基本类型变量（存值）/引用类型变量（存地址）；按位置分成员变量/局部变量/形式参数。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>高频易错</strong>：<strong>局部变量没有默认初始值</strong>，使用前必须赋值，否则编译错误。</p>
-<p style="text-indent:2em"><strong>var（Java 10+）</strong>：局部变量已初始化且类型可推断时可用 <code>var</code>，如 <code>var n = 10;</code>；<code>var name = null;</code> 非法（无法推断）。</p>
-<p style="text-indent:2em"><strong>命名常量</strong>：<code>final 数据类型 常量名[=值];</code>，<strong>仅能赋值一次</strong>，再赋值编译错误。若常量是引用类型，对象内部数据仍可改，但变量永远指向同一对象。命名全大写+下划线。</p>
-<h2 id="sub-14" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.6 运算符与表达式（掌握，易错集中）</h2>
-<p style="text-indent:2em"><strong>算术运算</strong>：<code>+ - * / %</code>。<strong>两整数相除结果仍是整数</strong>（<code>5/2=2</code>）；<code>%</code> 结果符号与被除数相同（<code>5%3=2</code>，<code>-5%3=-2</code>）。<strong>前缀 <code>++a</code> 先增减后取值，后缀 <code>a++</code> 先取值后增减</strong>。</p>
-<p style="text-indent:2em"><strong>关系运算</strong>：<code>&lt; &lt;= &gt; &gt;= == !=</code>，结果为 boolean；<code>&lt; &lt;= &gt; &gt;=</code> 优先级高于 <code>== !=</code>；<code>==</code> 可比较两引用变量地址是否相同。</p>
-<p style="text-indent:2em"><strong>逻辑运算</strong>：<code>&amp;&amp; || !</code>，优先级 <code>! &gt; &amp;&amp; &gt; ||</code>。<strong>短路运算（必考）</strong>：<code>&amp;&amp;</code>/<code>||</code> 左边已能确定结果时右边不再计算；<code>&amp;</code>/<code>|</code> 作逻辑运算时不短路（也可作位运算）。</p>
-<p style="text-indent:2em"><strong>位运算</strong>：<code>~ &amp; | ^ &lt;&lt; &gt;&gt; &gt;&gt;&gt;</code>。整型以<strong>补码</strong>存储；<code>&gt;&gt;</code> 高位补符号位，<code>&gt;&gt;&gt;</code> 高位补 0。<strong>按位运算结果不会写回原变量</strong>（<code>b = a &lt;&lt; 2</code>，a 不变）。</p>
-<p style="text-indent:2em"><strong>赋值运算</strong>：右结合。<strong>复合赋值隐含强制转换</strong>：<code>E1 op= E2</code> 等价于 <code>E1 = (T)((E1)op(E2))</code>。例 <code>int a=10; a += ++a;</code> → a=21。</p>
-<p style="text-indent:2em"><strong>条件运算</strong>：<code>条件 ? 表达式1 : 表达式2</code>，只执行其中一个分支。</p>
-<p style="text-indent:2em"><strong>类型转换（重难点）</strong>：</p>
-<ul><li>自动转换：小范围→大范围；<code>char</code>→int/long/float/double；<strong>boolean 不参与任何转换</strong>。</li><li>强制转换：<code>(类型)表达式</code>，大→小可能损失数据。</li><li>算术表达式自动提升：有 double→double；否则 float→float；否则 long→long；否则<strong>都转 int</strong>（byte/short/char 先提升为 int）。</li><li>特例：字面量/常量在目标类型范围内可直接赋给小整型（<code>byte b=127</code> 对，<code>byte b=200</code> 错，<code>byte b=n</code>（n 为 int 变量）错）。</li></ul>
-<p style="text-indent:2em"><strong>运算符优先级</strong>（1 最高）：<code>[] .</code> &gt; <code>++ -- + - ~ !</code> &gt; <code>* / %</code> &gt; <code>+ -</code> → 移位 → 关系 → <code>== !=</code> → <code>&amp; ^ |</code> → <code>&amp;&amp; ||</code> → <code>?:</code> → 赋值。建议多用括号。</p>
-<h2 id="sub-15" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.6 输入输出（掌握）</h2>
-<p style="text-indent:2em"><strong>Scanner 输入</strong>：<code>import java.util.Scanner; Scanner input = new Scanner(System.in);</code></p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">方法</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">说明</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)"><code>next()</code></td><td style="padding:var(--spacing-cell)">返回以空格/Tab/回车结束的字符串（读一个"单词"）</td></tr><tr><td style="padding:var(--spacing-cell)"><code>nextLine()</code></td><td style="padding:var(--spacing-cell)">返回以回车结束的一行字符串</td></tr><tr><td style="padding:var(--spacing-cell)"><code>nextInt()/nextDouble()/nextBoolean()</code> 等</td><td style="padding:var(--spacing-cell)">返回对应类型数值</td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：<code>nextInt()</code> 后直接 <code>nextLine()</code> 会读到残留回车 → 需先调用一次 <code>input.nextLine()</code>"吃掉"回车。<code>input.close()</code> 会连带关闭 System.in。</p>
-<p style="text-indent:2em"><strong>System.out 输出</strong>：<code>print</code>（不换行）、<code>println</code>（换行，无参数只输出换行）、<code>printf</code>（格式化）。printf 格式符 <code>%[参数索引$][flags][width][.precision]转换符</code>，如 <code>%d</code>（十进制整数）、<code>%s</code>（字符串）、<code>%.2f</code>（两位小数）、<code>%n</code>（行分隔符）。参数多于格式符→多余忽略；格式符多于参数→运行报错。</p>
-<h2 id="sub-16" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.7 Math 类（了解）</h2>
-<p style="text-indent:2em"><code>java.lang.Math</code> 无需 import，方法全为 static，常量 <code>Math.E</code>、<code>Math.PI</code>。常用：<code>sqrt</code>、<code>pow(a,b)</code>、<code>abs</code>、<code>sin/cos/tan</code>、<code>log</code>、<code>round(float)→int</code>、<code>round(double)→long</code>、<code>random()</code> 返回 <strong>[0.0,1.0)</strong> 的 double。</p>
-<h2 id="sub-17" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.8 易错点速查（本章）</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易错点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)"><code>++</code>/<code>--</code> 前后缀</td><td style="padding:var(--spacing-cell)">前缀先增减后取值；后缀先取值后增减</td></tr><tr><td style="padding:var(--spacing-cell)">复合赋值</td><td style="padding:var(--spacing-cell)"><code>E1 op= E2 ≡ E1=(T)((E1)op(E2))</code>，隐含强制转换</td></tr><tr><td style="padding:var(--spacing-cell)">整数除法</td><td style="padding:var(--spacing-cell)"><code>5/2=2</code>；<code>%</code> 符号随被除数</td></tr><tr><td style="padding:var(--spacing-cell)">短路运算</td><td style="padding:var(--spacing-cell)">`&amp;&amp;</td><td style="padding:var(--spacing-cell)"></td><td style="padding:var(--spacing-cell)"><code> 短路；</code>&amp;</td><td style="padding:var(--spacing-cell)">` 不短路且可作位运算</td></tr><tr><td style="padding:var(--spacing-cell)">类型转换</td><td style="padding:var(--spacing-cell)">boolean 不转换；byte/short/char 运算提升为 int；常量在范围内可直接赋给小整型，变量不行</td></tr><tr><td style="padding:var(--spacing-cell)">局部变量</td><td style="padding:var(--spacing-cell)">无默认值，必须初始化；<code>var x=null</code> 非法</td></tr><tr><td style="padding:var(--spacing-cell)">字面量</td><td style="padding:var(--spacing-cell)">整数默认 int，long 加 L；八进制前缀 0（089 非法）；十六进制浮点用 p；字符串换行用 <code>\n</code> 不用 <code>\u000A</code></td></tr><tr><td style="padding:var(--spacing-cell)">结构</td><td style="padding:var(--spacing-cell)">package 必须首条且最多一个；文件名与 public 类名完全一致；默认包不推荐</td></tr><tr><td style="padding:var(--spacing-cell)">输入</td><td style="padding:var(--spacing-cell)"><code>next()</code> 遇空白结束、<code>nextLine()</code> 读整行；<code>nextInt()</code> 后接 <code>nextLine()</code> 要先吃掉回车</td></tr></tbody></table>
-<h2 id="sub-18" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">2.9 代码模板（背诵）</h2>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>package ch02.demo;
-import java.util.Scanner;
-public class FirstApp {
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        System.out.print("Enter 2 integers: ");
-        int a = input.nextInt();
-        int b = input.nextInt();
-        System.out.printf("%d + %d = %d%n", a, b, a + b);
-        // 海伦公式求三角形面积
-        double s = (a + b + 10.0) / 2;
-        double area = Math.sqrt(s * (s - a) * (s - b) * (s - 10.0));
-        input.close();
-    }
-}</code></td></tr></tbody></table>
-<h1 id="section-4" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 3 章 Java 语言进阶</h1>
-<h2 id="sub-19" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.1 选择结构（掌握）</h2>
-<p style="text-indent:2em"><strong>if 语句</strong>：条件必须是 boolean。单分支 <code>if (条件) {...}</code>、双分支 <code>if...else</code>、多分支 <code>if...else if...else</code>。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：<strong>else 悬挂匹配</strong>——else 总与同一块中其前面最近的、尚未匹配的 if 配对；省略大括号时 if/else 只控制紧随的第一条语句。务必用 <code>{}</code> 明确层次。</p>
-<p style="text-indent:2em"><strong>switch 语句</strong>（支持 char/byte/short/int/String/枚举，Java 21 起允许任意引用类型）：</p>
-<ul><li><strong>传统冒号形式</strong>：<code>case value: statements; break;</code>，<strong>无 break 会贯穿（fall-through）</strong>到下一个 case；default 可选。</li><li><strong>箭头形式（推荐）</strong>：<code>case value -&gt; statements;</code>，<strong>无需 break</strong>，自动结束；支持模式匹配与 when 守卫。</li></ul>
-<p style="text-indent:2em"><strong>switch 表达式</strong>（JDK 14 正式，必须用箭头或 yield，必须有 default，是表达式要接收返回值，结尾 <code>};</code>）：</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>int days = switch (month) {
-    case 1, 3, 5, 7, 8, 10, 12 -&gt; 31;
-    case 4, 6, 9, 11 -&gt; 30;
-    case 2 -&gt; {
-        if (year % 4 == 0 &amp;&amp; year % 100 != 0 || year % 400 == 0) yield 29; // 闰年
-        else yield 28;
-    }
-    default -&gt; -1;
-};</code></td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>闰年口诀</strong>：<code>year % 4 == 0 &amp;&amp; year % 100 != 0 || year % 400 == 0</code>（四年一闰，百年不闰，四百年再闰）。 <strong>yield vs break</strong>：yield 用于 switch <strong>表达式</strong>返回值；break 用于 switch <strong>语句</strong>跳出，不可混用。</p>
-<h2 id="sub-20" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.2 循环结构（掌握）</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">循环</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">语法</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">特点</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">while</td><td style="padding:var(--spacing-cell)"><code>while (条件) { 循环体 }</code></td><td style="padding:var(--spacing-cell)">先判断后执行，可能一次都不执行</td></tr><tr><td style="padding:var(--spacing-cell)">do-while</td><td style="padding:var(--spacing-cell)"><code>do { 循环体 } while (条件);</code></td><td style="padding:var(--spacing-cell)">先执行后判断，<strong>至少执行一次</strong>；结尾分号不能省</td></tr><tr><td style="padding:var(--spacing-cell)">for</td><td style="padding:var(--spacing-cell)"><code>for (初始操作; 条件; 迭代后操作) { 循环体 }</code></td><td style="padding:var(--spacing-cell)">三部分可省略但分号不能省；条件省略默认 true</td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：<code>for (int i=0; ...)</code> 头部声明的变量出了 for 块不可见；循环体必须包含改变循环条件的语句，否则死循环。</p>
-<p style="text-indent:2em"><strong>循环嵌套</strong>：外层每迭代一次，内层必须完整执行一次；各循环必须完整包含，不允许交叉。</p>
-<p style="text-indent:2em"><strong>break / continue</strong>：</p>
-<ul><li><code>break [标号]</code>：终止标号指明的循环，省略标号则终止最内层循环。</li><li><code>continue [标号]</code>：跳过本次迭代剩余语句，重新判断条件；<strong>for 中会先执行"迭代后操作"再判断条件</strong>；while/do-while 中继续前必须手动改变条件否则死循环。</li><li>标号定义：<code>outer: for (...) {...}</code>，<code>break outer;</code> 直接跳出外层。</li></ul>
-<h2 id="sub-21" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.3 数组（掌握）</h2>
-<p style="text-indent:2em"><strong>数组是对象</strong>。使用三步：声明数组变量 → 创建数组对象 → 使用元素。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>double[] myList = new double[200];       // 声明并创建
-int[] array = {1, 2, 3, 4};              // 声明时初始化
-array = new int[] {1, 2, 3, 4, 5};       // 创建时初始化，[] 中不能指定大小</code></td></tr></tbody></table>
-<ul><li>下标从 <strong>0</strong> 开始，最后元素下标 <code>length - 1</code>；越界抛 <code>ArrayIndexOutOfBoundsException</code>。</li><li><strong>默认值</strong>：整型 0，浮点 0.0，char <code>\u0000</code>，boolean false，引用类型 null。</li><li><strong>数组变量赋值 = 引用同一对象</strong>：<code>int[] b = a;</code> 不是复制。复制用 <code>Arrays.copyOf</code> 或 <code>System.arraycopy(源, srcPos, 目标, tarPos, length)</code>。</li></ul>
-<p style="text-indent:2em"><strong>for-each（增强 for）</strong>：<code>for (元素类型 变量 : 数组) {...}</code>，<strong>只读遍历</strong>，不能改元素值、不能用于赋值填充。</p>
-<p style="text-indent:2em"><strong>Arrays 工具类</strong>（java.util.Arrays，静态方法）：<code>sort(a[,from,to])</code>、<code>binarySearch(a,key)</code>（数组须升序，返回负数表示没找到）、<code>equals(a,b)</code>、<code>compare(a,b)</code>（字典序）、<code>copyOf(a,newLen)</code>、<code>copyOfRange(a,from,to)</code>、<code>toString(a)</code>、<code>deepToString(多维数组)</code>。</p>
-<p style="text-indent:2em"><strong>多维数组是"数组的数组"</strong>：<code>int[][] x = new int[3][4];</code> 可整体创建，也可分步创建不规则数组 <code>int[][] y = new int[3][]; y[0] = new int[3];</code>。<code>y.length</code> 是行数，<code>y[0].length</code> 是该行列数。</p>
-<p style="text-indent:2em"><strong>冒泡排序模板</strong>：</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>for (int i = 0; i &lt; array.length - 1; i++) {          // 趟数
-    for (int j = 0; j &lt; array.length - 1 - i; j++) {  // 每趟比较次数
-        if (array[j] &gt; array[j + 1]) {                // &gt; 升序，&lt; 降序
-            int temp = array[j];
-            array[j] = array[j + 1];
-            array[j + 1] = temp;
-        }
-    }
-}</code></td></tr></tbody></table>
-<h2 id="sub-22" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.4 字符串（掌握）</h2>
-<p style="text-indent:2em"><strong>String 对象不可变（重点）</strong>：创建后内容不能改变，所有"修改"操作都生成<strong>新对象</strong>，原对象不变；必须接收返回值 <code>s = s.replace(...)</code>。</p>
-<p style="text-indent:2em"><strong>规范字符串对象</strong>：内容相同的字符串字面量在常量池中创建唯一对象，后续直接复用。<code>==</code> 比较引用（是否同一对象），比较<strong>内容</strong>必须用 <code>equals</code>。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>String s1 = "abc";
-String s2 = new String(new char[]{'a','b','c'});
-String s3 = s2.intern();     // intern：常量池有则返回规范对象，无则加入并返回
-System.out.println(s1 == s2);      // false
-System.out.println(s1 == s3);      // true</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>String 常用方法</strong>：<code>length()</code>、<code>isEmpty()</code>、<code>isBlank()</code>（空串或纯空白）、<code>charAt(i)</code>、<code>substring(begin[,end])</code>（含头不含尾）、<code>indexOf/lastIndexOf</code>（找不到返回 -1）、<code>startsWith/endsWith</code>、<code>equals/equalsIgnoreCase</code>、<code>compareTo</code>、<code>replace/replaceAll/replaceFirst</code>、<code>split(regex[,limit])</code>、<code>trim</code>、<code>strip</code>、<code>toUpperCase/toLowerCase</code>、<code>join</code>、<code>repeat</code>、<code>matches(regex)</code>、静态 <code>valueOf</code>。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：数组用属性 <code>arr.length</code>，String 用方法 <code>s.length()</code>。</p>
-<p style="text-indent:2em"><strong>StringBuilder / StringBuffer（可变字符串，了解）</strong>：对象可变，修改直接作用于原对象，支持链式调用（<code>append/insert/delete/replace/reverse</code>）。区别：<strong>StringBuilder 线程不安全但快（单线程首选）</strong>，StringBuffer 线程安全。<code>length()</code> 实际字符数，<code>capacity()</code> 容量（默认 16），扩容 <code>max(原容量×2+2, min)</code>。</p>
-<h2 id="sub-23" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.5 正则表达式（掌握）</h2>
-<p style="text-indent:2em">正则是由普通字符、字符类、元字符、量词、分组组成的<strong>模板字符串</strong>。Java 字符串中反斜杠要写两份：<code>\d</code> → <code>"\\d"</code>。<code>String.matches(regex)</code> 要求<strong>整体匹配</strong>。</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类别</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">语法</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">字符类</td><td style="padding:var(--spacing-cell)"><code>[abc]</code>、<code>[^abc]</code>（补集）、<code>[a-z]</code>（范围）、<code>[a-d[m-p]]</code>（并集）、<code>[a-z&amp;&amp;[def]]</code>（交集）、<code>[a-z&amp;&amp;[^bc]]</code>（差集）</td></tr><tr><td style="padding:var(--spacing-cell)">元字符</td><td style="padding:var(--spacing-cell)"><code>.</code>（任意）、<code>\d</code>（数字）、<code>\D</code>（非数字）、<code>\s</code>（空白）、<code>\S</code>、<code>\w</code>（单词字符 <code>[a-zA-Z_0-9]</code>）、<code>\W</code></td></tr><tr><td style="padding:var(--spacing-cell)">量词</td><td style="padding:var(--spacing-cell)"><code>X?</code>（0 或 1）、<code>X*</code>（0+）、<code>X+</code>（1+）、<code>X{n}</code>（恰好 n）、<code>X{n,}</code>（≥n）、<code>X{n,m}</code>（n~m）</td></tr><tr><td style="padding:var(--spacing-cell)">分组</td><td style="padding:var(--spacing-cell)"><code>(ab)</code>、`(ab</td><td style="padding:var(--spacing-cell)">xy)`（多选一），可配合量词</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>Pattern 与 Matcher</strong>：<code>Pattern p = Pattern.compile(regex); Matcher m = p.matcher(str);</code>。三种匹配操作：<code>matches()</code>（整体匹配）、<code>lookingAt()</code>（开头匹配）、<code>find()</code>（查找任意子串）；配合 <code>start()/end()/group()</code> 获取匹配位置与内容。正则默认<strong>贪婪匹配</strong>。</p>
-<h2 id="sub-24" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">3.6 本章易错点速查</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易混点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">else 悬挂</td><td style="padding:var(--spacing-cell)">else 与最近的未匹配 if 配对，务必用 <code>{}</code></td></tr><tr><td style="padding:var(--spacing-cell)">fall-through</td><td style="padding:var(--spacing-cell)">传统 switch 无 break 会贯穿，箭头形式不会</td></tr><tr><td style="padding:var(--spacing-cell)">switch 语句 vs 表达式</td><td style="padding:var(--spacing-cell)">表达式必须有 default、要接收返回值、用 yield、结尾分号</td></tr><tr><td style="padding:var(--spacing-cell)">break vs continue</td><td style="padding:var(--spacing-cell)">break 终止整个循环；continue 跳过本次迭代</td></tr><tr><td style="padding:var(--spacing-cell)">数组变量赋值</td><td style="padding:var(--spacing-cell)"><code>b = a</code> 共享同一对象，复制用 Arrays.copyOf/System.arraycopy</td></tr><tr><td style="padding:var(--spacing-cell)">length vs length()</td><td style="padding:var(--spacing-cell)">数组是属性，String 是方法</td></tr><tr><td style="padding:var(--spacing-cell)">== vs equals</td><td style="padding:var(--spacing-cell)">String 比较内容必须用 equals</td></tr><tr><td style="padding:var(--spacing-cell)">String 不可变</td><td style="padding:var(--spacing-cell)">修改生成新对象，必须接收返回值</td></tr><tr><td style="padding:var(--spacing-cell)">StringBuilder vs StringBuffer</td><td style="padding:var(--spacing-cell)">前者线程不安全快、后者安全；单线程用前者</td></tr><tr><td style="padding:var(--spacing-cell)">for-each</td><td style="padding:var(--spacing-cell)">只读遍历，不能改元素值</td></tr><tr><td style="padding:var(--spacing-cell)">正则反斜杠</td><td style="padding:var(--spacing-cell)">Java 字符串中写两份 <code>"\\d"</code></td></tr></tbody></table>
-<h1 id="section-5" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 4 章 对象和类</h1>
-<h2 id="sub-25" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.1 面向对象概述（掌握）</h2>
-<p style="text-indent:2em"><strong>对象三特性</strong>：<strong>标识</strong>（每个对象唯一，任何两对象都不同）、<strong>状态（属性）</strong>（由属性值构成，状态改变必是调用方法的结果）、<strong>行为（方法）</strong>（方法调用改变状态）。对象是类的实例。</p>
-<p style="text-indent:2em"><strong>类</strong>：一组具有相同属性和行为的对象的抽象描述，是创建对象的模板。类是对象的抽象，对象是类的具体化实例。</p>
-<p style="text-indent:2em"><strong>消息</strong>：对象间通过消息传递通信。消息 = 接收者 + 要完成的方法 + 必要参数，一般通过方法调用实现。识别动作（动词）时要确定<strong>由哪个对象负责</strong>完成。</p>
-<p style="text-indent:2em"><strong>四大基本特征（必背）</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">特征</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">英文</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">核心含义</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">抽象性</td><td style="padding:var(--spacing-cell)">abstraction</td><td style="padding:var(--spacing-cell)">提取重要共同特征、忽略次要特征，形成对象和类</td></tr><tr><td style="padding:var(--spacing-cell)">封装性</td><td style="padding:var(--spacing-cell)">encapsulation</td><td style="padding:var(--spacing-cell)">使用者通过预定义接口使用对象服务，无需了解实现细节</td></tr><tr><td style="padding:var(--spacing-cell)">继承性</td><td style="padding:var(--spacing-cell)">inheritance</td><td style="padding:var(--spacing-cell)">子类继承父类特征并增加独有特征，简化设计</td></tr><tr><td style="padding:var(--spacing-cell)">多态性</td><td style="padding:var(--spacing-cell)">polymorphism</td><td style="padding:var(--spacing-cell)">不同对象收到相同消息做出不同响应</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>三大优势（必背）</strong>：<strong>可复用性</strong>（已测试代码可复用，设计模式如单例/工厂）、<strong>可扩展性</strong>（依托继承多态，不改动原代码扩展功能）、<strong>易维护性</strong>（结构清晰、边界分明、定位范围小）。</p>
-<p style="text-indent:2em"><strong>类之间的六种关系</strong>：依赖（use，A 的方法用 B 的对象）、聚合（has-a，弱拥有，部分可独立存在）、组合（强整体-部分，部分不能脱离整体）、继承（is-a-kind-of）、关联（互相访问无从属）、接口实现。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易混：聚合 vs 组合</strong>——聚合是弱拥有，整体销毁部分不跟着销毁（订单项与商品一定是聚合）；组合是强拥有，整体销毁部分随之销毁。</p>
-<p style="text-indent:2em"><strong>识别类的方法（名词/动词分析法）</strong>：名词/名词短语→类或对象；描述性名词/特征→属性；动词→成员方法。适用较小规模问题。</p>
-<h2 id="sub-26" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.2 定义类和创建对象（掌握）</h2>
-<p style="text-indent:2em"><strong>类定义语法（必背）</strong>：</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>[public][abstract|final] class 类名 [extends 父类名][implements 接口列表] {
-    // 1. 成员变量或常量声明（0 或多个）
-    // 2. 构造方法定义（0 或多个）
-    // 3. 成员方法定义（0 或多个）
-}</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>创建对象</strong>：<code>new 构造方法(实参列表)</code>；实参须与形参数量、顺序匹配且类型兼容。类是引用类型，引用变量存放对象<strong>地址</strong>；通过 <code>.</code> 访问成员。</p>
-<p style="text-indent:2em"><strong>成员默认初始值</strong>：整型 0、浮点 0.0、char <code>\u0000</code>、boolean false、引用类型 null。</p>
-<p style="text-indent:2em"><strong>包与访问权限（表 4-1，必背）</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">修饰符</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">同一类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">同一包</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">不同包子类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">其它类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">修饰目标</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">public</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">类和成员</td></tr><tr><td style="padding:var(--spacing-cell)">protected</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✗</td><td style="padding:var(--spacing-cell)">成员</td></tr><tr><td style="padding:var(--spacing-cell)">无关键字</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✗</td><td style="padding:var(--spacing-cell)">✗</td><td style="padding:var(--spacing-cell)">类和成员</td></tr><tr><td style="padding:var(--spacing-cell)">private</td><td style="padding:var(--spacing-cell)">✓</td><td style="padding:var(--spacing-cell)">✗</td><td style="padding:var(--spacing-cell)">✗</td><td style="padding:var(--spacing-cell)">✗</td><td style="padding:var(--spacing-cell)">成员</td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>使用原则</strong>：尽可能用范围小的访问权限，优先隐藏内部实现，只暴露必要接口。<strong>父包和子包之间没有 include 关系</strong>，需分别 import。命名包推荐"域名逆序+项目名"（如 <code>com.example.learnjava</code>）。静态导入 <code>import static java.lang.Math.PI;</code> 可省略类名。</p>
-<h2 id="sub-27" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.3 成员变量与方法（掌握）</h2>
-<p style="text-indent:2em"><strong>封装成员变量</strong>：① 用 <code>private</code> 修饰；② 提供 <code>public</code> 的修改器（setter，<code>setXxx</code>）和访问器（getter，<code>getXxx</code>，boolean 用 <code>isXxx</code>）。修改器中应进行参数校验。不是所有 private 成员都需要访问器/修改器（如只允许通过专门方法修改的字段）。</p>
-<p style="text-indent:2em"><strong>方法定义</strong>：<code>[修饰符] 返回值类型 方法名([形参列表]) { 语句; [return 表达式;] }</code>。void 可无 return 或用 <code>return;</code>；其它类型必须返回匹配的值。</p>
-<p style="text-indent:2em"><strong>参数传递（必背，高频考点）——Java 是值传递（单向传递）</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">参数类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">传递机制</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">修改形参是否影响实参</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">基本类型</td><td style="padding:var(--spacing-cell)">把实参<strong>值</strong>赋给形参</td><td style="padding:var(--spacing-cell)"><strong>不影响</strong>实参</td></tr><tr><td style="padding:var(--spacing-cell)">引用类型</td><td style="padding:var(--spacing-cell)">把实参<strong>对象地址</strong>赋给形参</td><td style="padding:var(--spacing-cell)">改形参存的地址不影响实参；但通过形参<strong>修改对象状态</strong>，实参引用的对象状态会改变</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>变长参数</strong>：<code>数据类型... 参数名</code>，必须位于形参表<strong>最后</strong>，可接收 0 或多个，方法内当作一维数组处理。</p>
-<p style="text-indent:2em"><strong>方法重载（overload，必背）</strong>：同一类中方法名相同、<strong>形参表不同</strong>（类型/数量/顺序不同）；<strong>与修饰符、返回类型无关</strong>；构造/实例/静态方法均可重载。编译器按"数量相同、顺序一致、类型兼容，多个匹配选最具体"选择。</p>
-<p style="text-indent:2em"><strong>局部变量</strong>：方法内定义，<strong>无默认值</strong>，先定义后使用；作用域从声明到最内层块结束；与成员变量同名时<strong>局部变量优先</strong>；嵌套块中禁止同名局部变量，非嵌套块允许。</p>
-<h2 id="sub-28" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.4 构造方法与 this（掌握）</h2>
-<p style="text-indent:2em"><strong>构造方法（必背）</strong>：方法名与类名<strong>同名</strong>，<strong>不能声明返回类型</strong>（连 void 也不能）。无显式定义时编译器提供<strong>无参默认构造方法</strong>（访问权限与类一致）；<strong>显式定义任一构造方法后，默认构造方法消失</strong>。可重载多个。通常提供<strong>无参 + 全参</strong>两类构造方法。</p>
-<p style="text-indent:2em"><strong>隐式参数 this</strong>：实例方法和构造方法都有无需声明的隐式参数 <code>this</code>，接收<strong>当前对象地址</strong>。区分同名局部变量和成员变量时<strong>必须写 <code>this.</code></strong>（setter 中不能省，getter 中可省）。编译器会自动为省略的 this 加上引用。</p>
-<p style="text-indent:2em"><strong>this 调用本类构造方法（必背）</strong>：<code>this(实参表);</code> 只能在构造方法中使用，且必须是<strong>第 1 句</strong>；不能直接或间接调用自身造成无限递归；仅调用构造方法，不创建对象。建议先定义全参构造方法，其它构造方法用 <code>this(...)</code> 调用它，统一初始化逻辑。</p>
-<h2 id="sub-29" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.5 静态成员（掌握，高频易混）</h2>
-<p style="text-indent:2em"><code>static</code> 修饰的成员称<strong>静态成员/类成员</strong>，属于类，被所有对象共享，无需对象即可使用。</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">对比项</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">实例变量</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">静态变量</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">分配时机</td><td style="padding:var(--spacing-cell)">创建对象时</td><td style="padding:var(--spacing-cell)">类加载时</td></tr><tr><td style="padding:var(--spacing-cell)">内存位置</td><td style="padding:var(--spacing-cell)">对象空间</td><td style="padding:var(--spacing-cell)">类的空间（方法区）</td></tr><tr><td style="padding:var(--spacing-cell)">数量</td><td style="padding:var(--spacing-cell)">每对象一份</td><td style="padding:var(--spacing-cell)">全类一份，共享</td></tr><tr><td style="padding:var(--spacing-cell)">引用</td><td style="padding:var(--spacing-cell)"><code>对象.实例变量</code></td><td style="padding:var(--spacing-cell)"><code>类名.静态变量</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>静态方法核心规则（必背）</strong>：静态方法中<strong>没有隐式参数 this</strong>，不能访问实例成员（连省略 this 也不行）；实例方法可访问静态和实例成员；静态方法适用场景是不需访问对象状态、数据全由形参提供（如 <code>Math.sqrt</code>）。静态常量常用 <code>public static final</code> 声明。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">语法上允许用对象引用访问静态成员，但可读性差，<strong>不建议使用</strong>。</p>
-<h2 id="sub-30" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.6 类和对象的生命周期（理解）</h2>
-<p style="text-indent:2em"><strong>内存三区域</strong>：栈区（局部变量、参数、返回地址）、堆区（对象和数组）、方法区（类字节码、常量池、静态变量）。</p>
-<p style="text-indent:2em"><strong>类的生命周期（5 阶段）</strong>：加载 → 连接（验证/准备/解析）→ 初始化 → 使用 → 卸载。</p>
-<ul><li>加载：类加载器读取字节码，在方法区生成元数据模板，在堆区创建 <code>Class</code> 对象。<strong>只声明引用变量不触发加载</strong>。</li><li>连接-准备：给静态变量分配内存并赋<strong>默认初始值</strong>（此时不执行显式初始化）。</li><li>初始化：对显式初始化的静态变量赋值，按定义顺序执行静态初始化块，<strong>只进行一次</strong>。</li><li>卸载条件：所有实例被回收、Class 对象无引用、类加载器被回收；系统类加载器加载的类一般不卸载。</li></ul>
-<p style="text-indent:2em"><strong>对象的生命周期（5 阶段）</strong>：创建对象 → 对象初始化 → 使用对象 → 变成不可达对象 → 回收销毁。可达对象 = 有引用变量指向；不可达对象 = 垃圾。<code>System.gc()</code> 只是<strong>建议</strong>GC，<strong>不保证执行</strong>。<code>finalize()</code> 从 Java 9 起废弃。</p>
-<p style="text-indent:2em"><strong>初始化块</strong>：静态初始化块（<code>static {}</code>）初始化静态变量；实例初始化块（<code>{}</code>）初始化实例变量。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>执行顺序（高频考点）</strong>：静态变量显式初始化 → 静态初始化块（按定义顺序，仅一次）→（创建对象时）实例变量默认初始化 → 实例变量显式初始化 → 实例初始化块（按定义顺序）→ 构造方法体 → 返回对象地址。</p>
-<h2 id="sub-31" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.7 Java 标准类库（掌握/了解）</h2>
-<p style="text-indent:2em"><strong>基本类型包装类（必背对应表）</strong>：boolean→Boolean、char→Character、byte→Byte、short→Short、int→Integer、long→Long、float→Float、double→Double。均在 java.lang，无需导入。</p>
-<ul><li><strong>自动装箱</strong>：基本类型→包装类；<strong>自动拆箱</strong>：包装类→基本类型。方法传参和返回值也会触发。</li><li><strong>缓存机制（高频易混）</strong>：整数 -128~127、Character 0~127、Boolean 两个常量全局复用；<strong>浮点包装类无缓存</strong>。<strong>缓存只对 valueOf 和自动装箱有效</strong>，构造方法创建的一定是新对象。比较数值用 <code>equals</code>，<code>==</code> 比较地址。</li></ul>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>Integer a = 100;              // 缓存对象
-Integer b = Integer.valueOf(100);
-System.out.println(a == b);       // true（同一缓存对象）
-Integer c = 200, d = 200;      // 超出缓存，不同对象
-System.out.println(c == d);       // false
-System.out.println(c.equals(d));  // true</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>大数类（了解）</strong>：<code>BigInteger</code>（任意精度整数）、<code>BigDecimal</code>（任意精度浮点），位于 java.math。用 <code>add/subtract/multiply/divide</code> 等方法运算，<strong>对象不可变</strong>，运算产生新对象，不能用运算符。</p>
-<p style="text-indent:2em"><strong>日期与时间类（了解）</strong>：<code>Date</code>（毫秒时间点，多已废弃）、<code>Calendar</code>（抽象日历类，<code>GregorianCalendar</code> 实现，<strong>MONTH 范围 0~11</strong>）。<strong>java.time 包（Java 8 起，首选，不可变且线程安全）</strong>：<code>Instant</code>、<code>LocalDate</code>（仅日期）、<code>LocalTime</code>（仅时间）、<code>LocalDateTime</code>、<code>ZonedDateTime</code>、<code>Duration</code>、<code>Period</code>。常用 <code>LocalDate.of(y,m,d)</code>、<code>LocalDate.now()</code>。</p>
-<h2 id="sub-32" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.8 设计类的建议与文档注释（了解）</h2>
-<p style="text-indent:2em"><strong>命名规范</strong>：包名全小写（<code>java.time</code>）；类名大驼峰（<code>BigInteger</code>）；成员/局部变量小驼峰（<code>dayOfMonth</code>）；静态常量全大写下划线（<code>DAY_OF_WEEK</code>）；方法小驼峰动词（<code>getDayOfMonth</code>）。</p>
-<p style="text-indent:2em"><strong>单一职责/接口隔离</strong>：大接口拆小接口，类只实现所需接口。</p>
-<p style="text-indent:2em"><strong>不可变类设计</strong>：类 final、成员 private final、只用构造初始化、不提供修改器、可变引用成员返回副本。</p>
-<p style="text-indent:2em"><strong>文档注释 <code>/** ... */</code></strong>：javadoc 工具提取生成 HTML API 文档。标记：<code>@author</code>、<code>@version</code>、<code>@since</code>、<code>@see</code>、<code>{@link}</code>、<code>{@code}</code>；方法用 <code>@param</code>、<code>@return</code>、<code>@throws</code>。</p>
-<h2 id="sub-33" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">4.9 本章易错点速查</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">考点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">四种访问权限</td><td style="padding:var(--spacing-cell)">public 全可见；protected 对"不同包子类"可见；无关键字仅同包；private 仅同类</td></tr><tr><td style="padding:var(--spacing-cell)">聚合 vs 组合</td><td style="padding:var(--spacing-cell)">聚合弱拥有（部分可独立）；组合强拥有（部分随整体销毁）</td></tr><tr><td style="padding:var(--spacing-cell)">值传递</td><td style="padding:var(--spacing-cell)">基本类型改形参不影响实参；引用类型改对象状态会影响</td></tr><tr><td style="padding:var(--spacing-cell)">实例 vs 静态变量</td><td style="padding:var(--spacing-cell)">实例每对象一份；静态全类一份、类加载时分配</td></tr><tr><td style="padding:var(--spacing-cell)">静态方法</td><td style="padding:var(--spacing-cell)">无 this、不能访问实例成员；实例方法可访问静态成员</td></tr><tr><td style="padding:var(--spacing-cell)">this 用法</td><td style="padding:var(--spacing-cell)">同名时必须写；setter 中不能省；<code>this()</code> 须在构造方法第 1 句</td></tr><tr><td style="padding:var(--spacing-cell)">构造方法</td><td style="padding:var(--spacing-cell)">显式定义后默认构造消失；名同类名、无返回类型</td></tr><tr><td style="padding:var(--spacing-cell)">包装类缓存</td><td style="padding:var(--spacing-cell)">Integer -128~127、Character 0~127、Boolean 两常量、浮点无缓存；仅 valueOf/装箱有效</td></tr><tr><td style="padding:var(--spacing-cell)">方法重载</td><td style="padding:var(--spacing-cell)">只看方法名+形参表，与返回类型/修饰符无关</td></tr><tr><td style="padding:var(--spacing-cell)">初始化顺序</td><td style="padding:var(--spacing-cell)">静态显式→静态块→实例默认→实例显式→实例块→构造方法体</td></tr><tr><td style="padding:var(--spacing-cell)">LocalDate</td><td style="padding:var(--spacing-cell)">不可变，运算返回新对象；Calendar.MONTH 为 0~11</td></tr><tr><td style="padding:var(--spacing-cell)">大数类</td><td style="padding:var(--spacing-cell)">不可变，用 add/multiply 等方法</td></tr></tbody></table>
-<h1 id="section-6" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 5 章 继承和多态</h1>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">本章主线：<strong>继承（代码复用）→ 方法覆盖（行为定制）→ 类型转换/多态（运行时分派）→ Object 通用方法 → 抽象类（规范+复用）</strong>。</p>
-<h2 id="sub-34" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.1 类的继承（掌握）</h2>
-<p style="text-indent:2em">从现有类定义新类叫<strong>继承</strong>，新类=子类（派生类），已有类=父类（超类/基类）。子类继承父类中<strong>可访问的成员</strong>并扩展特有成员；父类 private 成员未被继承（"好像不存在"），但可通过继承来的访问器/修改器间接使用。设计原则：最一般的方法放父类，特殊的放子类。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public class Student extends Person {
-    private String major;   // 子类新增成员
-}</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>Java 只支持类的单继承</strong>；不写 extends 时默认继承 <code>java.lang.Object</code>。</p>
-<p style="text-indent:2em"><strong>子类构造方法（高频考点）</strong>：</p>
-<ul><li>父类构造方法<strong>不被继承</strong>，但子类创建对象时<strong>必须调用</strong>父类构造方法（初始化父类实例变量）。</li><li>子类构造方法<strong>第 1 条语句</strong>写 <code>super(实参列表)</code> 或 <code>super()</code>；参数按匹配选择父类构造。</li><li>若第 1 句是 <code>this(...)</code>（调本类其它构造），则不再直接写 super，但必须保证至少有一个构造直接或间接调用到父类构造。</li><li>若两者都没写，编译器自动加 <code>super();</code>（调父类无参构造）——所以父类最好提供无参构造，否则报错。</li><li><code>super(...)</code> 和 <code>this(...)</code> 都必须是第 1 句，二者互斥。</li></ul>
-<p style="text-indent:2em"><strong>方法覆盖 override（重写，必背）</strong>：父类继承来的实例方法对子类不适用时改写方法体。规则：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">项目</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">规则</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">方法名</td><td style="padding:var(--spacing-cell)">与父类被覆盖方法同名</td></tr><tr><td style="padding:var(--spacing-cell)">返回类型</td><td style="padding:var(--spacing-cell)">基本类型/void 必须相同；引用类型相同或是其子类（协变返回）</td></tr><tr><td style="padding:var(--spacing-cell)">访问权限</td><td style="padding:var(--spacing-cell)">子类权限 ≥ 父类（不能缩小）</td></tr><tr><td style="padding:var(--spacing-cell)">抛出异常</td><td style="padding:var(--spacing-cell)">子类不能声明新的/更宽的异常</td></tr><tr><td style="padding:var(--spacing-cell)">形参</td><td style="padding:var(--spacing-cell)">个数、类型必须完全相同</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>@Override 注解</strong>：可选但强烈建议——编译时检查覆盖规则、提高可读性、避免拼写错误、父类签名变化时提醒。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>覆盖的边界（易错）</strong>：覆盖只针对<strong>已继承的实例方法</strong>。父类 private 实例方法未被继承，子类同签名方法是"新方法"不是覆盖；父类<strong>静态方法</strong>不能被覆盖（属于类）；final 方法不能覆盖。 <strong>覆盖 vs 重载</strong>：覆盖是父子类之间、签名相同、运行时多态；重载是同一类、形参不同、编译期确定、与继承无关。</p>
-<p style="text-indent:2em"><strong>super 的两种用法</strong>：<code>super(实参表)</code>（构造方法第 1 句调父类构造）；<code>super.实例方法/成员变量</code>（访问继承成员）。对<strong>未覆盖</strong>的方法 <code>this.xxx()</code> 与 <code>super.xxx()</code> 等价；对<strong>已覆盖</strong>的方法，调父类版本只能用 <code>super.</code>（写 this 会递归死循环）。<strong>this 是引用可赋值；super 是关键字不可赋值</strong>。</p>
-<p style="text-indent:2em"><strong>final 关键字</strong>：<code>final class</code> 禁止被继承；<code>final 方法</code> 可继承但不可覆盖（编译器不需动态绑定，更高效）；<code>final 变量</code> 是命名常量。</p>
-<h2 id="sub-35" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.2 对象类型转换（掌握）</h2>
-<p style="text-indent:2em"><strong>本质</strong>：对象引用（地址）的类型转换，<strong>对象本身类型不变</strong>，只能在同一继承链上的类之间转换。</p>
-<ul><li><strong>向上转型（自动）</strong>：父类引用 ← 子类对象，自动完成。通过父类引用<strong>只能调用父类中定义的方法</strong>，不能调子类扩展方法。任何对象都可自动转 Object。</li><li><strong>向下转型（强制）</strong>：子类引用 ← 父类对象，需 <code>(类型)</code> 强转。把父类对象强转成子类引用语法允许但运行时抛 <code>ClassCastException</code>。无继承关系的两个类之间不能转换（编译错误）。</li></ul>
-<p style="text-indent:2em"><strong>instanceof 检测</strong>：<code>对象引用 instanceof 类或接口</code> 返回 boolean，为 true 的三种情况：对象的类 == 右边类、是右边类的后代、实现了右边接口。引用变量定义类型与右边必须在同一继承链，否则编译错误。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>Person person = new Student(...);
-if (person instanceof Student) {              // 先检测
-    Student stu = (Student) person;           // 再强转
-}
-// Java 16+ 模式匹配：if (person instanceof Student stu) { ... }  // stu 自动转型赋值</code></td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><code>instanceof</code> 判断"是不是 X 或 X 的后代"；<code>对象.getClass() == X.class</code> 精确判断"正好是 X 类"。</p>
-<h2 id="sub-36" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.3 多态性（掌握，核心）</h2>
-<p style="text-indent:2em"><strong>定义</strong>：继承层次中不同类的对象收到同一消息做出不同响应，运行时根据<strong>对象实际类型</strong>决定执行哪个方法。</p>
-<p style="text-indent:2em"><strong>方法调用绑定</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">绑定类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">时机</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">适用方法</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">静态绑定（前期/编译期）</td><td style="padding:var(--spacing-cell)">编译阶段</td><td style="padding:var(--spacing-cell)">static、final、private 方法</td></tr><tr><td style="padding:var(--spacing-cell)">动态绑定（后期/运行时）</td><td style="padding:var(--spacing-cell)">运行期按对象类型</td><td style="padding:var(--spacing-cell)">无 static/final/private 修饰的<strong>实例方法</strong></td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>最高频易错</strong>：绑定依据是<strong>对象的实际类型</strong>，不是引用变量的定义类型。</p>
-<p style="text-indent:2em"><strong>多态实现三要素（背诵）</strong>：① <strong>继承</strong>（基础）② <strong>方法覆盖</strong>（表现）③ <strong>向上类型转换</strong>（父类引用指向子类对象）。理论基础是 <strong>is-a 规则</strong> 和 <strong>里氏替换原则 LSP</strong>（需要父类对象的地方都可用子类对象替换）。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public static void sayHi(Person person) {
-    System.out.println(person.greet());   // 根据传入对象的实际类型调用对应 greet
-}
-Person[] members = { new Teacher("张三"), new Student("李四") };
-for (Person m : members) sayHi(m);        // 多态调用</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>多态优势</strong>：代码重用、扩展性、降低耦合、符合开闭原则、支持设计模式。核心是<strong>用通用代码处理不同对象类型</strong>，新增类型只需新增实现类，不改调用代码。用多态替换 <code>if-else</code> 类型判断分支。</p>
-<h2 id="sub-37" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.4 Object 类（掌握）</h2>
-<p style="text-indent:2em">Java 继承树以 <code>java.lang.Object</code> 为<strong>根类</strong>，所有类（含数组）都继承它。Object 无数据成员，有 1 个无参构造 + 11 个实例方法。<code>native</code> 表示方法由本地代码（C/C++）实现。</p>
-<p style="text-indent:2em"><strong>常用方法</strong>：<code>getClass()</code>（获取运行时类型）、<code>wait/notify/notifyAll</code>（线程锁）、<code>toString()</code>、<code>equals(Object)</code>、<code>hashCode()</code>、<code>clone()</code>、<code>finalize()</code>（已废弃）。</p>
-<p style="text-indent:2em"><strong>toString</strong>：Object 默认返回 <code>类名@哈希十六进制</code>；建议所有子类覆盖，返回"类名 + 主要属性值"，用 <code>getClass().getName()</code> 而非硬编码。字符串拼接对象时隐式调用 toString。</p>
-<p style="text-indent:2em"><strong>equals 覆盖标准步骤（背诵）</strong>：</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>@Override
-public boolean equals(Object other) {
-    if (this == other) return true;                        // ① 同一对象
-    if (other == null) return false;                       // ② 参数 null
-    if (this.getClass() != other.getClass()) return false;// ③ 类不同
-    Course c = (Course) other;                            // ④ 强转
-    return Double.compare(this.credit, c.credit) == 0 &amp;&amp;  // ⑤ 浮点用 Double.compare
-           Objects.equals(this.name, c.name);             //    引用用 Objects.equals
-}</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>hashCode</strong>：对象相等则哈希码应相同。<strong>重写 equals 必须重写 hashCode（必考）</strong>，且用同一组实例变量。用 <code>Objects.hash(...)</code> 生成。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">讲义表述：x.equals(y) 与 x.hashCode()==y.hashCode() 同时为真或同时为假。标准规范更宽松：equals 相等则 hashCode 必须相等，但 hashCode 相等（碰撞）时 equals 可以不等。</p>
-<p style="text-indent:2em"><strong>clone 克隆契约</strong>：<code>x.clone() != x</code>、<code>x.clone().getClass() == x.getClass()</code>、<code>x.clone().equals(x)</code>。覆盖三要素：① 实现 <code>Cloneable</code> 接口（标记接口）② 用 public 扩大访问 ③ <code>super.clone()</code> 返回并处理 <code>CloneNotSupportedException</code>。<strong>浅克隆</strong>直接 super.clone()（引用成员共享）；<strong>深克隆</strong>连同引用成员指向的对象也复制。</p>
-<h2 id="sub-38" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.5 抽象类（掌握）</h2>
-<p style="text-indent:2em"><strong>背景</strong>：继承层次中上层概念抽象，某些实例方法无法给出具体实现（如 MusicFile 的 play/stop），这类类定义为抽象类。作用：作为公共父类，规范子类接口、定义通用逻辑，<strong>本身不能实例化</strong>。</p>
-<p style="text-indent:2em"><strong>抽象类定义与 7 条规则（背诵）</strong>：</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public abstract class Shape2D {
-    protected String color;
-    public Shape2D(String color) { this.color = color; }
-    public abstract void draw();   // 抽象方法：无方法体，分号结束
-}</code></td></tr></tbody></table>
-<ol><li>含抽象方法的类必须用 <code>abstract</code> 修饰为抽象类；但抽象类<strong>可以没有抽象方法</strong>。</li><li>抽象方法不能用 private，用 public 或 protected。</li><li>抽象类结构与普通类相同：可有构造方法、成员变量、成员方法。</li><li><strong>不能实例化</strong>（不能 new）。</li><li>可以声明引用变量指向子类对象。</li><li>可继承父类、可派生子类。</li><li>子类可把抽象方法覆盖为非抽象方法。</li></ol>
-<p style="text-indent:2em"><strong>派生子类规则（必考）</strong>：子类<strong>覆盖全部抽象方法</strong>→子类是具体类（可实例化）；<strong>未覆盖全部</strong>→子类仍是抽象类（须加 abstract）。</p>
-<p style="text-indent:2em"><strong>抽象类应用</strong>：定义公共接口、代码复用、强制子类遵循结构、实现设计模式、隐藏细节、实现多态。新增子类无需改动现有代码（如新增 Ellipse2D 只需继承 Shape2D 覆盖 draw）。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>抽象类 vs 接口</strong>：抽象类 <code>abstract class</code>，可含构造方法、成员变量、具体+抽象方法，<strong>单继承</strong>（extends），表达 is-a；接口 <code>interface</code>，无构造方法，可 implements <strong>多个</strong>，表达"能力规范"。二者都不能实例化，都支持多态。</p>
-<h2 id="sub-39" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.6 使用继承的建议（了解）</h2>
-<ol><li>把子类公共方法/数据放父类；无对应实现算法时用抽象类+抽象方法。</li><li>合理使用 protected（它在一定程度上破坏封装，同包所有类都能访问）。</li><li><strong>不要过度使用继承</strong>：确认真正的 is-a 关系；不能让子类获得不属于它的行为（如"栈 is-a 线性表"但派生会让栈获得任意位置插入的不当能力，正确做法是用<strong>聚合</strong>）。</li><li>子类覆盖不要改变父类方法的预期行为（如 equals/hashCode 契约）。</li><li>用多态替换类型判断分支。</li></ol>
-<h2 id="sub-40" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">5.7 本章易错点速查</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易混点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键区分</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">覆盖 vs 重载</td><td style="padding:var(--spacing-cell)">覆盖：父子类、签名同、运行时多态；重载：同类、形参不同、编译期</td></tr><tr><td style="padding:var(--spacing-cell)">覆盖 vs 隐藏</td><td style="padding:var(--spacing-cell)">静态方法/private 方法"同签名"不是覆盖</td></tr><tr><td style="padding:var(--spacing-cell)">this vs super</td><td style="padding:var(--spacing-cell)">this 是引用可赋值；super 是关键字；已覆盖方法调父类版只能用 super</td></tr><tr><td style="padding:var(--spacing-cell)">向上 vs 向下转型</td><td style="padding:var(--spacing-cell)">向上自动；向下强制且先 instanceof 检查，否则 ClassCastException</td></tr><tr><td style="padding:var(--spacing-cell)">instanceof vs getClass()==</td><td style="padding:var(--spacing-cell)">前者含后代/接口；后者精确判断"正好是 X 类"</td></tr><tr><td style="padding:var(--spacing-cell)">静态 vs 动态绑定</td><td style="padding:var(--spacing-cell)">看对象实际类型（动态）；static/final/private 编译期确定（静态）</td></tr><tr><td style="padding:var(--spacing-cell)">equals vs hashCode</td><td style="padding:var(--spacing-cell)">必须成对覆盖、用同一组状态</td></tr><tr><td style="padding:var(--spacing-cell)">浅克隆 vs 深克隆</td><td style="padding:var(--spacing-cell)">浅：引用成员共享；深：引用成员也复制</td></tr><tr><td style="padding:var(--spacing-cell)">抽象类 vs 接口</td><td style="padding:var(--spacing-cell)">抽象类单继承可含构造/具体方法；接口多实现无构造</td></tr><tr><td style="padding:var(--spacing-cell)">继承 vs 聚合</td><td style="padding:var(--spacing-cell)">is-a 用继承；has-a / 避免不当行为用聚合</td></tr></tbody></table>
-<h1 id="section-7" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 6 章 接口、内部类和 Lambda 表达式</h1>
-<h2 id="sub-41" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">6.1 接口（掌握）</h2>
-<p style="text-indent:2em">接口不是类，<strong>没有构造方法，不能创建对象</strong>；用于规范一组行为，实现代码解耦与多态。</p>
-<p style="text-indent:2em"><strong>接口成员规则（记忆：常量 + 四类方法）</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">成员</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">修饰符省略规则</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">方法体</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">公共静态常量</td><td style="padding:var(--spacing-cell)"><code>public static final</code> 都可省略，但<strong>必须显式初始化</strong></td><td style="padding:var(--spacing-cell)">—</td></tr><tr><td style="padding:var(--spacing-cell)">公共默认方法</td><td style="padding:var(--spacing-cell)"><code>public</code> 可省略，<strong><code>default</code> 不能省</strong></td><td style="padding:var(--spacing-cell)">必须写</td></tr><tr><td style="padding:var(--spacing-cell)">公共静态方法</td><td style="padding:var(--spacing-cell)"><code>public</code> 可省略，<strong><code>static</code> 不能省</strong></td><td style="padding:var(--spacing-cell)">必须写</td></tr><tr><td style="padding:var(--spacing-cell)">私有实例/静态方法</td><td style="padding:var(--spacing-cell)"><strong><code>private</code> 不能省</strong>（静态方法 static 也不能省）</td><td style="padding:var(--spacing-cell)">必须写</td></tr><tr><td style="padding:var(--spacing-cell)">公共抽象方法</td><td style="padding:var(--spacing-cell)"><code>public abstract</code> 都可省</td><td style="padding:var(--spacing-cell)">无</td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">Java 9 起接口可有私有方法，仅接口内部调用，用于抽取重复逻辑，供默认/静态方法调用。</p>
-<p style="text-indent:2em"><strong>接口的实现</strong>：<code>class 子类 implements 接口1, 接口2</code>。类实现接口时对成员的继承规则（高频考点）：</p>
-<ul><li>继承所有接口的<strong>静态常量</strong>（可用实现类名引用）；</li><li>继承所有<strong>默认方法</strong>，并成为类的<strong>实例方法</strong>（类中无"默认方法"概念）；</li><li><strong>不继承静态方法</strong>（只能用接口名调用）；</li><li>继承所有<strong>抽象方法</strong>，未覆盖全部则子类是<strong>抽象类</strong>；</li><li>具有<strong>传递性</strong>：实现某接口，其所有后代类也实现了该接口。</li></ul>
-<p style="text-indent:2em"><strong>接口的继承</strong>：接口可继承<strong>多个</strong>父接口；子接口<strong>不继承</strong>父接口静态方法，但继承静态常量、默认方法、抽象方法。</p>
-<p style="text-indent:2em"><strong>命名冲突处理（重点）</strong>：</p>
-<ul><li>静态方法冲突：不被继承，无影响。</li><li>静态常量同名：可同时继承，但用实现类名引用会"引用不明确"，需在类中定义同名常量屏蔽或用父接口名限定引用。</li><li>抽象方法/默认方法：返回类型不兼容则无法同时实现；返回类型兼容且全为抽象方法只需实现一次，含默认方法则<strong>必须覆盖</strong>以消除冲突（返回类型兼容只对引用类型有效）。</li><li><strong>继承父类+实现接口冲突：类方法优先</strong>——父类同名同参方法与接口默认方法冲突时，父类方法覆盖接口方法。特例：接口<strong>不能定义与 Object 方法头相同的默认方法</strong>（永远不起作用）。</li></ul>
-<p style="text-indent:2em"><strong>接口的使用原则</strong>：避免"大接口"，遵循单一职责、接口隔离（大接口拆小，类只实现所需接口）。</p>
-<p style="text-indent:2em"><strong>函数式接口</strong>：<strong>仅定义一个抽象方法</strong>的接口（Java 8 起）。<code>@FunctionalInterface</code> 注解可选，编译时检查；可含任意数量默认/静态方法。</p>
-<p style="text-indent:2em"><strong>接口引用变量</strong>：用接口类型引用实现类对象（向上转型），<strong>只能调用</strong>接口声明的抽象方法、默认方法、Object 公共方法，<strong>不能调</strong>类自定义方法。</p>
-<p style="text-indent:2em"><strong>接口与回调</strong>：高层类/框架类在特定事件发生时通过接口引用调用低层/用户类的方法。步骤：① 定义含回调抽象方法的接口 ② 业务类实现接口 ③ 高层类声明接口引用 ④ 通过构造/访问器接收业务对象 ⑤ 事件发生时调用回调方法。典型如 <code>javax.swing.Timer</code> + <code>ActionListener</code>。</p>
-<p style="text-indent:2em"><strong>Comparable vs Comparator（必考对比）</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">对比项</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">Comparable&lt;T&gt;</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">Comparator&lt;T&gt;</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">含义</td><td style="padding:var(--spacing-cell)">定义对象的<strong>自然顺序</strong>（内部比较）</td><td style="padding:var(--spacing-cell)">定义<strong>自定义比较规则</strong>（外部比较器）</td></tr><tr><td style="padding:var(--spacing-cell)">抽象方法</td><td style="padding:var(--spacing-cell)"><code>compareTo(T o)</code>（1 个参数）</td><td style="padding:var(--spacing-cell)"><code>compare(T o1, T o2)</code>（2 个参数）</td></tr><tr><td style="padding:var(--spacing-cell)">函数式接口</td><td style="padding:var(--spacing-cell)">是</td><td style="padding:var(--spacing-cell)">是</td></tr><tr><td style="padding:var(--spacing-cell)">使用</td><td style="padding:var(--spacing-cell)"><code>class X implements Comparable&lt;X&gt;</code>，<code>Arrays.sort(a)</code></td><td style="padding:var(--spacing-cell)"><code>Arrays.sort(a, new XxxComparator())</code></td></tr><tr><td style="padding:var(--spacing-cell)">场景</td><td style="padding:var(--spacing-cell)">单一自然顺序</td><td style="padding:var(--spacing-cell)">多属性灵活排序、不便修改的类</td></tr></tbody></table>
-<p style="text-indent:2em">compareTo/compare 返回：相等 0，大于正数，小于负数。强烈建议 Comparable 的自然顺序与 equals 一致。<code>String::compareTo</code>、<code>Double.compare(a,b)</code> 常用。</p>
-<h2 id="sub-42" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">6.2 内部类（掌握）</h2>
-<p style="text-indent:2em">定义在另一个类内部的类，可对外隐藏，与外部类可互相访问所有成员。四种：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">定义位置</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">修饰符</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">访问外部成员</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">创建对象</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)"><strong>成员内部类</strong></td><td style="padding:var(--spacing-cell)">类中方法外，无 static</td><td style="padding:var(--spacing-cell)">public/protected/private/包</td><td style="padding:var(--spacing-cell)">外部实例和静态成员</td><td style="padding:var(--spacing-cell)"><code>outer.new Inner()</code></td></tr><tr><td style="padding:var(--spacing-cell)"><strong>局部内部类</strong></td><td style="padding:var(--spacing-cell)">方法/初始化块内</td><td style="padding:var(--spacing-cell)"><strong>不能用访问权限和 static</strong>，可 final</td><td style="padding:var(--spacing-cell)">外部实例成员 + 所在方法的 final/事实 final 局部变量</td><td style="padding:var(--spacing-cell)">仅在所在方法内 new</td></tr><tr><td style="padding:var(--spacing-cell)"><strong>匿名内部类</strong></td><td style="padding:var(--spacing-cell)">表达式中，无类名</td><td style="padding:var(--spacing-cell)">无</td><td style="padding:var(--spacing-cell)">同局部类</td><td style="padding:var(--spacing-cell)"><code>new SuperType(参数){...}</code></td></tr><tr><td style="padding:var(--spacing-cell)"><strong>静态内部类</strong></td><td style="padding:var(--spacing-cell)">类中，有 static</td><td style="padding:var(--spacing-cell)">同成员类</td><td style="padding:var(--spacing-cell)">只能访问外部<strong>静态</strong>成员</td><td style="padding:var(--spacing-cell)"><code>new Outer.Inner()</code>，无需外部对象</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>成员内部类</strong>：访问自己成员用 <code>this.成员</code>，访问外部实例成员用 <code>外部类名.this.成员</code>；外部类可直接访问内部类所有成员。常用 private 封装专属辅助功能。</p>
-<p style="text-indent:2em"><strong>局部内部类</strong>：作用域从定义到块结束；可访问所在方法 final 或事实 final 的局部变量（赋值一次后不再变）；对象在堆区分配，离开方法仍有效；不能使用访问权限和 static。</p>
-<p style="text-indent:2em"><strong>匿名内部类</strong>：只需创建对象一次时不定义类名，通过继承父类或实现接口在表达式中同时定义和实例化。父类→括号传父类构造参数，接口→括号为空；<strong>无类名→不能定义构造方法</strong>；常用于事件监听器、回调、比较器。</p>
-<p style="text-indent:2em"><strong>静态内部类（嵌套类）</strong>：与成员内部类差异——可定义静态成员；只能访问外部静态成员；创建对象无需先创建外部对象。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>易错</strong>：匿名内部类的 <code>this</code> 指匿名类对象；Lambda 的 <code>this</code> 指外部类对象（见下）。</p>
-<h2 id="sub-43" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">6.3 Lambda 表达式（掌握）</h2>
-<p style="text-indent:2em">Lambda（Java 8 引入）基于函数式接口，用简洁写法实现单一功能，解决匿名内部类的样板代码问题。结果是一个<strong>实现了函数式接口的对象</strong>。</p>
-<p style="text-indent:2em"><strong>语法</strong>：<code>(参数) -&gt; { 语句 }</code>，省略规则：</p>
-<ul><li>参数类型可省 → <code>(p1, p2)</code>；单参数可省小括号 → <code>p -&gt; {...}</code>；</li><li>方法体单语句可省大括号 → <code>p -&gt; 语句</code>；</li><li>单条 <code>return 表达式;</code> → <code>(p1,p2) -&gt; 返回值表达式</code>。</li></ul>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>Comparator&lt;Product&gt; c = (p1, p2) -&gt; Double.compare(p1.getSales(), p2.getSales());
-Arrays.sort(products, (p1, p2) -&gt; p1.getId().compareTo(p2.getId()));</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>变量作用域（易错高频）</strong>：Lambda 可使用外部局部变量，但必须是 <strong>final 或事实 final</strong>（初始化后不再赋值）。原因：局部变量在栈、Lambda 对象在堆，生命周期不同。<strong>不能修改</strong>外部局部变量；<strong>不能用</strong>会被修改的变量（如 for 循环 i）。<strong>Lambda 没有自己的 this</strong>，其中 this 指创建它的实例方法的隐式参数（外部类对象）；静态方法中无 this，Lambda 不能用 this。</p>
-<p style="text-indent:2em"><strong>预定义函数式接口（java.util.function，了解）</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">接口</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">抽象方法</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">常用默认方法</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">用途</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">Consumer&lt;T&gt;</td><td style="padding:var(--spacing-cell)"><code>void accept(T t)</code></td><td style="padding:var(--spacing-cell)">andThen</td><td style="padding:var(--spacing-cell)">消费数据</td></tr><tr><td style="padding:var(--spacing-cell)">Supplier&lt;T&gt;</td><td style="padding:var(--spacing-cell)"><code>T get()</code></td><td style="padding:var(--spacing-cell)">—</td><td style="padding:var(--spacing-cell)">供应数据</td></tr><tr><td style="padding:var(--spacing-cell)">Predicate&lt;T&gt;</td><td style="padding:var(--spacing-cell)"><code>boolean test(T t)</code></td><td style="padding:var(--spacing-cell)">and/or/negate</td><td style="padding:var(--spacing-cell)">判断</td></tr><tr><td style="padding:var(--spacing-cell)">Function&lt;T,R&gt;</td><td style="padding:var(--spacing-cell)"><code>R apply(T t)</code></td><td style="padding:var(--spacing-cell)">andThen/compose</td><td style="padding:var(--spacing-cell)">转换</td></tr></tbody></table>
-<ul><li><code>f1.andThen(f2)</code> = 先 f1 后 f2（f2.apply(f1.apply(x))）；<code>f1.compose(f2)</code> = 先 f2 后 f1。</li><li>基本类型专用接口：<code>IntConsumer</code>、<code>IntPredicate</code>、<code>ToIntFunction&lt;T&gt;</code> 等（因泛型不能接收基本类型）。</li><li>Bi 系列：<code>BiFunction&lt;T,U,R&gt;</code>、<code>BiConsumer&lt;T,U&gt;</code>、<code>BiPredicate&lt;T,U&gt;</code>；同类型转换用 <code>UnaryOperator&lt;T&gt;</code>。</li></ul>
-<p style="text-indent:2em"><strong>方法引用（四种，必背）</strong>—— Lambda 方法体只调用一个方法时可简写为方法引用：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">种类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">Lambda 原型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">格式</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">示例</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">① 对象引用实例方法</td><td style="padding:var(--spacing-cell)"><code>(参数) -&gt; 对象.实例方法(参数)</code></td><td style="padding:var(--spacing-cell)"><code>对象::实例方法</code></td><td style="padding:var(--spacing-cell)"><code>System.out::println</code></td></tr><tr><td style="padding:var(--spacing-cell)">② 类名引用实例方法</td><td style="padding:var(--spacing-cell)"><code>(p1,其它) -&gt; p1.实例方法(其它)</code></td><td style="padding:var(--spacing-cell)"><code>类名::实例方法</code></td><td style="padding:var(--spacing-cell)"><code>String::compareToIgnoreCase</code></td></tr><tr><td style="padding:var(--spacing-cell)">③ 类型名引用静态方法</td><td style="padding:var(--spacing-cell)"><code>(参数) -&gt; 类名.静态方法(参数)</code></td><td style="padding:var(--spacing-cell)"><code>类名::静态方法</code></td><td style="padding:var(--spacing-cell)"><code>Integer::valueOf</code></td></tr><tr><td style="padding:var(--spacing-cell)">④ 类名引用构造方法</td><td style="padding:var(--spacing-cell)"><code>(参数) -&gt; new 类名(参数)</code></td><td style="padding:var(--spacing-cell)"><code>类名::new</code></td><td style="padding:var(--spacing-cell)"><code>Person::new</code></td></tr></tbody></table>
-<h2 id="sub-44" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">6.4 本章易错点速查</h2>
-<ul><li>接口不能 new；接口引用只能调接口 + Object 方法。</li><li>修饰符省略：default/static/private 不能省；抽象方法 public abstract 可省；常量必须初始化。</li><li>静态方法不被继承；默认方法被继承为实例方法；接口不能定义与 Object 方法头相同的默认方法。</li><li>命名冲突：常量"引用不明确"；冲突默认方法必须覆盖；类方法优先于接口默认方法。</li><li>Comparable（一个参数、自然顺序）vs Comparator（两个参数、外部比较器）。</li><li>四种内部类的修饰符、访问范围、创建方式差异；匿名类无构造方法。</li><li>匿名类 this 指匿名对象；Lambda this 指外部对象（静态方法中无 this）。</li><li>Lambda 变量必须 final/事实 final，不能修改，不能用会被改的变量。</li><li>方法引用四种格式要能对应回 Lambda 原型。</li><li>andThen 先 f1 后 f2；compose 先 f2 后 f1。</li></ul>
-<h1 id="section-8" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 7 章 异常、断言和日志</h1>
-<h2 id="sub-45" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.1 异常的概念与分类（掌握）</h2>
-<p style="text-indent:2em">程序三类错误：<strong>语法错误、运行错误、逻辑错误</strong>。异常处理解决<strong>运行错误</strong>，提高容错性与健壮性。异常发生时正常执行流程被中断，异常对象封装运行错误信息，都是 <code>java.lang.Throwable</code> 层次中某个类的实例。</p>
-<p style="text-indent:2em"><strong>按产生原因分三类</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类型</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">根类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">描述</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">处理方式</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">系统错误</td><td style="padding:var(--spacing-cell)">Error</td><td style="padding:var(--spacing-cell)">系统内部错误、资源耗尽</td><td style="padding:var(--spacing-cell)">较少发生，通知用户并稳妥结束</td></tr><tr><td style="padding:var(--spacing-cell)">运行异常</td><td style="padding:var(--spacing-cell)">RuntimeException</td><td style="padding:var(--spacing-cell)">编程错误：类型转换、下标越界、空指针等</td><td style="padding:var(--spacing-cell)">应用<strong>检测代码避免</strong></td></tr><tr><td style="padding:var(--spacing-cell)">异常（狭义）</td><td style="padding:var(--spacing-cell)">Exception（除 RuntimeException 系）</td><td style="padding:var(--spacing-cell)">与外部环境交互产生，如 IO 异常</td><td style="padding:var(--spacing-cell)"><strong>异常处理针对这类</strong></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>异常层次</strong>：<code>Throwable</code> → <code>Error</code>（免检）、<code>Exception</code> → <code>RuntimeException</code>（免检，含 IllegalArgumentException、InputMismatchException、NullPointerException、ArrayIndexOutOfBoundsException、ClassCastException 等）、其它异常（必检，含 IOException、FileNotFoundException 等）。</p>
-<p style="text-indent:2em"><strong>按编译器要求分两类（必背）</strong>：</p>
-<ul><li><strong>免检异常 unchecked</strong> = 系统错误 + 运行异常：程序中<strong>可以不编写</strong>处理代码。</li><li><strong>必检异常 checked</strong> = Exception 下除 RuntimeException 系：<strong>必须编写</strong>处理代码，否则编译错误。必检异常与运行环境有关，不能靠代码检测避免。</li></ul>
-<p style="text-indent:2em"><strong>Throwable 常用方法</strong>：<code>getMessage()</code>、<code>toString()</code>（返回"类名: 详细消息"）、<code>getStackTrace()</code>（<strong>第 1 个元素是栈顶/异常抛出位置</strong>）、<code>printStackTrace()</code>、<code>getCause()</code>。</p>
-<h2 id="sub-46" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.2 抛出异常 throw（掌握）</h2>
-<p style="text-indent:2em">异常处理的三种操作：<strong>抛出、声明、捕获</strong>（主要针对必检异常，也适用免检异常）。</p>
-<p style="text-indent:2em"><code>throw 异常类对象;</code> 立即结束方法运行，调用处不再继续，异常机制开始查找异常处理器（exception handler）。传统做法返回错误码（如 -1/null），但在无法区分合法/非法数据时不可用，Java 用抛异常作为备用结束方式。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public int sum(int... numbers) {
-    if (numbers.length == 0) {
-        throw new IllegalArgumentException("至少要提供一个整数"); // 免检异常
-    }
-    int result = 0;
-    for (int n : numbers) result += n;
-    return result;
-}</code></td></tr></tbody></table>
-<p style="text-indent:2em">方法抛出异常的四种情形：① throw 主动抛 ② 调用的方法向外抛 ③ 代码产生运行异常 ④ 虚拟机内部错误。必检异常二选一：<strong>声明异常</strong>或<strong>捕获异常</strong>。</p>
-<h2 id="sub-47" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.3 声明异常 throws（掌握）</h2>
-<p style="text-indent:2em">在<strong>方法头</strong>用 <code>throws</code> 声明方法可能抛出的必检异常类型，本质是<strong>异常传播</strong>——交给调用者处理。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>[修饰符] 返回类型 方法名(形参) [throws 异常类1, 异常类2] { ... }</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>规则（易考）</strong>：可声明多种异常；同一继承链的多个异常<strong>只声明最高层类</strong>即可。</p>
-<p style="text-indent:2em"><strong>子类覆盖父类方法（必背）</strong>：</p>
-<ul><li>父类方法<strong>未声明</strong>异常 → 子类方法<strong>也不能声明</strong>；</li><li>父类方法<strong>声明</strong>异常 → 子类可声明<strong>相同异常或其子类</strong>，也可<strong>不声明</strong>。</li></ul>
-<p style="text-indent:2em">throws 可用于实例/静态/构造/抽象/默认方法。适用：方法出错但自己处理则调用者不知情时，用声明通知调用者。</p>
-<h2 id="sub-48" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.4 捕获和处理 try-catch-finally（掌握，核心）</h2>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>try {
-    可能抛异常的语句;
-} catch (异常类1 变量) {
-    处理语句;
-} catch (异常类n 变量) {
-    处理语句;
-} finally {
-    语句;   // 释放资源
-}</code></td></tr></tbody></table>
-<ul><li><code>catch</code> 和 <code>finally</code> 可选，但<strong>不能同时省略</strong>；catch 块 = 异常处理器。</li><li>捕获条件：抛出的异常对象 <code>instanceof ExceptionType</code> 为 true 时被该 catch 捕获；捕获处理后该异常被<strong>消除</strong>。</li><li><strong>catch 顺序：子类在前、父类在后</strong>；<strong>只执行首个匹配</strong>的 catch；禁止空 catch（增加调试难度）。</li><li>多异常捕获：<code>catch (异常类1 | 异常类2 ex)</code>；处理后想继续传播用 <code>throw ex;</code>。</li></ul>
-<p style="text-indent:2em"><strong>try 执行三情况（必背）</strong>：</p>
-<ol><li><strong>无异常</strong>：跳过所有 catch，执行 finally，继续 try 后续语句。</li><li><strong>有异常且匹配</strong>：跳过 try 剩余语句，执行首个匹配 catch，执行 finally，继续后续语句。</li><li><strong>无匹配或 catch 重新抛出</strong>：执行 finally，<strong>try 后续语句不再执行</strong>，异常继续传播。</li></ol>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>finally 执行时机（高频易错）</strong>：只要存在 finally，<strong>三种情况都执行</strong>；即使前面有 <code>return</code> 也在返回前执行；<strong>唯一不执行的情况是调用 <code>System.exit()</code></strong>。finally 中再 return 会屏蔽前面的 return。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public static void main(String[] args) {
-    try (Scanner input = new Scanner(System.in)) {
-        // try-with-resources 自动关闭资源
-        try {
-            int result = sum("data.txt");
-            System.out.println(result);
-        } catch (FileNotFoundException e) {
-            System.out.println("错误的文件名");
-        } catch (InputMismatchException e) {
-            System.out.println("文件中存在非整数");
-        } catch (Exception e) {
-            System.out.println("发生异常: " + e);
-        }
-    }
-}</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>自定义异常类</strong>：优先用标准库异常；自定义时<strong>应是必检异常</strong>（继承 Exception 或其后代，不含 RuntimeException），一般至少定义两个构造方法（无参 + 带描述信息参数）。</p>
-<p style="text-indent:2em"><strong>异常处理建议（8 条要点）</strong>：避免过度捕获（不用 Exception 一网打尽）、不向用户展示异常栈、不屏蔽忽略异常、适当用 finally 释放资源、用校验避免异常、合理控制 try 块规模、合理选择声明与捕获、<strong>异常不用于正常业务流程控制</strong>（创建/捕获异常有性能损耗）。</p>
-<h2 id="sub-49" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.5 断言（了解）</h2>
-<p style="text-indent:2em">断言是开发/测试期的<strong>调试工具</strong>，在代码中插入检查点确保条件满足，用于调试<strong>内部逻辑</strong>，<strong>不用于处理程序运行错误</strong>。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>assert 条件;
-assert 条件 : 表达式;   // 表达式值作为 AssertionError 的消息</code></td></tr></tbody></table>
-<p style="text-indent:2em">条件为 false 抛 <strong><code>AssertionError</code></strong>（Error 系，免检）。<strong>默认断言是禁用的</strong>，所有 assert 被直接忽略。</p>
-<ul><li>启用：<code>java -ea[:包名...|:类名] 主类</code>（-enableassertions），无后缀全局启用；<code>-ea:包名...</code> 递归含子包；<code>-ea:...</code> 默认包。</li><li>禁用：<code>java -da[...]</code>；系统类用 <code>-esa</code>/<code>-dsa</code>。</li><li>组合：从左到右后者覆盖前者；范围有包含关系时<strong>小范围优先</strong>；启用/禁用<strong>无需重新编译</strong>。</li></ul>
-<p style="text-indent:2em">使用原则：只在开发测试阶段用，软件投入运行后禁用；只定位内部错误，不做业务逻辑，不通知可恢复错误。</p>
-<h2 id="sub-50" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.6 日志（了解）</h2>
-<p style="text-indent:2em">日志是系统运行过程中主动记录的结构化/文本化记录，是系统运行的"黑匣子"，用于问题排查、性能监测、安全审计等。</p>
-<p style="text-indent:2em"><strong>日志框架两类</strong>：<strong>日志门面</strong> SLF4J（只提供 API，可切换底层）；<strong>日志实现</strong> Logback、Log4j2（真正输出）。Java 原生日志在 <code>java.util.logging</code>。</p>
-<p style="text-indent:2em"><strong>原生体系</strong>：Logger（接收分发）、LogRecord（数据载体）、Handler（输出目标）、Level（级别）、Filter（细粒度过滤）、Formatter（格式化）。流程：Logger 封装 LogRecord→校验级别→Filter 过滤→发给所有 Handler→Handler 二次过滤→Formatter 格式化→输出。</p>
-<p style="text-indent:2em"><strong>七个标准级别（高到低，必背）</strong>：SEVERE &gt; WARNING &gt; INFO &gt; CONFIG &gt; FINE &gt; FINER &gt; FINEST；辅助 ALL/OFF。<strong>默认只记录前三级（SEVERE、WARNING、INFO，默认级别 INFO）</strong>。</p>
-<p style="text-indent:2em"><strong>获取 Logger</strong>：<code>Logger.getLogger(类名.class.getName())</code>（用类名作名字，<strong>同名 Logger 全局唯一</strong>，用 static 引用防 GC）；<code>Logger.getGlobal()</code> 全局对象。</p>
-<p style="text-indent:2em"><strong>记录方法</strong>：<code>log(Level, msg[, param])</code>；各级别专用 <code>severe/warning/info/...</code>（不能用附加参数）；<code>logp</code> 显式指定调用类和方法。方法调用日志 <code>entering/exiting</code> 生成 <strong>FINER</strong> 级别 ENTRY/RETURN 记录；异常日志 <code>throwing</code> 生成 FINER 级别 THROW 记录。</p>
-<p style="text-indent:2em"><strong>配置</strong>：推荐 <code>.properties</code> 配置文件（默认 <code>JDK/conf/logging.properties</code>），自定义用 <code>-Djava.util.logging.config.file=文件</code>。FileHandler 默认 ALL + XMLFormatter；ConsoleHandler 默认 INFO + SimpleFormatter。</p>
-<h2 id="sub-51" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">7.7 本章易错点速查</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易混点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键区别</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">throw vs throws</td><td style="padding:var(--spacing-cell)">throw 是<strong>语句</strong>在方法体内抛异常对象；throws 是<strong>方法头声明</strong>异常类型</td></tr><tr><td style="padding:var(--spacing-cell)">checked vs unchecked</td><td style="padding:var(--spacing-cell)">免检 = Error 系 + RuntimeException 系；必检 = Exception 下其它（必须处理）</td></tr><tr><td style="padding:var(--spacing-cell)">Error vs Exception</td><td style="padding:var(--spacing-cell)">Error 系统内部错误（免检，稳妥结束）；Exception 应用与外部交互（处理重点）</td></tr><tr><td style="padding:var(--spacing-cell)">finally 执行时机</td><td style="padding:var(--spacing-cell)">三种情况都执行、return 前也执行；仅 System.exit() 不执行</td></tr><tr><td style="padding:var(--spacing-cell)">catch 顺序</td><td style="padding:var(--spacing-cell)">子类在前父类在后；只执行首个匹配；禁止空 catch</td></tr><tr><td style="padding:var(--spacing-cell)">断言默认状态</td><td style="padding:var(--spacing-cell)">默认禁用；-ea 启用、-da 禁用；系统类 -esa/-dsa；抛 AssertionError</td></tr><tr><td style="padding:var(--spacing-cell)">断言用途</td><td style="padding:var(--spacing-cell)">只定位内部错误，不做业务逻辑；投入运行后禁用</td></tr><tr><td style="padding:var(--spacing-cell)">日志级别顺序</td><td style="padding:var(--spacing-cell)">SEVERE&gt;WARNING&gt;INFO&gt;CONFIG&gt;FINE&gt;FINER&gt;FINEST；默认记录前三级</td></tr><tr><td style="padding:var(--spacing-cell)">日志方法级别</td><td style="padding:var(--spacing-cell)">entering/exiting/throwing 都是 FINER，前缀 ENTRY/RETURN/THROW</td></tr><tr><td style="padding:var(--spacing-cell)">Logger 单例</td><td style="padding:var(--spacing-cell)">同名 Logger 全局唯一；用 static 引用防 GC</td></tr><tr><td style="padding:var(--spacing-cell)">门面 vs 实现</td><td style="padding:var(--spacing-cell)">SLF4J 门面；Logback/Log4j2 实现</td></tr></tbody></table>
-<h1 id="section-9" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 8 章 泛型程序设计</h1>
-<h2 id="sub-52" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.1 泛型的概念（掌握）</h2>
-<p style="text-indent:2em">泛型程序设计 = 代码可对<strong>多种不同类型的对象重用</strong>。类型参数（type parameter）是在定义类/接口/方法时把"类型"作为参数。</p>
-<p style="text-indent:2em"><strong>为什么需要泛型</strong>：用继承写通用代码（如 <code>compare(Object, Object)</code>）的主要缺点是使用时<strong>必须强制类型转换</strong>且要写类型判断代码，否则抛 <code>ClassCastException</code>。泛型的优势是在<strong>编译期</strong>检查类型（非运行期），减少类型转换与检测代码，提高可读性与安全性。</p>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">易错：泛型是<strong>编译期</strong>机制，类型检查发生在编译期，不是运行期。</p>
-<h2 id="sub-53" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.2 泛型类（掌握）</h2>
-<p style="text-indent:2em"><strong>定义</strong>：拥有一个或多个类型参数的类。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>[修饰符] class 类名&lt;类型参数列表&gt; [extends 父类] [implements 接口列表] { ... }
-
-public class Pair&lt;T, U&gt; {
-    private T first;
-    private U second;
-    public Pair(T first, U second) { this.first = first; this.second = second; }
-    public T getFirst() { return first; }
-    // ...
-}</code></td></tr></tbody></table>
-<ul><li>类型参数表在<strong>类名后</strong>尖括号中，多个用逗号分隔，建议用单个大写字母（E 元素、K/V 键值、T/U/S 通用）。</li><li><strong>类型参数不能接收基本类型</strong>，只能用包装类。</li><li><strong>使用</strong>：声明引用和创建对象时传入具体类型，如 <code>Pair&lt;String, Integer&gt; p = new Pair&lt;&gt;("x", 1);</code>。</li><li><strong>菱形推断（Java 7+）</strong>：创建对象时 <code>new Pair&lt;&gt;()</code> 可省略尖括号内类型（变量声明处不能省）。</li><li><strong>原始类型 raw type</strong>：不写尖括号时类型参数默认 Object，如 <code>Pair p = new Pair();</code> 等价 <code>Pair&lt;Object,Object&gt;</code>。</li></ul>
-<h2 id="sub-54" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.3 泛型方法（掌握）</h2>
-<p style="text-indent:2em"><strong>定义</strong>：有一个或多个类型参数的方法。实例/静态/构造/抽象/默认方法都可以泛型。类型参数表位于<strong>方法修饰符和返回类型之间</strong>（区别于泛型类在类名后）。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>[修饰符] &lt;类型参数列表&gt; 返回值类型 方法名(形参列表) [throws ...] { ... }
-
-public static &lt;E&gt; void bubbleSort(E[] array) { ... }</code></td></tr></tbody></table>
-<p style="text-indent:2em">普通类和泛型类中都可定义泛型方法，与所在类是否泛型无关。<strong>调用</strong>：<code>对象.&lt;Integer&gt;方法()</code> 可显式指定类型，通常省略由编译器推断。</p>
-<h2 id="sub-55" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.4 泛型接口（掌握）</h2>
-<p style="text-indent:2em"><code>interface 接口名&lt;T&gt; { ... }</code>。实现类规则与继承类似：<strong>保留/新增类型参数→泛型类</strong>；<strong>确定所有具体类型或不使用类型参数→非泛型类</strong>。不使用尖括号时父类所有类型参数退化为 Object，覆盖方法形参要写 Object。</p>
-<h2 id="sub-56" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.5 限制类型参数的接收类型（掌握）</h2>
-<p style="text-indent:2em"><strong>语法</strong>：<code>&lt;T extends 限制类型&gt;</code>，extends 后既可接类也可接接口（与类继承语义不同）。</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">形式</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">含义</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)"><code>&lt;T extends CA&gt;</code></td><td style="padding:var(--spacing-cell)">T 接收 CA 及其后代类型</td></tr><tr><td style="padding:var(--spacing-cell)"><code>&lt;T extends IA&gt;</code></td><td style="padding:var(--spacing-cell)">T 接收实现 IA 的类型</td></tr><tr><td style="padding:var(--spacing-cell)"><code>&lt;T extends CA &amp; IA &amp; IB&gt;</code></td><td style="padding:var(--spacing-cell)">T 接收继承 CA 并实现 IA、IB 的类型</td></tr><tr><td style="padding:var(--spacing-cell)"><code>&lt;T, U extends T&gt;</code></td><td style="padding:var(--spacing-cell)">U 接收 T 及其子类型（U 必须是已声明的类型参数）</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>两条规则</strong>：① 限制类只能有 1 个且<strong>必须在第一个位置</strong>，接口用 <code>&amp;</code> 连接可多个；② 用单个已声明泛型参数时 U 必须是已声明的类型参数。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>// 用限制改进 bubbleSort：只接收实现 Comparable 的类型，无需强转和 @SuppressWarnings
-public static &lt;E extends Comparable&lt;E&gt;&gt; void bubbleSort(E[] array) {
-    for (int i = 0; i &lt; array.length - 1; i++)
-        for (int j = 0; j &lt; array.length - 1 - i; j++)
-            if (array[j].compareTo(array[j + 1]) &gt; 0) { /* 交换 */ }
-}</code></td></tr></tbody></table>
-<h2 id="sub-57" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.6 类型擦除与泛型局限性（掌握）</h2>
-<p style="text-indent:2em">Java 泛型是<strong>编译期语法</strong>，虚拟机中没有泛型概念——<strong>字节码和运行时不存在泛型</strong>。</p>
-<p style="text-indent:2em"><strong>类型擦除规则</strong>：定义泛型类型时自动提供原始类型（名字 = 泛型名去掉类型参数）；类型参数用<strong>第 1 个限制类型</strong>替换，无限制则替换为 <strong>Object</strong>，后面的限制类型被丢弃。编译器在调用泛型方法返回处<strong>插入强制类型转换</strong>。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>// Pair&lt;T,U&gt; 擦除后：private Object first; public Object getFirst() { ... }
-// &lt;E extends Comparable&lt;E&gt;&gt; void bubbleSort(E[]) 擦除后 → void bubbleSort(Comparable[] a)</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>限制接口顺序（高频考点）</strong>：编译时<strong>所有</strong>限制类型都参与类型检查，但擦除后原始类型只由<strong>第 1 个限制类型</strong>决定。若调用的方法属于第 2 个限制接口，原始类型需插入强制转换、影响效率。因此<strong>把调用方法最多的接口放第一位</strong>；<strong>标记接口</strong>（Serializable、Cloneable、RandomAccess、Remote 等，接口体为空）放前面无意义，会导致强转降效。</p>
-<p style="text-indent:2em"><strong>泛型局限性（易错）</strong>：</p>
-<ul><li><code>Pair&lt;Double,Double&gt;</code> <strong>不能</strong>赋给 <code>Pair&lt;Number,Number&gt;</code>（不同具体类型的泛型类不可转换）。</li><li>类型参数<strong>不能是基本类型</strong>（擦除后为 Object）。</li><li>不能 <code>obj instanceof Interval&lt;String&gt;</code>（运行时只有原始类型）。</li><li>不能 <code>new T()</code> / <code>new T[n]</code>（用反射或原始类型数组）。</li><li>静态成员<strong>不能</strong>用类的类型参数 T（但静态方法/静态内部类可声明自己的类型参数）。</li><li>泛型类<strong>不能</strong>继承 Exception；catch 子句不能用类型参数。</li><li><code>m1(T)</code> 与 <code>m1(Comparable)</code>（T extends Comparable）擦除后相同，<strong>不能重载</strong>。</li></ul>
-<h2 id="sub-58" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.7 泛型通配符与继承（了解）</h2>
-<p style="text-indent:2em"><strong>通配符 <code>?</code></strong>：用于指定创建对象时可传入的类型，声明引用变量时使用。</p>
-<ul><li><strong>无界通配符 <code>&lt;?&gt;</code></strong>：接收任何类型，只能读为 Object（+null）。</li><li><strong>上界通配符 <code>? extends T</code></strong>：接收 T 及其子类型，<strong>只能读</strong>（+null），不能写。</li><li><strong>下界通配符 <code>? super T</code></strong>：接收 T 及其父类型，<strong>可写</strong> T 及子类型，读为 Object。</li></ul>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>PECS 原则</strong>：Producer（生产者）用 extends，Consumer（消费者）用 super——"生产用 extends 读，消费用 super 写"。</p>
-<p style="text-indent:2em"><strong>泛型类的继承与实现（5 种方式）</strong>：子类可 ① 保留父类全部类型参数 ② 保留部分并新增自己的类型参数 ③ 向类型参数传入具体类型 ④ 增加自己的类型参数（仍是泛型类）⑤ 不使用类型参数（父类所有类型参数退化为 Object）。泛型接口被实现的规则类似。</p>
-<h2 id="sub-59" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">8.8 本章易错点速查</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易错点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">正确结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">泛型检查时机</td><td style="padding:var(--spacing-cell)">编译期，不是运行期</td></tr><tr><td style="padding:var(--spacing-cell)">位置</td><td style="padding:var(--spacing-cell)">泛型类/接口类型参数表在名称后；泛型方法在修饰符与返回类型之间</td></tr><tr><td style="padding:var(--spacing-cell)">方法调用</td><td style="padding:var(--spacing-cell)"><code>&lt;类型&gt;</code> 写在方法名之前，可省略由编译器推断</td></tr><tr><td style="padding:var(--spacing-cell)">菱形 <code>&lt;&gt;</code></td><td style="padding:var(--spacing-cell)">只在 new 创建对象时可省；变量声明处不能省</td></tr><tr><td style="padding:var(--spacing-cell)">未传具体类型</td><td style="padding:var(--spacing-cell)">默认 Object（泛型类、实现泛型接口皆然）</td></tr><tr><td style="padding:var(--spacing-cell)">类型参数界限</td><td style="padding:var(--spacing-cell)"><code>&lt;T extends 类 &amp; 接口...&gt;</code>；类只能 1 个且第一位；用 &amp; 连接</td></tr><tr><td style="padding:var(--spacing-cell)">类型擦除</td><td style="padding:var(--spacing-cell)">用第 1 个限制类型替换；无限制为 Object；其余丢弃</td></tr><tr><td style="padding:var(--spacing-cell)">接口顺序</td><td style="padding:var(--spacing-cell)">调用方法最多的接口放第一位；标记接口放前会强转降效</td></tr><tr><td style="padding:var(--spacing-cell)">泛型局限</td><td style="padding:var(--spacing-cell)">不能 new T、不能基本类型、不能 instanceof 具体泛型、静态成员不能用 T、不能继承 Exception</td></tr><tr><td style="padding:var(--spacing-cell)">通配符</td><td style="padding:var(--spacing-cell)"><code>? extends T</code> 只能读、<code>? super T</code> 可写（PECS）</td></tr></tbody></table>
-<h1 id="section-10" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 9 章 Java 集合框架（仅了解，可在编程题中使用）</h1>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0">考试说明：本章<strong>仅了解</strong>，允许在编程题中使用相关知识。重点是会用几个常用类。</p>
-<p style="text-indent:2em"><strong>集合框架组成</strong>：接口、实现类、算法。两大根接口：<strong>Collection&lt;E&gt;</strong>（单列集合，含 List/Set/Queue）和 <strong>Map&lt;K,V&gt;</strong>（双列映射）。<strong>Iterator&lt;E&gt;</strong> 迭代器用于遍历 Collection（方法 <code>hasNext()</code>、<code>next()</code>、<code>remove()</code>）。</p>
-<p style="text-indent:2em"><strong>三大接口与常用实现类</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">接口</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">特点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">常用实现类</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">List&lt;E&gt;</td><td style="padding:var(--spacing-cell)">有序、可重复、有下标</td><td style="padding:var(--spacing-cell)"><strong>ArrayList</strong>（数组实现，查询快）、LinkedList（链表，增删快）</td></tr><tr><td style="padding:var(--spacing-cell)">Set&lt;E&gt;</td><td style="padding:var(--spacing-cell)">无序、不可重复</td><td style="padding:var(--spacing-cell)"><strong>HashSet</strong>（哈希，快）、TreeSet（红黑树，有序）</td></tr><tr><td style="padding:var(--spacing-cell)">Map&lt;K,V&gt;</td><td style="padding:var(--spacing-cell)">键值对，键唯一</td><td style="padding:var(--spacing-cell)"><strong>HashMap</strong>（哈希，快）、TreeMap（有序）</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>常用操作（背熟）</strong>：</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>List&lt;String&gt; list = new ArrayList&lt;&gt;();
-list.add("a");                    // 添加
-list.get(0);                      // 按下标取
-list.size();                      // 大小
-list.remove(0);                   // 删除
-for (String s : list) { ... }     // 增强 for 遍历
-
-Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
-map.put("Tom", 90);               // 存键值对
-map.get("Tom");                   // 取值
-map.containsKey("Tom");               // 是否含键
-for (String key : map.keySet()) { ... }  // 遍历键
-
-Set&lt;String&gt; set = new HashSet&lt;&gt;();
-set.add("x");
-set.contains("x");</code></td></tr></tbody></table>
-<p style="text-indent:2em">Collections 工具类提供 <code>sort</code>、<code>reverse</code>、<code>shuffle</code>、<code>binarySearch</code> 等算法。编程题中需要动态数组/去重/键值映射时，直接用 ArrayList/HashSet/HashMap。</p>
-<h1 id="section-11" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">第 10 章 文件系统和输入/输出</h1>
-<h2 id="sub-60" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.1 目录和文件（掌握）</h2>
-<p style="text-indent:2em"><strong>文件系统</strong>：OS 管理存储设备的核心模块，屏蔽底层硬件细节；多采用<strong>树形结构</strong>。文件是存储数据的基本载体，目录是特殊文件。<strong>路径</strong>由路径分隔符连接目录/文件名组成：Windows 用 <code>\</code>（代码中写 <code>\\</code>），Unix/Linux 用 <code>/</code>。</p>
-<ul><li><strong>绝对路径</strong>：从根目录描述符开始，全局唯一。Windows 根目录为"驱动器号:\"，Unix 为"/"。</li><li><strong>相对路径</strong>：从非根目录开始，需结合当前目录解释。<code>.</code> 当前目录，<code>..</code> 上级目录。</li><li>当前目录路径存于系统属性 <code>System.getProperty("user.dir")</code>。</li></ul>
-<p style="text-indent:2em"><strong>Path 接口（java.nio.file）</strong>：表示一个文件系统相关的路径（抽象名字序列），<strong>不一定对应真实存在的文件</strong>。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>Path p = Path.of("C:\\", "Windows", "logs");   // 创建（静态方法 of）</code></td></tr></tbody></table>
-<p style="text-indent:2em">Path 常用方法：<code>resolve(other)</code>（连接形成新路径，other 绝对则直接返回）、<code>resolveSibling</code>（基于父路径+other）、<code>relativize</code>（返回相对路径）、<code>normalize</code>（去掉 <code>.</code>/<code>..</code>）、<code>toAbsolutePath</code>、<code>getParent</code>、<code>getFileName</code>、<code>getRoot</code>。</p>
-<p style="text-indent:2em"><strong>FileSystem / FileStore</strong>：<code>FileSystems.getDefault()</code> 获取默认文件系统；<code>getFileStores()</code>（存储区）、<code>getRootDirectories()</code>（根目录）、<code>getSeparator()</code>、<code>isReadOnly()</code>。<strong>默认本地文件系统不支持 close</strong>（抛 UnsupportedOperationException）。</p>
-<p style="text-indent:2em"><strong>File 类（java.io，遗留）</strong>：文件的抽象表示，实例不可变；构造方法创建时<strong>不检查</strong>文件是否存在。常用 <code>exists()</code>、<code>isFile()</code>、<code>length()</code>、<code>getAbsolutePath()</code>、<code>mkdirs()</code>、<code>createNewFile()</code>。新代码用 Path/Files，遗留代码用 File；互转 <code>file.toPath()</code> / <code>path.toFile()</code>。</p>
-<h2 id="sub-61" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.2 Files 类操作（掌握）</h2>
-<p style="text-indent:2em"><code>java.nio.file.Files</code> 全部是静态方法。</p>
-<p style="text-indent:2em"><strong>读取属性</strong>：<code>readAttributes(path, BasicFileAttributes.class)</code>，属性含创建/访问/修改时间、是否目录/常规文件/符号链接、size、fileKey。检查方法：<code>exists</code>、<code>isHidden</code>、<code>isReadable</code>、<code>isWritable</code>、<code>isExecutable</code>。符号链接默认<strong>追踪</strong>，<code>LinkOption.NOFOLLOW_LINKS</code> 表示读链接自身。</p>
-<p style="text-indent:2em"><strong>创建</strong>：<code>createDirectory(dir)</code>（父目录必须存在，已存在抛异常）、<code>createDirectories(dir)</code>（自动创建中间目录，已存在不报错）、<code>createFile(path)</code>、<code>createTempDirectory(prefix)</code>、<code>createTempFile(prefix, suffix)</code>。</p>
-<p style="text-indent:2em"><strong>复制/移动/删除</strong>：</p>
-<ul><li><code>copy(source, target, options...)</code>：默认目标已存在则失败；复制<strong>目录只创建空目录，不递归复制内部</strong>；选项 <code>REPLACE_EXISTING</code>（覆盖，无法覆盖非空目录）、<code>COPY_ATTRIBUTES</code>、<code>NOFOLLOW_LINKS</code>。Java <strong>没有</strong>复制完整目录树的方法。</li><li><code>move(source, target, options...)</code>：可移动空目录；选项 <code>REPLACE_EXISTING</code>、<code>ATOMIC_MOVE</code>。</li><li><code>delete(path)</code>（不存在或非空目录抛异常）、<code>deleteIfExists</code>（不存在返回 false）。</li></ul>
-<p style="text-indent:2em"><strong>遍历目录</strong>：</p>
-<ul><li><code>Files.list(dir)</code>：单层懒加载 Stream&lt;Path&gt;，<strong>必须放 try-with-resources 关闭</strong>。</li><li><code>Files.walk(start[, maxDepth])</code>：递归、深度优先的 Stream&lt;Path&gt;。</li><li><code>Files.walkFileTree(start, visitor)</code>：自定义遍历，回调 FileVisitor 的 <code>visitFile</code>/<code>preVisitDirectory</code>/<code>postVisitDirectory</code>/<code>visitFileFailed</code>；返回 FileVisitResult（CONTINUE/SKIP_SIBLINGS/SKIP_SUBTREE/TERMINATE）。简化用 <code>SimpleFileVisitor</code>。</li></ul>
-<p style="text-indent:2em"><strong>读写文件（小文件）</strong>：</p>
-<ul><li>写：<code>writeString(path, csq[, charset][, options])</code>，默认 UTF-8；不传 options = WRITE+CREATE+TRUNCATE_EXISTING（存在则清空重写）；<code>StandardOpenOption.APPEND</code> 追加。多行用 <code>write(path, Iterable&lt;CharSequence&gt;, ...)</code>。</li><li>读：<code>readString(path[, charset])</code>、<code>readAllLines(path[, charset])</code> 返回 List&lt;String&gt;、<code>lines(path)</code> 返回懒加载 Stream&lt;String&gt;。<strong>readString/readAllLines/readAllBytes 一次性读入内存，不适合大文件</strong>，大文件用 <code>lines</code>（须放 try-with-resources）。</li></ul>
-<p style="text-indent:2em"><strong>字符集</strong>：<code>Charset.defaultCharset()</code>（默认 UTF-8）；<code>StandardCharsets.UTF_8</code> 等。<strong>编码和解码必须用同一字符集，否则乱码</strong>。</p>
-<h2 id="sub-62" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.3 输入/输出流（掌握）</h2>
-<p style="text-indent:2em">流式 I/O 以连续字节/字符方式读写数据，<strong>单向传输</strong>。</p>
-<p style="text-indent:2em"><strong>四大抽象根类（java.io）</strong>：</p>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">类别</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">基本单位</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">输入根类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">输出根类</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">字节流</td><td style="padding:var(--spacing-cell)">byte</td><td style="padding:var(--spacing-cell)">InputStream</td><td style="padding:var(--spacing-cell)">OutputStream</td></tr><tr><td style="padding:var(--spacing-cell)">字符流</td><td style="padding:var(--spacing-cell)">char</td><td style="padding:var(--spacing-cell)">Reader</td><td style="padding:var(--spacing-cell)">Writer</td></tr></tbody></table>
-<p style="text-indent:2em"><strong>InputStream 核心方法</strong>：<code>read()</code>（读一字节，返回 int，<strong>-1 表示流末尾</strong>）、<code>read(byte[])</code>、<code>readAllBytes()</code>、<code>skip</code>、<code>transferTo(OutputStream)</code>、<code>close</code>。<strong>OutputStream</strong>：<code>write(int b)</code>（只写低 8 位）、<code>write(byte[])</code>、<code>flush()</code>、<code>close</code>。Reader/Writer 方法类似，单位为 char。</p>
-<p style="text-indent:2em"><strong>节点流 vs 过滤流（高频考点）</strong>：</p>
-<ul><li><strong>节点流</strong>：直接连接数据源的底层流，构造参数是数据源。命名 = 数据源前缀 + 根类后缀，如 <code>FileInputStream</code>、<code>FileOutputStream</code>、<code>FileReader</code>、<code>FileWriter</code>。</li><li><strong>过滤流</strong>：连接已存在的流，提供缓冲/转换/压缩等。命名 = 用途前缀 + 根类后缀，如 <code>BufferedInputStream</code>、<code>DataInputStream</code>。字节过滤流父类 FilterInputStream/FilterOutputStream。</li></ul>
-<p style="text-indent:2em"><strong>流的套接（流链）</strong>：过滤流套在节点流上形成流链。缓冲流一般位于<strong>节点流与操作流之间</strong>；关闭时<strong>只需关最外层</strong>（过滤流 close 会级联关闭底层流）。通常用 try-with-resources。</p>
-<p style="text-indent:2em"><strong>四个缓冲流</strong>：BufferedInputStream（支持 mark/reset）、BufferedOutputStream、BufferedReader（扩展 <strong>readLine()</strong>）、BufferedWriter（扩展 <strong>newLine()</strong>）。原理：用内存缓冲区减少磁盘/网络读写次数。</p>
-<p style="text-indent:2em"><strong>数据流</strong>：DataOutputStream 写基本类型/字符串（<code>writeInt</code>、<code>writeDouble</code>、<code>writeUTF</code> 等）；DataInputStream 对应读（<code>readInt</code>、<code>readDouble</code>、<code>readUTF</code> 等）。<strong>writeUTF/readUTF 用改进 UTF-8，必须配对、同规则同顺序</strong>，否则数据错乱。PrintWriter 把各种类型写为文本，<code>println/printf/format</code>，autoFlush=true 时自动刷新。</p>
-<p style="text-indent:2em"><strong>字节流写整数模板</strong>：</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>try (FileOutputStream fos = new FileOutputStream("integer.dat");
-     BufferedOutputStream bos = new BufferedOutputStream(fos);
-     DataOutputStream dos = new DataOutputStream(bos)) {
-    dos.writeInt(123);
-    dos.writeDouble(3.14);
-    dos.writeUTF("hello");
-}</code></td></tr></tbody></table>
-<h2 id="sub-63" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.4 对象序列化（掌握）</h2>
-<p style="text-indent:2em"><strong>序列化</strong>：对象→连续字节序列；<strong>反序列化</strong>：字节序列→对象。用于存文件或网络传输。</p>
-<p style="text-indent:2em"><strong>对象可序列化的两个条件（必背）</strong>：① 类实现 <code>java.io.Serializable</code>（<strong>标记接口，无方法</strong>）；② 对象的非瞬态实例变量必须可序列化（基本类型可序列化）。</p>
-<p style="text-indent:2em"><strong>核心规则</strong>：只转换实例成员数据，方法/构造方法不存入；序列化是<strong>递归过程</strong>（对象图 = 实例变量 + 其引用的所有对象）；访问权限不影响序列化；<strong>transient 修饰的实例变量不参与序列化</strong>；<strong>静态变量属于类，也不参与序列化</strong>。</p>
-<p style="text-indent:2em"><strong>serialVersionUID</strong>：建议显式声明 <code>private static final long serialVersionUID = 1L;</code> 作为版本号；反序列化时版本不一致抛 <code>InvalidClassException</code>。</p>
-<p style="text-indent:2em"><strong>对象流</strong>：<code>ObjectOutputStream.writeObject(obj)</code> 写；<code>ObjectInputStream.readObject()</code> 读（返回 Object，需强转）。二者是过滤流，需套接节点流；都实现 DataInput/DataOutput 可读写基本类型。不可序列化对象抛 <code>NotSerializableException</code>。</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>public class Person implements Serializable {
-    private static final long serialVersionUID = 1L;
-    private String name;
-    private transient int age;   // 不参与序列化
-}
-try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("p.dat"))) {
-    oos.writeObject(person);
-}</code></td></tr></tbody></table>
-<p style="border-left:3px solid var(--color-primary);background:var(--color-callout-bg);padding:var(--spacing-code);text-indent:0"><strong>高频易错：对象文件不能用追加模式</strong>——ObjectOutputStream 构造时向流头写 2 字节魔数 <code>0xACED</code>，追加会在末尾再加魔数，读取时遇到第 2 个魔数抛流损坏异常。批量序列化建议用数组或集合对象（集合实现类都实现了 Serializable）。</p>
-<h2 id="sub-64" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.5 随机读写与 NIO（了解）</h2>
-<p style="text-indent:2em"><strong>RandomAccessFile（java.io）</strong>：提供随机读写，<strong>直接继承 Object，不属于流体系</strong>。文件视为巨大虚拟字节数组，用<strong>文件指针</strong>定位读写（读写后指针自动后移，可 seek 调整）。</p>
-<p style="text-indent:2em"><strong>打开模式（必背）</strong>：<code>"r"</code> 只读（文件须存在）；<code>"rw"</code> 读写（不存在则创建，不强制同步磁盘）；<code>"rws"</code> 读写且内容+元数据每次更新同步写磁盘；<code>"rwd"</code> 读写且内容每次更新同步写磁盘。初始指针为 0。方法：<code>getFilePointer()</code>、<code>seek(pos)</code>（超过长度不改长度，写入才改变）、<code>setLength()</code>、<code>readInt/writeInt/readUTF/writeUTF</code>。最佳场景：存<strong>定长结构化数据</strong>。</p>
-<p style="text-indent:2em"><strong>FileChannel（java.nio.channels）</strong>：用于读写、内存映射、操作文件。获取：<code>FileChannel.open(path, options)</code> 或从流/随机文件的 <code>getChannel()</code>。从流获取的通道与原对象<strong>双向同步</strong>，关闭通道会连带关闭原流。</p>
-<p style="text-indent:2em"><strong>Buffer 三属性（必背）</strong>：capacity（容量，创建后不变）、limit（第一个不能读/写的下标）、position（下一次读/写的下标）。不变式 <code>0 &lt;= mark &lt;= position &lt;= limit &lt;= capacity</code>。核心方法：<code>clear()</code>（position=0,limit=capacity，准备写）、<code>flip()</code>（limit=position,position=0，准备读）、<code>rewind()</code>（position=0，重读）、<code>slice()</code>、<code>duplicate()</code>。口诀：<strong>写前 clear、读前 flip、重读 rewind</strong>。</p>
-<p style="text-indent:2em"><strong>ByteBuffer</strong>：<code>allocate(capacity)</code> 创建<strong>非直接缓冲区</strong>（堆内）；<code>allocateDirect</code> 或 MappedByteBuffer 是<strong>直接缓冲区</strong>（堆外，少一次拷贝但创建/释放开销大）。视图方法 <code>asCharBuffer()/asIntBuffer()</code> 等与原缓冲区共享内容、属性独立。通道读写配合 ByteBuffer：<code>read(dst)</code>、<code>write(src)</code>。</p>
-<p style="text-indent:2em"><strong>FileChannel 复制文件模板</strong>：</p>
-<table class="code-block" style="width:100%;border-collapse:collapse"><tbody><tr><td style="background:var(--color-code-bg);font-family:var(--ff-code);font-size:var(--fs-code);white-space:pre-wrap;line-height:var(--lh-code);padding:var(--spacing-code)"><code>ByteBuffer buffer = ByteBuffer.allocate(64 * 1024);   // 缓冲区取 4KB 倍数
-while (inChannel.read(buffer) != -1) {
-    buffer.flip();           // 读前 flip
-    outChannel.write(buffer);
-    buffer.clear();          // 写前 clear
-}</code></td></tr></tbody></table>
-<p style="text-indent:2em"><strong>内存映射文件</strong>：MappedByteBuffer（直接缓冲区）把文件或片段映射到虚拟地址空间，可像数组访问，适合<strong>大文件随机读写</strong>。用 <code>channel.map(MapMode.READ_ONLY/READ_WRITE/PRIVATE, position, size)</code>，size <strong>≤ Integer.MAX_VALUE（约 2G）</strong>，超大文件需分段映射。<code>force()</code> 强制写回磁盘。<strong>读-拷贝-写场景用 <code>transferTo/transferFrom</code>（通道直接传输）更快</strong>，内存映射不适合（缺页中断多）。</p>
-<p style="text-indent:2em"><strong>效率结论（必背）</strong>：影响效率的<strong>直接因素是对磁盘的直接读写次数</strong>。逐字节读写极慢；用缓冲区或<strong>字节数组批量读取</strong>可极大提升效率；缓冲区大小取磁盘块（4KB）整数倍。</p>
-<h2 id="sub-65" style="font-size:var(--fs-h2);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">10.6 本章易错点速查</h2>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">考点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">关键结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">Path vs File</td><td style="padding:var(--spacing-cell)">Path 仅表示路径（不一定存在）；File 是遗留抽象；新代码用 Path/Files</td></tr><tr><td style="padding:var(--spacing-cell)">绝对路径 vs 相对路径</td><td style="padding:var(--spacing-cell)">绝对从根目录起唯一；相对结合 user.dir；Windows 路径 <code>\</code> 写 <code>\\</code></td></tr><tr><td style="padding:var(--spacing-cell)">字节流 vs 字符流</td><td style="padding:var(--spacing-cell)">字节流 byte（InputStream/OutputStream）处理任意文件；字符流 char（Reader/Writer）处理文本</td></tr><tr><td style="padding:var(--spacing-cell)">节点流 vs 过滤流</td><td style="padding:var(--spacing-cell)">节点流连接数据源；过滤流连接其它流；套接使用，只需关最外层</td></tr><tr><td style="padding:var(--spacing-cell)">缓冲流</td><td style="padding:var(--spacing-cell)">BufferedReader.readLine()、BufferedWriter.newLine()；位于节点流与操作流之间</td></tr><tr><td style="padding:var(--spacing-cell)">try-with-resources</td><td style="padding:var(--spacing-cell)">Files.list/walk/lines 返回的 Stream 必须放入自动关闭</td></tr><tr><td style="padding:var(--spacing-cell)">read() 返回 int</td><td style="padding:var(--spacing-cell)">避免与 -1 结束标志冲突；write(int b) 只写低 8 位</td></tr><tr><td style="padding:var(--spacing-cell)">createDirectory vs createDirectories</td><td style="padding:var(--spacing-cell)">前者父目录须存在；后者自动建中间目录、已存在不报错</td></tr><tr><td style="padding:var(--spacing-cell)">copy 目录</td><td style="padding:var(--spacing-cell)">只复制空目录，不递归；delete 不能删非空目录</td></tr><tr><td style="padding:var(--spacing-cell)">大文件读取</td><td style="padding:var(--spacing-cell)">readString/readAllLines/readAllBytes 不适合大文件，用 lines 或缓冲流</td></tr><tr><td style="padding:var(--spacing-cell)">序列化条件</td><td style="padding:var(--spacing-cell)">①实现 Serializable ②非 transient 实例变量可序列化；静态变量、方法不参与</td></tr><tr><td style="padding:var(--spacing-cell)">serialVersionUID</td><td style="padding:var(--spacing-cell)">显式声明；版本不一致抛 InvalidClassException</td></tr><tr><td style="padding:var(--spacing-cell)">对象文件追加</td><td style="padding:var(--spacing-cell)">不能用 append，否则多个 0xACED 魔数导致流损坏异常</td></tr><tr><td style="padding:var(--spacing-cell)">RandomAccessFile 模式</td><td style="padding:var(--spacing-cell)">r 只读；rw 读写不同步；rws 内容+元数据同步；rwd 内容同步；不属于流体系</td></tr><tr><td style="padding:var(--spacing-cell)">缓冲区三属性</td><td style="padding:var(--spacing-cell)">0&lt;=mark&lt;=position&lt;=limit&lt;=capacity；写前 clear、读前 flip、重读 rewind</td></tr><tr><td style="padding:var(--spacing-cell)">直接 vs 非直接缓冲区</td><td style="padding:var(--spacing-cell)">allocate 堆内多一次拷贝；直接缓冲区堆外少拷贝但创建/释放开销大</td></tr><tr><td style="padding:var(--spacing-cell)">MappedByteBuffer size</td><td style="padding:var(--spacing-cell)">≤ Integer.MAX_VALUE（约 2G），超大文件分段映射</td></tr><tr><td style="padding:var(--spacing-cell)">效率核心</td><td style="padding:var(--spacing-cell)">减少磁盘直接读写次数 + 降低循环次数；批量数组读取效率最高</td></tr></tbody></table>
-<h1 id="section-12" style="font-size:var(--fs-h1);font-weight:var(--fw-bold);color:var(--color-primary);text-indent:0;margin-top:var(--spacing-section);margin-bottom:var(--spacing-paragraph)">附录：全考纲高频易错点总复习</h1>
-<table style="width:100%;border-collapse:collapse;margin-bottom:var(--spacing-paragraph)"><thead><tr><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">分类</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">易混点</th><th style="font-weight:var(--fw-bold);text-align:left;padding:var(--spacing-cell)">一句话结论</th></tr></thead><tbody><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">== vs equals</td><td style="padding:var(--spacing-cell)">== 比值/比地址；String 内容用 equals</td></tr><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">整数除法/取模</td><td style="padding:var(--spacing-cell)">5/2=2；% 符号随被除数</td></tr><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">++ 前后缀</td><td style="padding:var(--spacing-cell)">前缀先增减后取值；后缀先取值后增减</td></tr><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">类型转换</td><td style="padding:var(--spacing-cell)">boolean 不转换；byte/short/char 运算提升 int</td></tr><tr><td style="padding:var(--spacing-cell)">基础</td><td style="padding:var(--spacing-cell)">短路运算</td><td style="padding:var(--spacing-cell)">&amp;&amp; \</td><td style="padding:var(--spacing-cell)">\</td><td style="padding:var(--spacing-cell)">短路；&amp; \</td><td style="padding:var(--spacing-cell)">不短路</td></tr><tr><td style="padding:var(--spacing-cell)">进阶</td><td style="padding:var(--spacing-cell)">String 不可变</td><td style="padding:var(--spacing-cell)">修改生成新对象，必须接收返回值</td></tr><tr><td style="padding:var(--spacing-cell)">进阶</td><td style="padding:var(--spacing-cell)">数组赋值</td><td style="padding:var(--spacing-cell)">b=a 共享对象，复制用 Arrays.copyOf</td></tr><tr><td style="padding:var(--spacing-cell)">进阶</td><td style="padding:var(--spacing-cell)">switch 表达式</td><td style="padding:var(--spacing-cell)">必须有 default、用 yield、结尾分号</td></tr><tr><td style="padding:var(--spacing-cell)">OOP</td><td style="padding:var(--spacing-cell)">访问权限</td><td style="padding:var(--spacing-cell)">public 全可见/protected 不同包子类可见/无关键字同包/private 同类</td></tr><tr><td style="padding:var(--spacing-cell)">OOP</td><td style="padding:var(--spacing-cell)">静态 vs 实例</td><td style="padding:var(--spacing-cell)">静态全类一份无 this；实例每对象一份</td></tr><tr><td style="padding:var(--spacing-cell)">OOP</td><td style="padding:var(--spacing-cell)">值传递</td><td style="padding:var(--spacing-cell)">基本类型不影响实参；引用改对象状态会影响</td></tr><tr><td style="padding:var(--spacing-cell)">OOP</td><td style="padding:var(--spacing-cell)">初始化顺序</td><td style="padding:var(--spacing-cell)">静态显式→静态块→实例默认→实例显式→实例块→构造体</td></tr><tr><td style="padding:var(--spacing-cell)">继承</td><td style="padding:var(--spacing-cell)">覆盖 vs 重载</td><td style="padding:var(--spacing-cell)">覆盖父子类签名同运行时；重载同类形参不同编译期</td></tr><tr><td style="padding:var(--spacing-cell)">继承</td><td style="padding:var(--spacing-cell)">向上/向下转型</td><td style="padding:var(--spacing-cell)">向上自动；向下强制先 instanceof</td></tr><tr><td style="padding:var(--spacing-cell)">继承</td><td style="padding:var(--spacing-cell)">静态/动态绑定</td><td style="padding:var(--spacing-cell)">static/final/private 静态绑定；其它实例方法动态绑定看对象类型</td></tr><tr><td style="padding:var(--spacing-cell)">继承</td><td style="padding:var(--spacing-cell)">equals/hashCode</td><td style="padding:var(--spacing-cell)">必须成对覆盖、同一组状态</td></tr><tr><td style="padding:var(--spacing-cell)">接口</td><td style="padding:var(--spacing-cell)">Comparable/Comparator</td><td style="padding:var(--spacing-cell)">前者 compareTo 单参自然序；后者 compare 双参外部比较器</td></tr><tr><td style="padding:var(--spacing-cell)">接口</td><td style="padding:var(--spacing-cell)">匿名类 this vs Lambda this</td><td style="padding:var(--spacing-cell)">匿名类指匿名对象；Lambda 指外部对象</td></tr><tr><td style="padding:var(--spacing-cell)">异常</td><td style="padding:var(--spacing-cell)">throw vs throws</td><td style="padding:var(--spacing-cell)">throw 抛对象在方法体；throws 声明类型在方法头</td></tr><tr><td style="padding:var(--spacing-cell)">异常</td><td style="padding:var(--spacing-cell)">checked/unchecked</td><td style="padding:var(--spacing-cell)">免检=Error+RuntimeException；必检=其它 Exception 必须处理</td></tr><tr><td style="padding:var(--spacing-cell)">异常</td><td style="padding:var(--spacing-cell)">finally</td><td style="padding:var(--spacing-cell)">三种情况都执行、return 前执行；仅 System.exit() 不执行</td></tr><tr><td style="padding:var(--spacing-cell)">泛型</td><td style="padding:var(--spacing-cell)">类型擦除</td><td style="padding:var(--spacing-cell)">第 1 个限制类型替换，无则 Object；泛型是编译期机制</td></tr><tr><td style="padding:var(--spacing-cell)">泛型</td><td style="padding:var(--spacing-cell)">通配符</td><td style="padding:var(--spacing-cell)">? extends 只能读（生产）；? super 可写（消费）</td></tr><tr><td style="padding:var(--spacing-cell)">IO</td><td style="padding:var(--spacing-cell)">字节流/字符流</td><td style="padding:var(--spacing-cell)">字节流处理任意文件；字符流处理文本</td></tr><tr><td style="padding:var(--spacing-cell)">IO</td><td style="padding:var(--spacing-cell)">序列化</td><td style="padding:var(--spacing-cell)">实现 Serializable + 非 transient 实例变量；对象文件不能追加</td></tr><tr><td style="padding:var(--spacing-cell)">IO</td><td style="padding:var(--spacing-cell)">缓冲区</td><td style="padding:var(--spacing-cell)">写前 clear、读前 flip、重读 rewind</td></tr></tbody></table>
-<p style="text-indent:0">（全文完）</p>
+<section class="cards">
+<a class="card" href="chapter-01.html">
+  <div class="cardnum">01</div>
+  <div class="cardmain"><h3>考前必读：考试说明与复习策略</h3><p>成绩构成、题型分值、考试范围与掌握层级，以及高效的复习策略。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-02.html">
+  <div class="cardnum">02</div>
+  <div class="cardmain"><h3>第 1 章 Java 语言概述</h3><p>Java 平台体系、十大特点、JVM/JRE/JDK 关系与开发工具。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-03.html">
+  <div class="cardnum">03</div>
+  <div class="cardmain"><h3>第 2 章 Java 语言基础</h3><p>源程序结构、标识符与类型、字面量、变量常量、运算符、输入输出与 Math。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-04.html">
+  <div class="cardnum">04</div>
+  <div class="cardmain"><h3>第 3 章 Java 语言进阶</h3><p>选择/循环结构、数组、字符串与正则表达式，附代码模板。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-05.html">
+  <div class="cardnum">05</div>
+  <div class="cardmain"><h3>第 4 章 对象和类</h3><p>面向对象概念、类与对象、成员、构造方法、静态成员与生命周期。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-06.html">
+  <div class="cardnum">06</div>
+  <div class="cardmain"><h3>第 5 章 继承和多态</h3><p>继承、对象类型转换、多态、Object 类与抽象类。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-07.html">
+  <div class="cardnum">07</div>
+  <div class="cardmain"><h3>第 6 章 接口、内部类和 Lambda 表达式</h3><p>接口、内部类与 Lambda 表达式。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-08.html">
+  <div class="cardnum">08</div>
+  <div class="cardmain"><h3>第 7 章 异常、断言和日志</h3><p>异常概念与分类、throw/throws、try-catch-finally、断言与日志。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-09.html">
+  <div class="cardnum">09</div>
+  <div class="cardmain"><h3>第 8 章 泛型程序设计</h3><p>泛型概念、泛型类/方法/接口、类型界限、类型擦除与通配符。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-10.html">
+  <div class="cardnum">10</div>
+  <div class="cardmain"><h3>第 9 章 Java 集合框架（仅了解，可在编程题中使用）</h3><p>Java 集合框架（仅了解，可在编程题中使用）。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-11.html">
+  <div class="cardnum">11</div>
+  <div class="cardmain"><h3>第 10 章 文件系统和输入/输出</h3><p>Path 与 Files、输入/输出流、对象序列化与 NIO。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
+<a class="card" href="chapter-12.html">
+  <div class="cardnum">12</div>
+  <div class="cardmain"><h3>附录：全考纲高频易错点总复习</h3><p>全考纲高频易错点总复习。</p></div>
+  <div class="cardmeta"><span class="arrow">→</span></div>
+</a>
 </section>
-
-<div class="quick-nav" style="position:fixed;right:20px;bottom:80px;z-index:99;display:flex;flex-direction:column;gap:8px;"><a href="#toc" title="回到目录" style="width:46px;height:46px;line-height:44px;text-align:center;border-radius:50%;background:#5a7fa6;color:#fff;font-size:16px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.22);">☰</a></div>
-<a href="#" class="back-to-top" title="返回顶部" aria-label="返回顶部">↑</a>
+</main>
+<footer class="footer">面向对象程序设计（Java 2026 版）期末复习提纲 · 分页阅读</footer>
 </body>
 </html>
